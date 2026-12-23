@@ -1,0 +1,23 @@
+# 浏览器用户数据（运行产物）
+build/game/profile/
+
+# 旧历史备份，仅本地保管
+archive/
+
+# 他人仓库的只读副本，按需 clone
+upstream/
+
+# 构建产物，由 build/town/build.py、build_game.py 生成
+play/
+
+# 仅本地保管：会话摘录、服装原图、验收截图
+/对话/
+/docs/对话/
+/cha/dress/
+/review/
+
+# 系统与缓存
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

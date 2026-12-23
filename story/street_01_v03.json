@@ -1,0 +1,337 @@
+{
+  "title": "汐见町商业街 · 拍照的人与次日之约",
+  "start": "open",
+  "initial": 10,
+  "nodes": {
+    "open": {
+      "speaker": "汐见町商业街 · 16:30",
+      "text": "咖啡店门前，一个挂着相机的女孩向左挪了两步，又向右挪了两步。你也跟着让了两次路。",
+      "next": "hello"
+    },
+    "hello": {
+      "speaker": "拿相机的女孩",
+      "text": "哎呀，咱俩怎么连让路都踩一个拍子！我挡着你了吧？",
+      "choices": [
+        {
+          "label": "“没事。要不我先站着不动，你走？”",
+          "delta": 1,
+          "next": "laugh"
+        },
+        {
+          "label": "“你是在找拍照的角度吗？”",
+          "delta": 2,
+          "next": "notice"
+        },
+        {
+          "label": "往旁边让一步，示意她先拍。",
+          "delta": 0,
+          "next": "quiet"
+        }
+      ]
+    },
+    "laugh": {
+      "speaker": "拿相机的女孩",
+      "text": "好。再来一遍，隔壁店员该以为咱们在排舞了。",
+      "next": "wish"
+    },
+    "notice": {
+      "speaker": "拿相机的女孩",
+      "text": "这么明显啊？我都在这儿绕了三圈了。",
+      "next": "wish"
+    },
+    "quiet": {
+      "speaker": "拿相机的女孩",
+      "text": "谢啦！我再绕两圈，这家店的地砖都要让我踩熟了。",
+      "next": "wish"
+    },
+    "wish": {
+      "speaker": "拿相机的女孩",
+      "text": "我在拍一组照片，叫《汐见町的夏天》。刚才翻了一遍，卖花的阿姨、送冰的小哥都在，偏偏少了一个人。",
+      "next": "invite"
+    },
+    "invite": {
+      "speaker": "拿相机的女孩",
+      "text": "少了我自己。可一对着镜头我就笑得特别僵。你从那边走过来，有没有看见什么好角度？",
+      "choices": [
+        {
+          "label": "“从这边斜着拍咖啡店的玻璃，能拍到你的倒影。”",
+          "delta": 1,
+          "next": "glass"
+        },
+        {
+          "label": "“背对着太阳，拍甜品店墙上的影子，怎么样？”",
+          "delta": 1,
+          "next": "shadow"
+        }
+      ]
+    },
+    "glass": {
+      "speaker": "咖啡店门前",
+      "text": "你往招牌旁挪了半步，指给她看。她把相机递给你。透过取景框，她的倒影正好坐在窗内的空椅上。",
+      "next": "glass_q",
+      "cafe": true
+    },
+    "glass_q": {
+      "speaker": "拿相机的女孩",
+      "text": "这个角度好奇妙……像不像我坐在里面，等外面的我进去？",
+      "choices": [
+        {
+          "label": "“里面那位，等多久了？”",
+          "delta": 2,
+          "next": "glass_fun"
+        },
+        {
+          "label": "稍稍挪开镜头，把窗边的第二把椅子也拍进去。",
+          "delta": 1,
+          "next": "glass_two"
+        }
+      ],
+      "cafe": true
+    },
+    "glass_fun": {
+      "speaker": "拿相机的女孩",
+      "text": "“等到咖啡里的冰都化啦！”……哎，你怎么趁我笑的时候拍！",
+      "next": "glass_end",
+      "cafe": true
+    },
+    "glass_two": {
+      "speaker": "拿相机的女孩",
+      "text": "（快门轻响）你特意把旁边的空位也留进去了？我看看。",
+      "next": "glass_end",
+      "cafe": true
+    },
+    "glass_end": {
+      "speaker": "照片回放 ·《窗里的我》",
+      "text": "你把相机还给女孩。她把画面放大，指着玻璃边缘露出的一截袖子。“看，你也拍进去了。要不要我也发你一份？”",
+      "next": "glass_name",
+      "cafe": true
+    },
+    "shadow": {
+      "speaker": "甜品店外墙边",
+      "text": "你往斜前方指了指。女孩把镜头对准墙面，举起两根手指。白墙上，一只长耳朵兔子正趴在蛋糕招贴画旁。",
+      "next": "shadow_q"
+    },
+    "shadow_q": {
+      "speaker": "拿相机的女孩",
+      "text": "你看，它好像想吃那块草莓蛋糕。",
+      "choices": [
+        {
+          "label": "伸手比出另一只兔子，和她的影子碰一下鼻尖。",
+          "delta": 2,
+          "next": "shadow_two"
+        },
+        {
+          "label": "用手影给兔子变出一顶高帽。",
+          "delta": 1,
+          "next": "shadow_hat"
+        }
+      ]
+    },
+    "shadow_two": {
+      "speaker": "拿相机的女孩",
+      "text": "慢一点，慢一点……好，就这样！",
+      "next": "shadow_end"
+    },
+    "shadow_hat": {
+      "speaker": "拿相机的女孩",
+      "text": "好像店长！等等，我得把它和店招一起拍下来。",
+      "next": "shadow_end"
+    },
+    "shadow_end": {
+      "speaker": "照片回放 ·《甜品店门前的兔子》",
+      "text": "快门响了。女孩把屏幕转给你看。“原来两个人都入镜，可以这么简单啊。要不要我也发你一份？”",
+      "next": "shadow_name"
+    },
+    "glass_name": {
+      "speaker": "拿相机的女孩",
+      "text": "对了，光顾着拍照，都忘了自我介绍了。我叫夏川澪，水字旁的那个澪。你呢？",
+      "next": "glass_phone",
+      "cafe": true
+    },
+    "glass_phone": {
+      "speaker": "商业街 · 16:38",
+      "text": "你报上名字，拿出手机。澪轻轻重复了一遍你的名字，低头加上了你的联系方式。",
+      "next": "glass_bye",
+      "cafe": true
+    },
+    "glass_bye": {
+      "speaker": "夏川澪",
+      "text": "等我回家把照片从相机里导出来，晚上就发给你。今天多亏你帮忙啦！",
+      "next": "glass_night",
+      "cafe": true
+    },
+    "glass_night": {
+      "speaker": "手机 · 20:16",
+      "text": "夏川澪发来一张照片《窗里的我》。她的倒影坐在窗边，玻璃最右侧露出你的一截袖子。",
+      "next": "glass_msg",
+      "night": true,
+      "gift": "photo"
+    },
+    "glass_msg": {
+      "speaker": "夏川澪 · 新消息",
+      "text": "刚才放大看了好几遍，还是觉得好神奇。明天下午，要不要去窗边坐坐看？我请你喝咖啡。",
+      "night": true,
+      "next": "cafe_door"
+    },
+    "shadow_name": {
+      "speaker": "拿相机的女孩",
+      "text": "对了，光顾着拍照，都忘了自我介绍了。我叫夏川澪，水字旁的那个澪。你呢？",
+      "next": "shadow_phone"
+    },
+    "shadow_phone": {
+      "speaker": "商业街 · 16:38",
+      "text": "你报上名字，拿出手机。澪轻轻重复了一遍你的名字，低头加上了你的联系方式。",
+      "next": "shadow_bye"
+    },
+    "shadow_bye": {
+      "speaker": "夏川澪",
+      "text": "等我回家把照片从相机里导出来，晚上就发给你。今天多亏你帮忙啦！",
+      "next": "shadow_night"
+    },
+    "shadow_night": {
+      "speaker": "手机 · 20:16",
+      "text": "夏川澪发来一张照片《甜品店门前的兔子》。白墙上，长耳朵兔子正探头去够招贴画上的草莓蛋糕。",
+      "next": "shadow_msg",
+      "night": true,
+      "gift": "photo"
+    },
+    "shadow_msg": {
+      "speaker": "夏川澪 · 新消息",
+      "text": "我把这张设成手机壁纸了。现在每次看时间都想吃蛋糕……明天下午，要不要一起去尝尝那一块？",
+      "night": true,
+      "next": "cake_start"
+    },
+    "cafe_door": {
+      "speaker": "第二幕 · 次日 15:00",
+      "text": "咖啡店门前，澪远远地就朝你挥起了手。“快来！昨天玻璃里的那位给咱们占好座啦！”她推开门，风铃叮当响。",
+      "next": "cafe_seat",
+      "door": true,
+      "cafe": true
+    },
+    "cafe_seat": {
+      "speaker": "夏川澪",
+      "text": "（拍拍窗边的椅背）今天换咱们坐在里面。来，摄影搭档，咱俩第一张桌面合照，拍什么？",
+      "choices": [
+        {
+          "label": "把两杯冰咖啡轻轻碰在一起。",
+          "delta": 0,
+          "next": "cafe_clink"
+        },
+        {
+          "label": "把两只杯柄转到一起，拼成一颗心。",
+          "delta": 2,
+          "next": "cafe_heart"
+        }
+      ],
+      "cafe": true
+    },
+    "cafe_clink": {
+      "speaker": "夏川澪",
+      "text": "干杯！哎，等一下，你再碰一次。我刚按成录像了……咦，冰块响那一下还挺好听的！",
+      "next": "cafe_sound",
+      "cafe": true
+    },
+    "cafe_heart": {
+      "speaker": "夏川澪",
+      "text": "哇，你比我会摆！往左一点……好，拍到了。给这张取个名，叫《两杯一见钟情的冰咖啡》！",
+      "next": "cafe_sound",
+      "cafe": true
+    },
+    "cafe_sound": {
+      "speaker": "夏川澪",
+      "text": "（冰块碰着杯壁）听！我小时候只要听见这声音，就知道暑假开始了。你一听到什么，就觉得夏天来了？",
+      "choices": [
+        {
+          "label": "“车站的蝉。每年都吵得像在开演唱会。”",
+          "delta": 2,
+          "next": "cafe_cicada"
+        },
+        {
+          "label": "“空调启动的那一声。”",
+          "delta": 0,
+          "next": "cafe_air"
+        }
+      ],
+      "cafe": true
+    },
+    "cafe_cicada": {
+      "speaker": "夏川澪",
+      "text": "哈哈，我知道你说的那棵树！下回带你去坐第一排。记得带耳塞，我负责买冰棍。",
+      "next": "date_walk",
+      "cafe": true
+    },
+    "cafe_air": {
+      "speaker": "夏川澪",
+      "text": "滴！现在是二十六度，送风模式。（她拿起菜单，郑重地朝你扇了两下。）",
+      "next": "date_walk",
+      "cafe": true
+    },
+    "cake_start": {
+      "speaker": "第二幕 · 次日 15:00",
+      "text": "甜品店门口，澪已经举起两根手指，朝你晃了晃兔耳朵。“昨天那只兔子等不及了，快进来！”",
+      "next": "cake_plate"
+    },
+    "cake_plate": {
+      "speaker": "夏川澪",
+      "text": "（把草莓蛋糕转向你）报告！实物比海报少一颗草莓。兔子侦探，这案子你怎么看？",
+      "choices": [
+        {
+          "label": "凑近盘子，装作找证据。",
+          "delta": 2,
+          "next": "cake_clue"
+        },
+        {
+          "label": "“可能躲在奶油里面了。”",
+          "delta": 0,
+          "next": "cake_slice"
+        }
+      ]
+    },
+    "cake_clue": {
+      "speaker": "夏川澪",
+      "text": "（立刻举起手机前置镜头）嫌疑人就在……啊，我嘴角怎么真有奶油！好吧，我承认，刚才偷尝了一口。",
+      "next": "cake_photo"
+    },
+    "cake_slice": {
+      "speaker": "夏川澪",
+      "text": "（小心切开蛋糕）找到了！还藏了两颗！我得向这家店郑重道歉。",
+      "next": "cake_photo"
+    },
+    "cake_photo": {
+      "speaker": "夏川澪",
+      "text": "最后一口先别吃！我得给昨天那只兔子拍个大结局。你来当导演，怎么收尾？",
+      "choices": [
+        {
+          "label": "让兔子靠着空盘子打个盹。",
+          "delta": 0,
+          "next": "cake_sleep"
+        },
+        {
+          "label": "用两根手指比出兔耳朵，邀请澪一起入镜。",
+          "delta": 2,
+          "next": "cake_pair"
+        }
+      ]
+    },
+    "cake_sleep": {
+      "speaker": "夏川澪",
+      "text": "（吃掉最后一口，手影慢慢趴下）呼——字幕出来了，主演已经睡着了。",
+      "next": "date_walk"
+    },
+    "cake_pair": {
+      "speaker": "夏川澪",
+      "text": "好！三、二、一，耳朵竖起来！……太好了，这回终于拍到你的正脸啦。",
+      "next": "date_walk"
+    },
+    "date_walk": {
+      "speaker": "商业街 · 16:10",
+      "text": "走出店门，澪和你又同时往左让了一步。这次她先站稳，抬手做了个请的姿势。",
+      "next": "date_end"
+    },
+    "date_end": {
+      "speaker": "夏川澪",
+      "text": "今天咱们进步了，只跳了一步！对了，先别走，我还有件事……",
+      "gift": "date"
+    }
+  }
+}
