@@ -13,7 +13,7 @@ const SPOTS={
  rain:{x:12.53,y:10.40,theta:Math.PI/2,dist:1.02,phi:1.36,up:.205},
  aqua:{x:31.60,y:8.96,theta:0,dist:1.10,phi:1.37,up:.205},
  sea:{x:17.00,y:4.10,theta:Math.PI,dist:1.18,phi:1.38,up:.205},
- fest:{x:19.65,y:7.75,theta:Math.PI,dist:1.16,phi:1.38,up:.205},
+ fest:{x:19.65,y:7.02,theta:0.18,dist:1.55,phi:1.28,up:.17},
 };
 const actionByNode={
  open:'LookAround',hello:'Bow',laugh:'Laugh',notice:'Curious',quiet:'Shy',wish:'Present',invite:'Curious',
@@ -23,7 +23,7 @@ const actionByNode={
  cake_start:'Wave',cake_plate:'Curious',cake_clue:'Nod',cake_slice:'Surprise',cake_photo:'Present',cake_sleep:'Laugh',cake_pair:'Laugh',
  date_walk:'Bow',date_end:'Shy',test3:'PointShelf',test4:'Present',test5:'ShieldRain',test6:'LookAround',test7:'Surprise',test8:'Wave'
 };
-const clipNames={Idle:'自然呼吸',Wave:'挥手问候',Nod:'点头回应',Curious:'好奇歪头',Laugh:'眯眼笑',Bow:'欠身致意',Present:'抬手介绍',LookAround:'左右张望',Shy:'低头浅笑',Surprise:'惊讶抬手',Listen:'安静倾听',PushDoor:'推门',Sip:'端杯轻啜',PointShelf:'指向书架',ShieldRain:'抬臂遮雨'};
+const clipNames={Idle:'自然呼吸',Wave:'挥手问候',Nod:'点头回应',Curious:'好奇歪头',Laugh:'眯眼笑',Bow:'欠身致意',Present:'抬手介绍',LookAround:'左右张望',Shy:'低头浅笑',Surprise:'惊讶抬手',Listen:'安静倾听',PushDoor:'推门',Sip:'端杯轻啜',PointShelf:'指向书架',ShieldRain:'抬臂遮雨',Climb:'上台阶',Sit:'坐着看风景'};
 const clips=window.__MOTION_DATA__||__MOTION_JSON__;
 let room='',inspecting=false,gameNight=null,sceneInit=false,poseX=0,poseTurn=0;
 let skinData=new Float32Array(323),playing='Idle',begin=0,previous=null,expression=null;
@@ -31,11 +31,11 @@ let mio=null,mioInner=null,mioUniforms=null,mioShadow=null;
 const MIO_VS=`
 uniform mat4 joints[20];
 uniform float uTime;
-uniform vec3 uFace,uTint;
+uniform vec3 uFace;
 attribute vec4 aCol;
 attribute vec3 aBind;
 attribute float aTag;
-varying vec3 vC;
+varying vec3 vC,vN,vW; varying float vTag;
 void main(){
  vec3 p=position; vec3 nrm=normal; float tg=aTag;
  if(abs(tg-2.0)<0.5){p.z+=uFace.x*(abs(p.x)*0.34-0.0022);p.x*=1.0+uFace.x*0.19;p.y-=0.00085*uFace.x;}
@@ -46,16 +46,33 @@ void main(){
  for(int k=0;k<20;k++){ if(k==ia) M+=joints[k]*bl; if(k==ib) M+=joints[k]*(1.0-bl); }
  vec3 lp=(M*vec4(p,1.0)).xyz; vec3 ln=normalize(mat3(M)*nrm);
  vec4 wp=modelMatrix*vec4(lp,1.0);
- vec3 wn=normalize(mat3(modelMatrix)*ln);
- float d=max(dot(wn,normalize(vec3(0.35,0.80,0.55))),0.0);
- vec3 viewDir=normalize(cameraPosition-wp.xyz);
- float rim=pow(1.0-max(dot(wn,viewDir),0.0),2.5);
- vC=(aCol.rgb*(0.56+0.52*d)+vec3(0.10)*rim)*uTint;
+ vW=wp.xyz; vN=normalize(mat3(modelMatrix)*ln); vC=aCol.rgb; vTag=tg;
  gl_Position=projectionMatrix*viewMatrix*wp;
 }`;
-const MIO_FS=`precision highp float; varying vec3 vC;
-void main(){ vec3 c=pow(clamp(vC,0.0,1.0),vec3(0.4545)); gl_FragColor=vec4(c,1.0); }`;
-
+/* PBR-ish character shading: hemisphere ambient + warm key (wrapped) + cool fill + rim + hair/eye spec, ACES tonemap. */
+const MIO_FS=`precision highp float;
+uniform vec3 uSunDir,uSunCol,uSkyCol,uGroundCol,uFillDir,uFillCol,uRimCol,uTint;
+uniform float uSpec,uExp;
+varying vec3 vC,vN,vW; varying float vTag;
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
+void main(){
+ vec3 N=normalize(vN),V=normalize(cameraPosition-vW),L=normalize(uSunDir);
+ float wrap=clamp((dot(N,L)+0.32)/1.32,0.0,1.0);
+ float up=clamp(N.y*0.5+0.5,0.0,1.0);
+ vec3 hemi=mix(uGroundCol,uSkyCol,up);
+ float rim=pow(1.0-clamp(dot(N,V),0.0,1.0),2.4);
+ float eye=step(2.5,vTag)*step(vTag,3.5);
+ float brow=step(3.5,vTag)*step(vTag,4.5);
+ float dark=1.0-clamp(dot(vC,vec3(0.30)),0.0,1.0);
+ vec3 H=normalize(L+V);
+ float sp=pow(max(dot(N,H),0.0),mix(26.0,68.0,clamp(dark+brow,0.0,1.0)));
+ vec3 col=vC*(hemi+uSunCol*wrap*0.90+uFillCol*max(dot(N,normalize(uFillDir)),0.0));
+ col+=uRimCol*rim*(0.30+0.70*up)*(0.30+0.70*vC);
+ col+=uSunCol*sp*uSpec*(0.30+0.55*dark+0.75*eye+0.45*brow);
+ col*=uTint;
+ col=aces(col*uExp);
+ gl_FragColor=vec4(pow(col,vec3(1.0/2.2)),1.0);
+}`;
 async function gunzipB64(b64){
  const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
  return await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -97,7 +114,7 @@ async function unpackOutfit(encoded){
 async function initMio(){
  for(const data of __WARDROBE__)wardrobe.push(await unpackOutfit(data));
  const geo=wardrobe[0];
- mioUniforms={joints:{value:Array.from({length:20},()=>new THREE.Matrix4())},uTime:{value:0},uFace:{value:new THREE.Vector3(.2,.05,.2)},uTint:{value:new THREE.Color(1.02,1.0,.98)}};
+ mioUniforms={joints:{value:Array.from({length:20},()=>new THREE.Matrix4())},uTime:{value:0},uFace:{value:new THREE.Vector3(.2,.05,.2)},uTint:{value:new THREE.Color(1,1,1)},uSunDir:{value:new THREE.Vector3(.35,.80,.55).normalize()},uSunCol:{value:new THREE.Color(1.0,1.0,1.06)},uSkyCol:{value:new THREE.Color(.40,.50,.66)},uGroundCol:{value:new THREE.Color(.28,.25,.21)},uFillDir:{value:new THREE.Vector3(-.6,.3,-.5).normalize()},uFillCol:{value:new THREE.Color(.22,.28,.40)},uRimCol:{value:new THREE.Color(.55,.52,.46)},uSpec:{value:.34},uExp:{value:1.14}};
  const mat=new THREE.ShaderMaterial({uniforms:mioUniforms,vertexShader:MIO_VS,fragmentShader:MIO_FS,side:THREE.DoubleSide});
  mio=new THREE.Group(); scene.add(mio);
  mioInner=new THREE.Mesh(geo,mat);
@@ -108,12 +125,47 @@ async function initMio(){
 }
 function computeRoom(){
  const n=nodes[key];
- if(key==='finish')return score>=70?'cafe':'night';
+ if(key==='finish')return score>=GOOD_END?'cafe':'night';
+ if(n.stage)return n.stage==='diner'?'rain':n.stage;
+ const a=actIdx();
+ if(a)return ['books','cinema','rain','aqua','sea','fest'][a-3];
  if(n.brief)return ['books','cinema','rain','aqua','sea','fest'][+key[4]-3];
  if(n.night)return 'night';
  if(key.startsWith('cake_'))return 'cake';
  if(key.startsWith('cafe_')&&!n.door)return 'cafe';
  return 'street';
+}
+/* 光照预设：午后 / 黄昏 / 雨 / 夜 / 祭典（P2-6） */
+const GRADES={
+ afternoon:{night:false,expo:1.18},
+ dusk:{night:false,expo:1.08,sun:.5,sunCol:'#ffb070',hemi:.9,fog:'#efb488',bg:'#efb488'},
+ rain:{night:false,expo:1.02,sun:.12,sunCol:'#c9d6e0',hemi:1.04,fog:'#a7b9c2',bg:'#a7b9c2'},
+ night:{night:true,expo:1.18},
+ fest:{night:true,expo:1.30,fog:'#0c1830',bg:'#0c1830'}
+};
+let gradeCur='';
+function gradeKind(n){
+ if(n&&n.grade&&GRADES[n.grade])return n.grade;
+ if(key==='finish')return score>=GOOD_END?'afternoon':'night';
+ const r=computeRoom();
+ if(r==='night')return 'night';
+ if(r==='fest')return 'fest';
+ if(r==='rain')return 'rain';
+ if(r==='books'||r==='cinema'||r==='cafe'||r==='cake')return 'afternoon';
+ if(r==='aqua'||actIdx())return 'dusk';
+ return 'afternoon';
+}
+function setGrade(kind){
+ kind=GRADES[kind]?kind:'afternoon';
+ const g=GRADES[kind],wantNight=!!g.night;
+ if(gradeCur===kind)return;
+ gradeCur=kind;gameNight=wantNight;
+ setNight(wantNight);
+ renderer.toneMappingExposure=g.expo||1.18;
+ if(kind==='dusk'){sun.intensity=g.sun;sun.color.set(g.sunCol);hemi.intensity=g.hemi;scene.fog.color.set(g.fog);scene.background.set(g.bg)}
+ else if(kind==='rain'){sun.intensity=g.sun;sun.color.set(g.sunCol);hemi.intensity=g.hemi;hemi.color.set('#e6eef2');hemi.groundColor.set('#7f8c8a');scene.fog.color.set(g.fog);scene.background.set(g.bg)}
+ else if(kind==='fest'){scene.fog.color.set(g.fog);scene.background.set(g.bg)}
+ document.body.dataset.grade=kind;
 }
 function applySpotCamera(){
  const s=SPOTS[room]||SPOTS.street;
@@ -149,15 +201,18 @@ updateCamera=function(){
 /* 脚底贴地：从人物站位向下打射线，取 0.35 m 以下最高的可踩网格（路面/步道/碎石地） */
 const gRay=new THREE.Raycaster();gRay.far=3;const gCache={};
 function groundAt(wx,wz){
- const k=wx.toFixed(2)+'|'+wz.toFixed(2);let y=gCache[k];
+ /* V9 二层：walk.floor=1 时把射线起点/允许高度抬到二层，命中露台面 */
+ const fl=(typeof walk!=='undefined'&&walk.floor)?1:0;
+ const ceil=Math.max(.35+fl*1.0,(typeof walk!=='undefined'&&walk.groundCeil)||0);
+ const k=wx.toFixed(2)+'|'+wz.toFixed(2)+'|'+ceil.toFixed(2);let y=gCache[k];
  if(y===undefined){
-  gRay.set(new THREE.Vector3(wx,1.0,wz),new THREE.Vector3(0,-1,0));
+  gRay.set(new THREE.Vector3(wx,ceil+.65,wz),new THREE.Vector3(0,-1,0));
   y=null;
   for(const h of gRay.intersectObjects(scene.children,true)){
    const o=h.object;if(!o.isMesh||!o.visible)continue;
    let q=o,bad=false;while(q){if(q===mio||q===fx.group){bad=true;break}q=q.parent}
    if(bad||o===mioShadow)continue;
-   if(h.point.y>0.35)continue;
+   if(h.point.y>ceil)continue;
    y=h.point.y;break;
   }
   if(y==null)y=UP+.07;
@@ -185,7 +240,7 @@ function fxInit(){
   b.position.set((i-1.5)*.28,0,(i%2)*.2-.1);b.scale.y=.55;g.add(b)}
  g.visible=false; fx.group.add(g); fx.jell=g;
  g=new THREE.Group();
- for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:i%2?'#ffd76a':'#ff9a6a'}));g.add(m)}
+ for(let i=0;i<18;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),new THREE.MeshBasicMaterial({color:i%3===0?'#ffe18a':i%3===1?'#ffb45f':'#ff8d58'}));g.add(m)}
  g.visible=false; fx.group.add(g); fx.fire=g;
  for(const item of [fx.cup,fx.book,fx.umb,fx.jell])item.scale.setScalar(UNIT);
 }
@@ -206,8 +261,8 @@ function updateFx(t){
  if(fx.umb.visible){jointW(9);fx.umb.position.set(_fv.x,Math.max(_fv.y,mio.position.y+.355+.10-.72*UNIT),_fv.z)}
  if(fx.book.visible){jointW(9);fx.book.position.set(_fv.x,_fv.y,_fv.z)}
  if(fx.jell.visible){const p=mio.position,s=SPOTS[room];fx.jell.position.set(p.x+Math.cos(s.theta)*.19,p.y+.22+Math.sin(t/700)*.014,p.z-Math.sin(s.theta)*.19);fx.jell.rotation.y=t/3000}
- if(fx.fire.visible){const s=SPOTS[room],ph=(t/1200)%1;fx.fire.position.set(X(s.x)+.6,UP+2.2+ph*.6,Z(s.y)-.4);
-  fx.fire.children.forEach((m,i)=>{const a=i*Math.PI*2/10,rr=.12+ph*.5;m.position.set(Math.cos(a)*rr,Math.sin(a)*rr,0);m.scale.setScalar(Math.max(.05,1-ph*.7))})}
+ if(fx.fire.visible){const s=SPOTS[room],ph=(t/1200)%1;fx.fire.position.set(X(s.x-.38),UP+.58+ph*.08,Z(s.y+.42));
+  fx.fire.children.forEach((m,i)=>{const a=i*Math.PI*2/18+(i%2)*.17,rr=(.014+ph*.04)*(.45+.55*((i*7)%5)/4);m.position.set(Math.cos(a)*rr,Math.sin(a)*rr,0);m.scale.setScalar(Math.max(.25,.7-ph*.4))})}
 }
 function applyMio(){
  if(!mio)return;
@@ -219,7 +274,11 @@ function applyMio(){
  mio.visible=!inspecting;
  mioShadow.position.set(wx,gy+.008,wz);
  mioShadow.visible=!inspecting;
- mioUniforms.uTint.value.setRGB(gameNight?.60:1.02,gameNight?.66:1.0,gameNight?.86:.98);
+  const U=mioUniforms,ng=!!gameNight;
+ U.uSunCol.value.setRGB(ng?.30:.80,ng?.36:.76,ng?.55:.70); U.uSkyCol.value.setRGB(ng?.12:.30,ng?.16:.38,ng?.27:.52); U.uGroundCol.value.setRGB(ng?.07:.20,ng?.09:.18,ng?.13:.15);
+ U.uFillCol.value.setRGB(ng?.06:.12,ng?.09:.16,ng?.15:.24); U.uRimCol.value.setRGB(ng?.16:.26,ng?.20:.25,ng?.30:.23); U.uSpec.value=ng?.45:.26; U.uExp.value=ng?.95:.98; U.uTint.value.setRGB(ng?.95:1.0,ng?.97:1.0,1.0);
+ if(gradeCur==='dusk'){U.uTint.value.setRGB(1.06,.94,.86);U.uSunCol.value.setRGB(.90,.68,.48)}
+ else if(gradeCur==='rain'){U.uTint.value.setRGB(.92,.96,1.0);U.uSunCol.value.setRGB(.50,.58,.66);U.uSkyCol.value.setRGB(.30,.36,.42)}
 }
 function gameScene(){
  const n=nodes[key], newRoom=computeRoom(), prior=room;
@@ -232,10 +291,13 @@ function gameScene(){
  }else{
   const j=(Object.keys(nodes).indexOf(key)%5-2);poseTurn=j*.04;
  }
- const wantNight=room==='night'||room==='fest';
- if(gameNight!==wantNight){gameNight=wantNight;setNight(wantNight)}
- $('#weather').className='';
+ setGrade(gradeKind(n));
+ $('#weather').className=room==='rain'&&!n.stage?'rain':'';
  applyMio(); applySpotCamera();
+ stageSet();
+ if(gameScene.lastKey!==key){
+  gameScene.lastKey=key;
+ }
  $('#place').textContent=names[room]||'汐见町';
  $('#react').textContent=room==='night'?'看她的反应':'和澪打招呼';
  $('#hint').textContent='';
@@ -246,7 +308,7 @@ function gameScene(){
 function toggleInspect(){
  inspecting=!inspecting;
  $('#focus').textContent=inspecting?'回到澪身边':focusNames[room];
- applyMio(); applySpotCamera();
+ applyMio(); applySpotCamera(); stageSet();
 }
 function react(){
  if(inspecting)toggleInspect();
@@ -259,14 +321,17 @@ let action=-9000,stamp=0;
 function play(name,now=performance.now()){previous=begin?skinData.slice():null;begin=now;playing=name}
 function storyMotion(){
  expression=null;
- const name=actionByNode[key]||(key.endsWith('_bye')?'Wave':key.endsWith('_name')?'Bow':key.endsWith('_night')?'Shy':key==='finish'?(score>=70?'Laugh':'Listen'):delta>10?'Laugh':delta>=7?'Nod':delta===4?'Listen':'Nod');
+ const name=actionByNode[key]||(key.endsWith('_bye')?'Wave':key.endsWith('_name')?'Bow':key.endsWith('_night')?'Shy':key==='finish'?(score>=GOOD_END?'Laugh':'Listen'):delta>10?'Laugh':delta>=7?'Nod':delta===4?'Listen':'Nod');
  play(name);
 }
 function animateMio(t){
  if(!mio)return;
  let elapsed=Math.max(0,t-begin)/1000;
  let clip=clips[playing]||clips.Idle,f=elapsed*12;
- if(playing==='Walk'&&clips.Walk&&walk.on){clip=clips.Walk;f=(walk.phase||0)%(clip.length-1)}
+ const wc=(wardrobe[2]===mioInner.geometry&&clips.WalkC3)?clips.WalkC3:clips.Walk;
+ if(playing==='Walk'&&clips.Walk&&(walk.on||(typeof companionActive==='function'&&companionActive()))){clip=wc;f=(walk.phase||0)%(clip.length-1)}
+ else if(playing==='Climb'&&clips.Climb&&typeof walk!=='undefined'&&walk.climb){clip=clips.Climb;f=(t/1000*15.6)%(clip.length-1)}
+ else if(playing==='Sit'&&clips.Sit&&typeof walk!=='undefined'&&(walk.ride||window.__storyRideOn)){clip=clips.Sit;f=0}
  else if(clip&&f>=clip.length-1){f=(f-clip.length+1)%(clips.Idle.length-1);clip=clips.Idle}
  if(!clip)return;
  let i=Math.floor(f),a=clip[i],b=clip[i+1]||a,u=f-i,mix=previous?Math.min(1,elapsed/.16):1;
@@ -286,12 +351,129 @@ $('#react').onclick=react;
 canvas.addEventListener('pointerdown',e=>{gameLoop.dx=e.clientX;gameLoop.dy=e.clientY});
 canvas.addEventListener('pointerup',e=>{if(!walk.on&&gameLoop.dx!=null&&Math.hypot(e.clientX-gameLoop.dx,e.clientY-gameLoop.dy)<6)react();gameLoop.dx=null});
 document.addEventListener('keydown',e=>{if(e.repeat||document.querySelector('dialog[open]'))return;if(e.code==='KeyR')applySpotCamera();if(e.code==='KeyF')toggleInspect();if(e.code==='KeyE')react();if(e.code==='KeyM')$('#motions').click()});
-$('#motions').onclick=()=>{for(const b of $('#faces').children)b.setAttribute('aria-pressed',String(faces[b.textContent]===expression));$('#motionMenu').showModal()};
+$('#motions').onclick=()=>{for(const b of $('#faces').children)b.setAttribute('aria-pressed',String(faces[b.textContent]===expression));$('#motionMenu').showModal();$('#motionMenu').scrollTop=0};
 $('#closeMoves').onclick=()=>$('#motionMenu').close();
 const faces={'剧情自动':null,'浅笑':[.56,.07,.24],'眯眼笑':[1,1,.42],'惊讶':[-.63,0,1],'若有所思':[-.55,.21,-.85],'俏皮':[.92,.34,.84]};
 for(const [label,face] of Object.entries(faces))button($('#faces'),label,()=>{expression=face;$('#motionMenu').close();if(inspecting)toggleInspect()});
 for(const [id,label] of Object.entries(clipNames))button($('#moveList'),label,()=>{$('#motionMenu').close();if(inspecting)toggleInspect();play(id)});
 function endClip(){}
+/* ===== P1-B 剧情室内舞台：同源 iframe 作背景；file:// 跨源时由房间页按 ?stage=1 自行取景并 postMessage 就绪 ===== */
+const STAGE_SHOT={
+ cafe:{angle:.62,pitch:.30,zoom:.92}, cake:{angle:-.55,pitch:.32,zoom:.95},
+ books:{angle:.55,pitch:.28,zoom:.90}, cinema:{angle:0,pitch:.26,zoom:.86},
+ diner:{angle:.50,pitch:.30,zoom:.95}, aqua:{angle:.12,pitch:.22,zoom:.80}
+};
+const STAGE_PRE={books:'cinema',cinema:'diner',diner:'aqua'};
+const stage={want:'',ready:'',frame:null,timer:0,pre:null,failed:'',loadedUrl:''};
+let __render0=null;
+function townPause(on){if(!__render0)__render0=renderer.render;renderer.render=on?function(){}:__render0}
+function stageUrl(r,pre){
+ const s=STAGE_SHOT[r]||{};
+ return 'rooms_v4/'+r+'.html?outfit='+(dateIndex()+1)+(pre?'&pre=1':'')+'&stage=1&a='+(s.angle??.35)+'&p='+(s.pitch??.3)+'&z='+(s.zoom??1);
+}
+function stageInject(w){
+ try{
+  const d=w&&w.document;if(!d)return;
+  if(d.getElementById('stageStyle'))return;
+  const st=d.createElement('style');st.id='stageStyle';
+  st.textContent='html,body{background:#d9d2c3!important}header,aside,footer,details,#msg{display:none!important}canvas{cursor:default!important}';
+  (d.head||d.documentElement).append(st);
+ }catch(e){}
+}
+function stageShot(r,w){
+ const s=STAGE_SHOT[r]||{angle:.35,pitch:.3,zoom:1};
+ try{
+  w.eval('if(typeof view==="function")view(0);angle='+s.angle+';pitch='+s.pitch+';zoom='+s.zoom+';if(typeof draw==="function")draw();');
+ }catch(e){}
+}
+function stageDone(r){
+ if(stage.ready===r||stage.want!==r)return;
+ stage.ready=r;clearTimeout(stage.timer);stage.timer=0;stage.failed='';
+ const w=stage.frame&&stage.frame.contentWindow;
+ if(w){stageInject(w);stageShot(r,w)}
+ const el=$('#storyStage');if(el)el.classList.add('on');
+}
+window.addEventListener('message',e=>{
+ const f=stage.frame;
+ if(f&&e.source===f.contentWindow&&e.data&&e.data.roomReady&&stage.want&&e.data.roomReady===stage.want){
+  stage.loadedUrl=f.dataset.src||'';stageDone(stage.want);
+ }
+});
+function stageHide(){
+ const el=$('#storyStage');
+ stage.want='';stage.ready='';
+ clearTimeout(stage.timer);stage.timer=0;
+ if(el){el.hidden=true;el.classList.remove('on')}
+ document.body.classList.remove('staged');
+ townPause(false);
+ if(stage.pre){try{stage.pre.remove()}catch(e){}stage.pre=null}
+}
+function stageFail(r){
+ clearTimeout(stage.timer);stage.timer=0;stage.failed=r;stage.ready='';stage.want='';
+ const el=$('#storyStage');if(el){el.hidden=true;el.classList.remove('on')}
+ document.body.classList.remove('staged');
+ townPause(false);
+ const h=$('#hint');if(h&&!h.textContent){h.textContent='室内场景没来得及打开，先留在门外看看。';setTimeout(()=>{if(h.textContent==='室内场景没来得及打开，先留在门外看看。')h.textContent=''},2400)}
+}
+function stagePreload(r){
+ if(!r||stage.pre||!STAGE_PRE[r])return;
+ const f=document.createElement('iframe');f.hidden=true;f.setAttribute('aria-hidden','true');f.src=stageUrl(STAGE_PRE[r],1);
+ f.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;opacity:0;pointer-events:none;border:0';
+ document.body.append(f);stage.pre=f;
+}
+function stageSet(){
+ const el=$('#storyStage');if(!el)return;
+ const n=nodes[key];
+ const want=(typeof walk!=='undefined'&&walk.on)||inspecting||!n||!n.stage?'':n.stage;
+ if(!want){if(!el.hidden)stageHide();return}
+ if(stage.failed===want)return;
+ if(stage.want===want)return;
+ const r=want;
+ stage.want=r;stage.ready='';stage.failed='';
+ clearTimeout(stage.timer);
+ if(stage.pre){try{stage.pre.remove()}catch(e){}stage.pre=null}
+ el.hidden=false;el.classList.remove('on');
+ document.body.classList.add('staged');
+ townPause(true);
+ const f=stage.frame=$('#stageFrame');
+ const url=stageUrl(r);
+ stagePreload(r);
+ if(f.dataset.src===url&&stage.loadedUrl===url){
+  stage.timer=setTimeout(()=>{if(stage.want===r&&stage.ready!==r)stageDone(r)},60);
+  return;
+ }
+ stage.timer=setTimeout(()=>{if(stage.want===r&&stage.ready!==r)stageFail(r)},9000);
+ f.onload=()=>{
+  if(stage.want!==r)return;
+  stage.loadedUrl=url;
+  const w=f.contentWindow;stageInject(w);
+  try{
+   const wait=()=>{
+    if(stage.want!==r)return;
+    if(w&&typeof w.view==='function'){
+     stageInject(w);stageShot(r,w);
+     setTimeout(()=>{if(stage.want===r&&stage.ready!==r)stageDone(r)},280);
+    }else setTimeout(wait,80);
+   };
+   wait();
+  }catch(e){ // file:// 下 iframe 跨源：房间页自行取景，等它 postMessage 就绪
+   clearTimeout(stage.timer);
+   stage.timer=setTimeout(()=>{if(stage.want===r&&stage.ready!==r)stageFail(r)},6000);
+  }
+ };
+ if(f.dataset.src!==url){f.dataset.src=url;stage.loadedUrl='';f.src=url}
+}
+$('#snap').onclick=()=>{
+ const h=$('#hint');
+ if(!(walk.on||inspecting)){$('#motionMenu').close();h.textContent='先按 G 自由漫游（或 F 观察），再回来和她合影。';clearTimeout($('#snap').t);$('#snap').t=setTimeout(()=>{if(h.textContent.startsWith('先按 G'))h.textContent=''},2200);return}
+ try{
+  renderer.render(scene,camera);
+  const src=canvas.toDataURL('image/jpeg',.9);
+  photos.push({src,name:'和澪的合影 · '+(clipNames[playing]||'自然呼吸'),pose:playing});
+  $('#motionMenu').close();
+  h.textContent='已收进「我的街拍」 · 手机 → 相册查看。';clearTimeout($('#snap').t);$('#snap').t=setTimeout(()=>{if(h.textContent.startsWith('已收进'))h.textContent=''},2400);
+ }catch(e){h.textContent='这次没拍成，再按一次试试。'}
+};
 /* 真开门：在咖啡店立面上放一扇可绕铰链转动的门（原门视频已删除） */
 let cafeDoor=null,doorAngle=0;
 function makeCafeDoor(){
@@ -317,9 +499,14 @@ function updateDoor(dt){
 }
 canvas.id='world';document.body.classList.add('game');
 
+
+
 async function bootGame(){
  try{
+  const ld=$('#loading');if(ld)ld.textContent='正在载入澪…';
+  await new Promise(r=>requestAnimationFrame(()=>r()));
   await initMio();
+  if(ld)ld.textContent='正在布置相册…';
   makeCafeDoor();
   begin=performance.now();
   resume();

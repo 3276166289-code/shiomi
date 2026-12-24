@@ -1,0 +1,446 @@
+{
+ "note": "汐见町音频清单（已接入 build/game/audio.js，素材外置 audio/）",
+ "format": "mp3 44.1k",
+ "bgm": [
+  {
+   "cue": "title",
+   "file": "bgm/bgm_title.mp3",
+   "title": "夏の始まり",
+   "use": "标题 / 开场·主菜单",
+   "loop": true,
+   "duration": 91.43
+  },
+  {
+   "cue": "street",
+   "file": "bgm/bgm_street.mp3",
+   "title": "午后的站前通",
+   "use": "主街·午后（第一幕日常）",
+   "loop": true,
+   "duration": 73.85
+  },
+  {
+   "cue": "cafe",
+   "file": "bgm/bgm_cafe.mp3",
+   "title": "靠窗的位置",
+   "use": "咖啡店",
+   "loop": true,
+   "duration": 75.79
+  },
+  {
+   "cue": "cake",
+   "file": "bgm/bgm_cake.mp3",
+   "title": "草莓要掉下来了",
+   "use": "甜品店",
+   "loop": true,
+   "duration": 71.11
+  },
+  {
+   "cue": "night",
+   "file": "bgm/bgm_night.mp3",
+   "title": "初遇的夜晚",
+   "use": "夜·初遇当晚",
+   "loop": true,
+   "duration": 82.29
+  },
+  {
+   "cue": "books",
+   "file": "bgm/bgm_books.mp3",
+   "title": "纸页与旧时光",
+   "use": "旧书店",
+   "loop": true,
+   "duration": 77.84
+  },
+  {
+   "cue": "cinema",
+   "file": "bgm/bgm_cinema.mp3",
+   "title": "黑暗里等字幕",
+   "use": "电影院",
+   "loop": true,
+   "duration": 72.73
+  },
+  {
+   "cue": "rain",
+   "file": "bgm/bgm_rain.mp3",
+   "title": "雨变小了",
+   "use": "雨天餐厅",
+   "loop": true,
+   "duration": 73.85
+  },
+  {
+   "cue": "aqua",
+   "file": "bgm/bgm_aqua.mp3",
+   "title": "小伞一样的水母",
+   "use": "水族馆",
+   "loop": true,
+   "duration": 84.71
+  },
+  {
+   "cue": "sea",
+   "file": "bgm/bgm_sea.mp3",
+   "title": "风好大呀",
+   "use": "防波堤·海",
+   "loop": true,
+   "duration": 78.14
+  },
+  {
+   "cue": "fest",
+   "file": "bgm/bgm_fest.mp3",
+   "title": "再靠过来一点",
+   "use": "夏日祭",
+   "loop": true,
+   "duration": 60.95
+  },
+  {
+   "cue": "ending_good",
+   "file": "bgm/bgm_ending_good.mp3",
+   "title": "第二个夏天 · 第三十一张",
+   "use": "好结局",
+   "loop": true,
+   "duration": 98.18
+  },
+  {
+   "cue": "ending_bad",
+   "file": "bgm/bgm_ending_bad.mp3",
+   "title": "第三十一页空白",
+   "use": "坏结局（孤独终老）",
+   "loop": true,
+   "duration": 77.42
+  },
+  {
+   "cue": "album",
+   "file": "bgm/bgm_album.mp3",
+   "title": "翻回相册",
+   "use": "相册 / 回忆界面",
+   "loop": true,
+   "duration": 52.17
+  }
+ ],
+ "amb": [
+  {
+   "cue": "sea",
+   "file": "amb/amb_sea.mp3",
+   "title": "海浪",
+   "use": "室外·海边/防波堤",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "rain_out",
+   "file": "amb/amb_rain_out.mp3",
+   "title": "室外雨",
+   "use": "雨天外景",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "rain_in",
+   "file": "amb/amb_rain_in.mp3",
+   "title": "室内窗雨",
+   "use": "雨天餐厅/室内",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "cicada",
+   "file": "amb/amb_cicada.mp3",
+   "title": "午后蝉鸣",
+   "use": "室外·夏日午后",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "street",
+   "file": "amb/amb_street.mp3",
+   "title": "街道空气",
+   "use": "主街漫游",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "night",
+   "file": "amb/amb_night.mp3",
+   "title": "夜晚虫鸣",
+   "use": "夜·漫游/初遇当晚",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "aqua",
+   "file": "amb/amb_aqua.mp3",
+   "title": "水族馆",
+   "use": "水族馆",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "fest",
+   "file": "amb/amb_fest.mp3",
+   "title": "祭典人群",
+   "use": "夏日祭",
+   "loop": true,
+   "duration": 12.0
+  },
+  {
+   "cue": "shop_cafe",
+   "file": "amb/amb_shop_cafe.mp3",
+   "title": "咖啡店底噪",
+   "use": "店内·咖啡/甜品",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "shop_sweet",
+   "file": "amb/amb_shop_sweet.mp3",
+   "title": "甜品店底噪",
+   "use": "店内·甜品店",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "shop_books",
+   "file": "amb/amb_shop_books.mp3",
+   "title": "旧书店底噪",
+   "use": "店内·旧书店/电影院",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "shop_goods",
+   "file": "amb/amb_shop_goods.mp3",
+   "title": "杂货服装店底噪",
+   "use": "店内·杂货/服装",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "shop_diner",
+   "file": "amb/amb_shop_diner.mp3",
+   "title": "餐厅底噪",
+   "use": "店内·餐饮",
+   "loop": true,
+   "duration": 10.0
+  },
+  {
+   "cue": "station",
+   "file": "amb/amb_station.mp3",
+   "title": "车站底噪",
+   "use": "车站/站台",
+   "loop": true,
+   "duration": 12.0
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "shutter",
+   "file": "sfx/shutter.mp3",
+   "title": "快门",
+   "use": "拍照入册 / 合影",
+   "duration": 0.42
+  },
+  {
+   "cue": "chime",
+   "file": "sfx/chime.mp3",
+   "title": "风铃门铃",
+   "use": "推门 cafe_door / cake_start",
+   "duration": 1.9
+  },
+  {
+   "cue": "cup",
+   "file": "sfx/cup.mp3",
+   "title": "杯碟",
+   "use": "端杯 / 放下",
+   "duration": 0.75
+  },
+  {
+   "cue": "bubble",
+   "file": "sfx/bubble.mp3",
+   "title": "水泡",
+   "use": "水族馆",
+   "duration": 1.3
+  },
+  {
+   "cue": "heartbeat",
+   "file": "sfx/heartbeat.mp3",
+   "title": "心跳",
+   "use": "好感上升（心形跳动）",
+   "duration": 1.0
+  },
+  {
+   "cue": "firework",
+   "file": "sfx/firework.mp3",
+   "title": "烟花",
+   "use": "夏日祭",
+   "duration": 3.4
+  },
+  {
+   "cue": "page",
+   "file": "sfx/page.mp3",
+   "title": "翻页",
+   "use": "相册 / 剧情推进",
+   "duration": 0.42
+  },
+  {
+   "cue": "door_hinge",
+   "file": "sfx/door_hinge.mp3",
+   "title": "木门推开",
+   "use": "cafe_door 2 秒门轴动画",
+   "duration": 2.0
+  },
+  {
+   "cue": "step_wood",
+   "file": "sfx/step_wood.mp3",
+   "title": "脚步·木地板",
+   "use": "室内漫游",
+   "duration": 0.28
+  },
+  {
+   "cue": "step_stone",
+   "file": "sfx/step_stone.mp3",
+   "title": "脚步·石板",
+   "use": "主街/站前通",
+   "duration": 0.22
+  },
+  {
+   "cue": "step_sand",
+   "file": "sfx/step_sand.mp3",
+   "title": "脚步·沙地",
+   "use": "防波堤/沙湾",
+   "duration": 0.32
+  },
+  {
+   "cue": "cam_wind",
+   "file": "sfx/cam_wind.mp3",
+   "title": "过片上弦",
+   "use": "相机 / 折纸相机试拍前",
+   "duration": 0.6
+  },
+  {
+   "cue": "cam_focus",
+   "file": "sfx/cam_focus.mp3",
+   "title": "对焦",
+   "use": "取景",
+   "duration": 0.42
+  },
+  {
+   "cue": "rewind",
+   "file": "sfx/rewind.mp3",
+   "title": "翻回相册 / 重拍",
+   "use": "底片回溯",
+   "duration": 1.8
+  },
+  {
+   "cue": "gift_paper",
+   "file": "sfx/gift_paper.mp3",
+   "title": "送礼",
+   "use": "手绘兔子卡片 / 折纸相机",
+   "duration": 1.0
+  },
+  {
+   "cue": "ferris_start",
+   "file": "sfx/ferris_start.mp3",
+   "title": "摩天轮启动",
+   "use": "摩天轮乘坐",
+   "duration": 2.4
+  },
+  {
+   "cue": "train",
+   "file": "sfx/train.mp3",
+   "title": "列车经过",
+   "use": "车站 / 铁路",
+   "duration": 3.6
+  },
+  {
+   "cue": "vending",
+   "file": "sfx/vending.mp3",
+   "title": "自动贩卖机",
+   "use": "漫游互动",
+   "duration": 1.0
+  },
+  {
+   "cue": "register",
+   "file": "sfx/register.mp3",
+   "title": "收银",
+   "use": "店内互动",
+   "duration": 0.55
+  }
+ ],
+ "ui": [
+  {
+   "cue": "ui_click",
+   "file": "ui/ui_click.mp3",
+   "title": "按钮点击",
+   "use": "全部按钮",
+   "duration": 0.09
+  },
+  {
+   "cue": "ui_hover",
+   "file": "ui/ui_hover.mp3",
+   "title": "悬停",
+   "use": "选项 / 卡片",
+   "duration": 0.06
+  },
+  {
+   "cue": "ui_select",
+   "file": "ui/ui_select.mp3",
+   "title": "选项确认",
+   "use": "剧情选项",
+   "duration": 0.3
+  },
+  {
+   "cue": "ui_phone_open",
+   "file": "ui/ui_phone_open.mp3",
+   "title": "手机打开",
+   "use": "手机 App",
+   "duration": 0.34
+  },
+  {
+   "cue": "ui_phone_close",
+   "file": "ui/ui_phone_close.mp3",
+   "title": "手机关闭",
+   "use": "手机 App",
+   "duration": 0.3
+  },
+  {
+   "cue": "ui_app_switch",
+   "file": "ui/ui_app_switch.mp3",
+   "title": "切换 App",
+   "use": "手机内",
+   "duration": 0.13
+  },
+  {
+   "cue": "ui_message",
+   "file": "ui/ui_message.mp3",
+   "title": "澪的消息",
+   "use": "收到消息",
+   "duration": 0.65
+  },
+  {
+   "cue": "ui_heart",
+   "file": "ui/ui_heart.mp3",
+   "title": "心形点亮",
+   "use": "好感上升",
+   "duration": 0.55
+  },
+  {
+   "cue": "ui_save",
+   "file": "ui/ui_save.mp3",
+   "title": "存档完成",
+   "use": "自动存档提示",
+   "duration": 0.6
+  },
+  {
+   "cue": "ui_transition",
+   "file": "ui/ui_transition.mp3",
+   "title": "幕间转场",
+   "use": "换幕 / 进入第三幕",
+   "duration": 1.5
+  },
+  {
+   "cue": "ui_type",
+   "file": "ui/ui_type.mp3",
+   "title": "逐字打字",
+   "use": "对话逐字（可选，26ms/字）",
+   "duration": 0.04
+  }
+ ]
+}

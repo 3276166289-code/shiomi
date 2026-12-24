@@ -10,7 +10,7 @@ def run(name, probe, shot=True, budget=12000):
     page = page.replace('</body>', probe + '</body>', 1)
     f = d / f'_test_{name}.html'
     f.write_text(page, 'utf8')
-    args = [exe, '--headless', '--no-first-run', '--no-default-browser-check',
+    args = [exe, '--headless=new', '--no-first-run', '--no-default-browser-check',
             '--user-data-dir=' + str(d / 'profile'), '--enable-unsafe-swiftshader', '--use-angle=swiftshader',
             '--window-size=1400,900', '--virtual-time-budget=' + str(budget), '--dump-dom', f.as_uri()]
     r = subprocess.run(args, capture_output=True, timeout=480, creationflags=subprocess.CREATE_NO_WINDOW)
@@ -18,7 +18,7 @@ def run(name, probe, shot=True, budget=12000):
     m = re.search(r'<title>(.*?)</title>', out)
     print(name, '->', m.group(1) if m else 'none')
     if shot:
-        r2 = subprocess.run([exe, '--headless', '--no-first-run', '--no-default-browser-check',
+        r2 = subprocess.run([exe, '--headless=new', '--no-first-run', '--no-default-browser-check',
                              '--user-data-dir=' + str(d / 'profile'), '--enable-unsafe-swiftshader', '--use-angle=swiftshader',
                              '--window-size=1400,900', '--virtual-time-budget=' + str(budget),
                              '--screenshot=' + str(root / 'review' / (name + '.png')), f.as_uri()],

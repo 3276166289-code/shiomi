@@ -1,0 +1,539 @@
+{
+ "nodes": {
+  "t3_in": {
+   "brief": true,
+   "stage": "books",
+   "beat": {
+    "time": "DAY 03 / 13:40",
+    "place": "旧书店 汐见书房"
+   },
+   "speaker": "旧书店 汐见书房 · 13:40",
+   "text": "午后的旧书店有一股晒过的纸味。风铃在门后响了一声，澪抱着一个牛皮纸包，从书架后面探出头来。",
+   "next": "t3_a"
+  },
+  "t3_a": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "夏川澪",
+   "text": "“买了本新相册！”她把纸包拆开，里面是一册空空的相册，封面只印了一个数字：30。她翻了两页，忽然抬起头。",
+   "next": "test3"
+  },
+  "test3": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "第三幕 · 旧书店",
+   "text": "老板说这本空相册只能放三十张。要是第三十一张特别好看怎么办？",
+   "choices": [
+    {
+     "label": "“我给你再买一本。”",
+     "delta": 4,
+     "next": "test3_0"
+    },
+    {
+     "label": "把封底的纸袋翻出来，偷偷塞进两人的合照。",
+     "delta": 6,
+     "next": "test3_1"
+    },
+    {
+     "label": "“到时候挑掉一张就好。”",
+     "delta": 0,
+     "next": "test3_2"
+    }
+   ]
+  },
+  "test3_0": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "夏川澪",
+   "text": "成交！我先把第二本的封面画了。",
+   "photo": {
+    "n": 25,
+    "title": "只能放三十张",
+    "caption": "她真的在封底又画了一本相册，封面上写了个歪歪扭扭的「31」。"
+   },
+   "next": "t3_out"
+  },
+  "test3_1": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "夏川澪",
+   "text": "哇，隐藏关卡！那这张就归咱俩保密。",
+   "photo": {
+    "n": 25,
+    "title": "只能放三十张",
+    "caption": "封底的纸袋鼓了一小块。她按了按，当没看见，耳朵却红了。"
+   },
+   "next": "t3_out"
+  },
+  "test3_2": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "夏川澪",
+   "text": "我试过。每次挑到最后，反倒想多洗两张。",
+   "photo": {
+    "n": 25,
+    "title": "只能放三十张",
+    "caption": "她把新相册抱进怀里，抱得比刚才更紧了点。"
+   },
+   "next": "t3_out"
+  },
+  "t3_out": {
+   "brief": true,
+   "stage": "books",
+   "speaker": "旧书店 · 门口",
+   "text": "出门时门后的风铃又响了一次。她把空相册换到背光的那只手上：“下一站要趁亮，去一个黑一点的地方。”",
+   "next": "t4_in"
+  },
+  "t4_in": {
+   "brief": true,
+   "stage": "cinema",
+   "beat": {
+    "time": "DAY 03 / 15:20",
+    "place": "潮见电影院"
+   },
+   "speaker": "潮见电影院 · 15:20",
+   "text": "售票处的灯箱只亮了一半。影厅里冷气很足，屏幕还黑着，澪已经找到座位，拍了拍旁边的椅背，把两个人的外套并排放好。",
+   "next": "t4_a"
+  },
+  "t4_a": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "夏川澪",
+   "text": "“我小时候第一次来这儿，看的是表姐推荐的一部老片子。”她把声音压低，指了指银幕，“这一部也有她，名字在很后面，得一秒不差地盯着。”",
+   "next": "test4"
+  },
+  "test4": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "第四幕 · 电影院",
+   "text": "散场灯亮了，澪还在盯着字幕。“等一下，我表姐参与了这部片子的录音！”",
+   "choices": [
+    {
+     "label": "“我先出去找个吃饭的地方。”",
+     "delta": 0,
+     "next": "test4_0"
+    },
+    {
+     "label": "坐回去，和她一人盯半边银幕。",
+     "delta": 6,
+     "next": "test4_1"
+    },
+    {
+     "label": "“她还参与过哪些电影？”",
+     "delta": 4,
+     "next": "test4_2"
+    }
+   ]
+  },
+  "test4_0": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "夏川澪",
+   "text": "行，我找到名字就去找你。",
+   "photo": {
+    "n": 26,
+    "title": "字幕里的名字",
+    "caption": "字幕滚完，影厅里只剩她一个人，还坐在座位上没动。"
+   },
+   "next": "t4_out"
+  },
+  "test4_1": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "夏川澪",
+   "text": "左边交给你！……看到啦！快看，她名字后面还跟了只小猫！",
+   "photo": {
+    "n": 26,
+    "title": "字幕里的名字",
+    "caption": "两颗脑袋凑在银幕的光里，她指着字幕回头冲你笑，像个刚拆到礼物的小孩。"
+   },
+   "next": "t4_out"
+  },
+  "test4_2": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "夏川澪",
+   "text": "等我找到她就给你列片单！",
+   "photo": {
+    "n": 26,
+    "title": "字幕里的名字",
+    "caption": "她掏出手机，在备忘录里认认真真记下了第一个名字。"
+   },
+   "next": "t4_out"
+  },
+  "t4_out": {
+   "brief": true,
+   "stage": "cinema",
+   "speaker": "影厅门口 · 16:40",
+   "text": "自动门一开，外面的光像一盆温水泼过来。天色暗了一点，空气里多了股潮味——外面下过阵雨了。",
+   "next": "t5_in"
+  },
+  "t5_in": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "beat": {
+    "time": "DAY 03 / 16:50",
+    "place": "雨天餐厅 食堂 みなと"
+   },
+   "speaker": "食堂 みなと · 16:50",
+   "text": "窗外在下雨。食堂里炖着汤，玻璃上全是水汽。澪挑了个靠窗的位子坐下，把湿漉漉的伞靠在脚边。",
+   "next": "t5_a"
+  },
+  "t5_a": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "夏川澪",
+   "text": "她翻包找纸巾，摸到一张折了又折的纸。纸边被手心的汗洇软了，她把它在桌面上摊平，又停了一会儿。",
+   "next": "test5"
+  },
+  "test5": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "第五幕 · 雨天餐厅",
+   "text": "她从包里抽出一张皱巴巴的报名表。“外地摄影班，明天截止。我连作品都选好了，居然还没敢交。”",
+   "choices": [
+    {
+     "label": "“最让你犹豫的是什么？”",
+     "delta": 6,
+     "next": "test5_0"
+    },
+    {
+     "label": "“给我看看你选的照片？”",
+     "delta": 4,
+     "next": "test5_1"
+    },
+    {
+     "label": "“今晚先把饭吃完吧。”",
+     "delta": 0,
+     "next": "test5_2"
+    }
+   ]
+  },
+  "test5_0": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "夏川澪",
+   "text": "怕去了才发现自己很普通。好啦，说出来就没那么吓人了。",
+   "photo": {
+    "n": 27,
+    "title": "雨停在窗外",
+    "caption": "报名表被她抚平了三次，最后压在热茶杯底下。"
+   },
+   "next": "t5_out"
+  },
+  "test5_1": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "夏川澪",
+   "text": "从这张开始！你猜这只猫后来跳哪儿去了？",
+   "photo": {
+    "n": 27,
+    "title": "雨停在窗外",
+    "caption": "她一张张翻给你看，每一张照片里的猫都不重样。"
+   },
+   "next": "t5_out"
+  },
+  "test5_2": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "夏川澪",
+   "text": "嗯。那我回去再想想。",
+   "photo": {
+    "n": 27,
+    "title": "雨停在窗外",
+    "caption": "雨声替她把剩下的话说完了。汤端上来的时候还冒着热气。"
+   },
+   "next": "t5_out"
+  },
+  "t5_out": {
+   "brief": true,
+   "stage": "diner",
+   "grade": "rain",
+   "speaker": "食堂 みなと · 17:50",
+   "text": "雨在不知不觉里停了。她把报名表收回包里，拉链按到底，像给什么东西上好了发条：“走，去看点不会说话的。”",
+   "next": "t6_in"
+  },
+  "t6_in": {
+   "brief": true,
+   "stage": "aqua",
+   "beat": {
+    "time": "DAY 03 / 18:20",
+    "place": "潮见水族馆"
+   },
+   "speaker": "潮见水族馆 · 18:20",
+   "text": "推开玻璃门，凉气裹着一点海水的咸味扑过来。票根还捏在手里，澪已经站到那面顶到天花板的大缸前——今天她没有举相机。",
+   "next": "t6_a"
+  },
+  "t6_a": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "夏川澪",
+   "text": "水母缸的灯暗下来，一群透明的小伞拖着长触须，一开一合地往上飘。她仰着头，手指停在玻璃前，没有去够快门。",
+   "next": "test6",
+   "echo": {
+    "when": {
+     "gift": "手绘兔子卡片"
+    },
+    "text": "她从相机包里翻出你送的兔子卡片，夹在寄物柜钥匙牌上：“让它也看看水母。”"
+   }
+  },
+  "test6": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "第六幕 · 水族馆",
+   "text": "澪在水母缸前收起相机。“今天我想试试，不拍照能不能记住一种蓝。”",
+   "choices": [
+    {
+     "label": "“像车站最后一班电车开走以后的天。”",
+     "delta": 4,
+     "next": "test6_0"
+    },
+    {
+     "label": "“要不我帮你拍一张留底？”",
+     "delta": 0,
+     "next": "test6_1"
+    },
+    {
+     "label": "把手机收起来，陪她看完一整轮灯光。",
+     "delta": 6,
+     "next": "test6_2"
+    }
+   ]
+  },
+  "test6_0": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "夏川澪",
+   "text": "有点像！不过这里面还飘着几把透明小伞。",
+   "photo": {
+    "n": 28,
+    "title": "不按快门的蓝",
+    "caption": "她没拍水母，把镜头转过来，拍下你仰头看缸的样子。"
+   },
+   "next": "t6_out"
+  },
+  "test6_1": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "夏川澪",
+   "text": "今天先放过快门吧，它都加班一个夏天啦。",
+   "photo": {
+    "n": 28,
+    "title": "不按快门的蓝",
+    "caption": "快门今天请假。水母替它值班。"
+   },
+   "next": "t6_out"
+  },
+  "test6_2": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "夏川澪",
+   "text": "刚才那一秒，蓝得像汽水。以后我一说汽水蓝，你就知道是哪种了！",
+   "photo": {
+    "n": 28,
+    "title": "不按快门的蓝",
+    "caption": "一整轮灯光暗下去又亮起来，两个人的影子并排映在玻璃上。"
+   },
+   "next": "t6_out"
+  },
+  "t6_out": {
+   "brief": true,
+   "stage": "aqua",
+   "speaker": "潮见水族馆 · 出口",
+   "text": "出口的纪念章在手背上压出一只小水母。她把冰凉的手背贴过来给你看：“你看，它跟出来了。”",
+   "next": "t7_in"
+  },
+  "t7_in": {
+   "brief": true,
+   "grade": "dusk",
+   "beat": {
+    "time": "DAY 03 / 19:20",
+    "place": "防波堤"
+   },
+   "speaker": "汐见町防波堤 · 19:20",
+   "text": "海边的风比街上大了一截。防波堤的灯刚亮，海面是灰蓝色的，浪一下一下拍在脚下。澪一路小跑上了堤，忽然停住，从口袋里掏出一封捏得发软的信。",
+   "next": "t7_a"
+  },
+  "t7_a": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "夏川澪",
+   "text": "“早上到的，我一直忍着没拆。”她把信举到灯下，又塞回你手里，“……你帮我拆。不对，还是我自己来。”",
+   "next": "test7"
+  },
+  "test7": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "第七幕 · 防波堤",
+   "text": "“我考上啦！”她举起录取信，跑出几步又折回来。“下个月出发。你刚才怎么没说话？”",
+   "choices": [
+    {
+     "label": "“我舍不得你走，也真替你开心。”",
+     "delta": 6,
+     "next": "test7_0"
+    },
+    {
+     "label": "“没什么，海风太大了。”",
+     "delta": 0,
+     "next": "test7_1"
+    },
+    {
+     "label": "“第一堂课是什么时候？”",
+     "delta": 4,
+     "next": "test7_2"
+    }
+   ]
+  },
+  "test7_0": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "夏川澪",
+   "text": "那就都说出来啊！我还想让你第一个听见这个好消息呢。",
+   "photo": {
+    "n": 29,
+    "title": "录取信与海风",
+    "caption": "她把录取信举高，风把信纸吹得哗哗响，她笑得比浪还大声。"
+   },
+   "next": "t7_out"
+  },
+  "test7_1": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "夏川澪",
+   "text": "是挺大的。走吧，下去避避风。",
+   "photo": {
+    "n": 29,
+    "title": "录取信与海风",
+    "caption": "她把信抱在怀里，替你挡住了迎面吹来的风。"
+   },
+   "next": "t7_out"
+  },
+  "test7_2": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "夏川澪",
+   "text": "九月三号！我要坐最前排。",
+   "photo": {
+    "n": 29,
+    "title": "录取信与海风",
+    "caption": "她掰着手指数日子，好像已经坐进了九月第一排的教室。"
+   },
+   "next": "t7_out"
+  },
+  "t7_out": {
+   "brief": true,
+   "grade": "dusk",
+   "speaker": "通往夏日祭的坡道 · 19:50",
+   "text": "防波堤的灯在身后拉出两条长影子。坡道尽头传来太鼓声和烟火摊的吆喝，她抓住你的袖口：“快走快走，要开始了！”",
+   "next": "t8_in"
+  },
+  "t8_in": {
+   "brief": true,
+   "grade": "fest",
+   "beat": {
+    "time": "DAY 03 / 20:10",
+    "place": "夏日祭"
+   },
+   "speaker": "夏日祭 · 20:10",
+   "text": "摊位的灯笼一排排亮到坡顶，苹果糖的甜味混着章鱼烧的酱香。澪支好三脚架，把相机设成十秒倒计时，然后回头看你。",
+   "next": "t8_a"
+  },
+  "t8_a": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "夏川澪",
+   "text": "“说好了啊，这是第三十张。”她低头把相册最后一页的塑料膜揭开，又拍了拍旁边空着的位置。远处传来第一声闷响，人群齐刷刷仰起了头。",
+   "next": "test8"
+  },
+  "test8": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "第八幕 · 夏日祭",
+   "text": "第一朵烟花升起。澪支好相机，按下十秒倒计时。“第三十张！这回你可不许只露半截袖子。”",
+   "choices": [
+    {
+     "label": "站到她旁边，朝镜头比个兔耳朵。",
+     "delta": 4,
+     "next": "test8_0"
+    },
+    {
+     "label": "站到她身边。“明年夏天，还一起拍吗？”",
+     "delta": 6,
+     "next": "test8_1"
+    },
+    {
+     "label": "替她扶稳三脚架，留在镜头外。",
+     "delta": 0,
+     "next": "test8_2"
+    }
+   ]
+  },
+  "test8_0": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "夏川澪",
+   "text": "哈哈，明年我要把这招教给全镇的人。",
+   "photo": {
+    "n": 30,
+    "title": "第三十张 · 两个人",
+    "caption": "倒计时“滴”的一声，两只兔耳朵同时竖了起来。"
+   },
+   "next": "t8_out",
+   "echo": {
+    "when": {
+     "gift": "折纸相机"
+    },
+    "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+   }
+  },
+  "test8_1": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "夏川澪",
+   "text": "快门都要响了，你偏挑这个时候让我笑！",
+   "photo": {
+    "n": 30,
+    "title": "第三十张 · 两个人",
+    "caption": "快门抢在她笑出声之前落下。这一次，两个人都没有只露半截袖子。"
+   },
+   "next": "t8_out",
+   "echo": {
+    "when": {
+     "gift": "折纸相机"
+    },
+    "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+   }
+  },
+  "test8_2": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "夏川澪",
+   "text": "哎，又让你溜了。下回得换个广角。",
+   "photo": {
+    "n": 30,
+    "title": "第三十张 · 镜头外",
+    "caption": "十秒到了，她按下快门才回头找你。最后一页上，只有她一个人。"
+   },
+   "next": "t8_out",
+   "echo": {
+    "when": {
+     "gift": "折纸相机"
+    },
+    "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+   }
+  },
+  "t8_out": {
+   "brief": true,
+   "grade": "fest",
+   "speaker": "夏日祭 · 散场",
+   "text": "烟花一朵接一朵地开。她把相机收进包里，拉链拉到一半忽然停住：“喂，你说——要是第三十一张真的特别好看，这本相册会不会自己变厚一点？”",
+   "next": "finish"
+  }
+ }
+}

@@ -14,12 +14,12 @@
       "choices": [
         {
           "label": "“没事。要不我先站着不动，你走？”",
-          "delta": 1,
+          "delta": 5,
           "next": "laugh"
         },
         {
           "label": "“你是在找拍照的角度吗？”",
-          "delta": 2,
+          "delta": 10,
           "next": "notice"
         },
         {
@@ -55,12 +55,12 @@
       "choices": [
         {
           "label": "“从这边斜着拍咖啡店的玻璃，能拍到你的倒影。”",
-          "delta": 1,
+          "delta": 3,
           "next": "glass"
         },
         {
           "label": "“背对着太阳，拍甜品店墙上的影子，怎么样？”",
-          "delta": 1,
+          "delta": 3,
           "next": "shadow"
         }
       ]
@@ -77,12 +77,12 @@
       "choices": [
         {
           "label": "“里面那位，等多久了？”",
-          "delta": 2,
+          "delta": 8,
           "next": "glass_fun"
         },
         {
           "label": "稍稍挪开镜头，把窗边的第二把椅子也拍进去。",
-          "delta": 1,
+          "delta": 3,
           "next": "glass_two"
         }
       ],
@@ -117,12 +117,12 @@
       "choices": [
         {
           "label": "伸手比出另一只兔子，和她的影子碰一下鼻尖。",
-          "delta": 2,
+          "delta": 8,
           "next": "shadow_two"
         },
         {
           "label": "用手影给兔子变出一顶高帽。",
-          "delta": 1,
+          "delta": 3,
           "next": "shadow_hat"
         }
       ]
@@ -219,7 +219,7 @@
         },
         {
           "label": "把两只杯柄转到一起，拼成一颗心。",
-          "delta": 2,
+          "delta": 12,
           "next": "cafe_heart"
         }
       ],
@@ -243,7 +243,7 @@
       "choices": [
         {
           "label": "“车站的蝉。每年都吵得像在开演唱会。”",
-          "delta": 2,
+          "delta": 12,
           "next": "cafe_cicada"
         },
         {
@@ -277,7 +277,7 @@
       "choices": [
         {
           "label": "凑近盘子，装作找证据。",
-          "delta": 2,
+          "delta": 12,
           "next": "cake_clue"
         },
         {
@@ -308,7 +308,7 @@
         },
         {
           "label": "用两根手指比出兔耳朵，邀请澪一起入镜。",
-          "delta": 2,
+          "delta": 12,
           "next": "cake_pair"
         }
       ]

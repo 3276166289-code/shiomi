@@ -1,8 +1,8 @@
 'use strict'
-const [key,title,sub,w0,d0,offset,gate,A,note]=rooms[id], W=w0*Math.SQRT2,D=d0*Math.SQRT2,station=id===7,north=station?-9.3:-D/2,east=station?13.13:W/2,depth=D/2-north,span=east+W/2,X=W/2,Z=D/2,entry=W*offset,H=id===6?5:id===3?3.6:2.85
+const [key,title,sub,w0,d0,offset,gate,A,note]=rooms[id], W=w0*Math.SQRT2,D=d0*Math.SQRT2,station=id===7,north=station?-9.3:-D/2,east=station?13.13:W/2,depth=D/2-north,span=east+W/2,X=W/2,Z=D/2,entry=W*offset,H=id===6?5:id===3?3.6:2.85,B=-Z
 const $=k=>document.getElementById(k),T=THREE,S=new T.Scene(),cam=new T.PerspectiveCamera(39,1,.025,200),r=new T.WebGLRenderer({alpha:true,antialias:true}),cv=r.domElement
 document.body.append(cv);document.body.style.setProperty('--a',A)
-$('num').textContent='汐见町  V4   /   '+String(id+1).padStart(2,'0')+'   —   12'
+$('num').textContent='汐见町  V4   /   '+String(id+1).padStart(2,'0')+'   —   25'
 $('desc').innerHTML=sub+'<br>'+W.toFixed(2)+' × '+D.toFixed(2)+' m　'+(W*D).toFixed(1)+' m²　入口 '+Math.round(gate*100)+' × 210 cm<br>'+note+' cm'
 r.setPixelRatio(Math.min(devicePixelRatio,1.6));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap
 S.add(new T.HemisphereLight(0xfffaff,0xf6d7b9,1.32))
@@ -85,10 +85,10 @@ function draw(){
  let a=plan?0:angle,p=plan?1.5707:pitch
  const dx=Math.sin(a)*Math.cos(p),dz=Math.cos(a)*Math.cos(p),dy=Math.sin(p)
  if(eye){cam.position.set(px,person.position.y+models[who][0][2]/100,pz);cam.lookAt(px-dx,cam.position.y-dy,pz-dz)}
- else{let x=close?px:(east-X)/2,z=close?pz:(Z+north)/2,y=close?.68:H*.22;cam.position.set(x+dx*l,y+dy*l,z+dz*l);cam.lookAt(x,y,z)}
+ else{let ox=close?(window.__stageOX||0):0,x=close?px+ox*Math.cos(a):(east-X)/2,z=close?pz-ox*Math.sin(a):(Z+north)/2,y=close?(window.__stageTY??.68):H*.22;cam.position.set(x+dx*l,y+dy*l,z+dz*l);cam.lookAt(x,y,z)}
  if(rail){rail.rear.visible=eye||(!plan&&cam.position.z>-9.3);rail.roof.visible=eye;rail.front.visible=eye||(!plan&&cam.position.z< -6.5);divider.visible=eye||close&&pz>-2.5}
  front.visible=eye||cam.position.z<Z;back.visible=eye||cam.position.z>-Z;left.visible=eye||cam.position.x>-X;right.visible=eye||cam.position.x<X;ceiling.visible=eye
- lights.visible=!plan;if(route)route.visible=plan;person.visible=ring.visible=!eye;person.rotation.y=mode===1?0:-.26
+ lights.visible=!plan;if(route)route.visible=plan;person.visible=ring.visible=!eye;person.rotation.y=mode===1?(window.__stageRY??0):-.26
  $('msg').textContent=(eye?'拖动环视':plan?'绿点为从入口可达的站位 · 点击换位':'拖动旋转 · 滚轮缩放 · 点击地面换位')+'　方向键移动　｜　最近净余 '+Math.round((gap(px,pz)-rad)*100)+' cm（含 4 cm 缓冲）'
  r.render(S,cam)
 }
@@ -109,7 +109,20 @@ const spots=[
  [['收信',-2.78,-2.03],['登记',2.92,-1.04,0,.41],['电梯',0,-1.8]],
  [['玄关',1.92,1.33,.04,.43],['茶桌',.89,.04,Math.PI/2,.63],['窗边',-1.93,.31,0,.1]],
  [['画材',1.31,-.17,-Math.PI/2,.5],['画桌',-.36,-.89,0,.55],['画架',-1.55,1.83,0,.12]],
- [['航图',.21,-.85,0,.51],['器材',.96,.31,-Math.PI/2,.24],['检修梯',-1.18,-1.21,0,-.22]]
+ [['航图',.21,-.85,0,.51],['器材',.96,.31,-Math.PI/2,.24],['检修梯',-1.18,-1.21,0,-.22]],
+ [['果架',-2.85,-.5,Math.PI/2,.06],['收银',2.6,-1.55,0,.06],['橱窗',-1.9,1.95,Math.PI,.1]],
+ [['面包架',2.75,-.3,-Math.PI/2,.05],['烤炉',-1,-1.6,0,.06],['橱窗',0,1.55,Math.PI,.1]],
+ [['书架',-2.9,-.5,Math.PI/2,.06],['吧台',2,-1.5,0,.06],['橱窗',-3.05,1.7,Math.PI,.1]],
+ [['卡座',-2.1,-.5,Math.PI/2,.08],['吧台',0,-1.55,0,.06],['窗边桌',1.9,2.05,Math.PI,.1]],
+ [['定食柜',0,-1.55,0,.06],['四人桌',-1.55,.95,Math.PI/2,.07],['橱窗',-1.5,1.65,Math.PI,.1]],
+ [['木桶',-2.65,-.85,Math.PI/2,.07],['称重',2.3,-1.55,0,.06],['干货架',.3,-1.75,0,.1]],
+ [['吧台',2.15,-1.4,Math.PI/2,.06],['冷藏柜',-2.6,-1.2,Math.PI/2,.06],['四人桌',1.25,1.4,Math.PI/2,.07]],
+ [['中岛',-.5,-.3,Math.PI/2,.06],['收银',2.9,-1.5,0,.06],['试写桌',-1.35,1.6,Math.PI/2,.1]],
+ [['吧台',0,-1.2,0,.05],['水壶架',2.75,.2,-Math.PI/2,.06],['灶台',-2.4,1.75,Math.PI,.1]],
+ [['生果子',-.8,-1.6,0,.06],['包装台',1.3,-1.75,0,.06],['和室',-1,1.5,Math.PI/2,.1]],
+ [['鱼槽',-1.2,-1.5,0,.06],['冰柜',-2.75,-.8,Math.PI/2,.06],['橱窗',-1.9,1.75,Math.PI,.1]],
+ [['展柜',-1.5,-1.6,0,.06],['矮桌',-.5,1.35,Math.PI/2,.1],['窗边吧台',-2.4,2.1,Math.PI,.08]],
+ [['鮮魚',-3.15,-1.8,Math.PI/2,.06],['貝',-3.15,.8,Math.PI/2,.06],['收银',2.2,-2.7,0,.06]]
 ][id]
 let playing=false,frame=0
 function highlight(){
@@ -167,15 +180,48 @@ onkeydown=e=>{
 }
 onresize=()=>{r.setSize(innerWidth,innerHeight);draw()}
 spawn();onresize();view(0);
+window.__applyStageShot=function(o){
+ if(!o)return;
+ mode=o.m!==undefined?Number(o.m):1;
+ if(isFinite(o.a))angle=+o.a;else angle=angle||0;
+ if(isFinite(o.p))pitch=+o.p;
+ if(isFinite(o.z))zoom=+o.z;
+ window.__stageRY=isFinite(o.ry)?+o.ry:angle;
+ window.__stageTY=isFinite(o.ty)?+o.ty:1.03;
+ window.__stageOX=isFinite(o.ox)?+o.ox:.36;
+ if(isFinite(o.px)&&isFinite(o.pz)){
+  let tx=+o.px,tz=+o.pz;
+  if(!place(tx,tz)){
+   let ok=false;
+   outer:for(let r=.08;r<=1.2;r+=.08)for(let j=0;j<24;j++){
+    const x=tx+Math.cos(j*Math.PI/12)*r,z=tz+Math.sin(j*Math.PI/12)*r;
+    if(place(x,z)){ok=true;break outer}
+   }
+   if(!ok)spawn();
+  }
+ }
+ if(typeof stopTour==='function')stopTour();
+ draw();
+ return {mode,angle,pitch,zoom,px,pz,ry:window.__stageRY,ty:window.__stageTY,ox:window.__stageOX,gap:gap(px,pz)-rad};
+}
+function stageOptsFromQuery(){
+ const q=new URLSearchParams(location.search),num=k=>{const v=parseFloat(q.get(k));return isFinite(v)?v:undefined};
+ return {m:q.has('m')?+q.get('m'):1,a:num('a'),p:num('p'),z:num('z'),px:num('px'),pz:num('pz'),ry:num('ry'),ty:num('ty'),ox:num('ox')};
+}
 const outfit=new URLSearchParams(location.search).get('outfit')
 if(parent!==window&&/^[123]$/.test(outfit)){
  document.querySelectorAll('aside,details').forEach(el=>el.style.display='none')
- change(Number(outfit)-1).then(()=>parent.postMessage({roomReady:key,outfit:who+1},'*'))
+ change(Number(outfit)-1).then(()=>{
+  if(new URLSearchParams(location.search).get('stage')==='1')window.__applyStageShot(stageOptsFromQuery());
+  parent.postMessage({roomReady:key,outfit:who+1},'*');
+ })
  addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({leave:key},'*')})
+}else if(new URLSearchParams(location.search).get('stage')==='1'){
+ change(Number(outfit||1)-1).then(()=>window.__applyStageShot(stageOptsFromQuery()))
 }else change(0)
 
 /* —— 站位互动道具：每个房间一件程序化小道具，点站位时在人物面前弹出一次 —— */
-const fxG=new T.Group();S.add(fxG);group=fxG
+const fxG=new T.Group();S.add(fxG)
 const fxBuild=[
  ()=>{tube(milk,0,0,0,.1,.02);tube('#fffaf0',0,.05,0,.085,.09);ball(milk,.055,.045,0,.028,.035,.02)},
  ()=>{box(A,0,0,0,.24,.09,.17);ball(red,0,.075,0,.07,.06,.07)},
@@ -188,10 +234,22 @@ const fxBuild=[
  ()=>{box(milk,0,0,0,.2,.012,.14)},
  ()=>{tube('#fffaf0',0,0,0,.08,.08);ball(milk,.05,.04,0,.028,.035,.02)},
  ()=>{tube(leaf,0,0,0,.05,.16);box(palette[0],0,.09,0,.12,.01,.04)},
- ()=>{tube(A,0,0,0,.18,.06);tube(milk,0,.1,0,.14,.2)}
+ ()=>{tube(A,0,0,0,.18,.06);tube(milk,0,.1,0,.14,.2)},
+ ()=>{ball(red,0,0,0,.16,.15,.16);box(leaf,0,.08,0,.04,.03,.04)},
+ ()=>{ball('#c98b4a',0,0,0,.26,.16,.14);box(milk,0,.06,0,.14,.02,.05)},
+ ()=>{box(A,0,0,0,.2,.05,.15);box(milk,.02,.03,0,.17,.02,.13)},
+ ()=>{tube(milk,0,0,0,.12,.02);tube('#fffaf0',0,.05,0,.09,.1);ball(milk,.055,.05,0,.03,.035,.02)},
+ ()=>{tube(milk,0,0,0,.2,.02);tube(A,0,.06,0,.14,.1);ball('#fffaf0',0,.11,0,.1,.05,.1)},
+ ()=>{const m=box('#8d6a45',0,0,0,.24,.06,.08);m.rotation.z=.2;box(ink,.12,.02,0,.05,.05,.09)},
+ ()=>{box('#f5e6c8',0,0,0,.2,.03,.14);box(leaf,0,.03,0,.18,.02,.12);box('#f5e6c8',0,.05,0,.2,.03,.14)},
+ ()=>{box(milk,0,0,0,.22,.02,.16);box(A,0,.02,0,.16,.012,.012).rotation.y=.5},
+ ()=>{tube(A,0,0,0,.22,.1,.6);tube(milk,0,.06,0,.19,.02);ball('#e8c97a',0,.075,0,.12,.03,.12)},
+ ()=>{ball('#f4a6b8',0,0,0,.14,.12,.14);ball('#a9c98a',.14,.02,0,.12,.1,.12)},
+ ()=>{const m=tube('#7d97a8',0,0,0,.09,.26,.09);m.rotation.z=Math.PI/2;box(ink,-.15,0,0,.05,.06,.02)},
+ ()=>{tube(A,0,0,0,.2,.08,.7);ball('#a9c98a',-.04,.08,0,.08,.06,.08);ball('#f4a6b8',.05,.08,0,.07,.05,.07);ball('#7a4a2a',0,.07,.06,.05,.04,.05)},
+ ()=>{box('#c9a66b',0,0,0,.26,.1,.16);const f=tube('#7d97a8',0,.07,0,.06,.2,.06);f.rotation.z=Math.PI/2}
 ][id]
-if(fxBuild)fxBuild()
-group=S
+if(fxBuild){_rc.helpers.setGroup(fxG);fxBuild();_rc.helpers.setGroup(_rc.root)}
 fxG.visible=false
 function interact(i){
  if(!fxBuild)return
@@ -204,3 +262,19 @@ function interact(i){
   draw();if(u<1)requestAnimationFrame(tick);else{fxG.visible=false;fxG.rotation.z=0;fxG.scale.setScalar(1);draw()}
  })(t0)
 }
+
+/* —— 嵌入模式（追加）：?stage=1 作为剧情室内背景只留画面并按参数取景；?play=1 逛店模式隐藏调试面板并改写按钮 —— */
+;(function(){
+ const q=new URLSearchParams(location.search),stage=q.get('stage')==='1',play=q.get('play')==='1';
+ if(!stage&&!play)return;
+ const st=document.createElement('style');
+ st.textContent=stage?'header,aside,footer,details,#msg{display:none!important}':'header,aside,details,#msg{display:none!important}';
+ (document.head||document.documentElement).append(st);
+ if(play){
+  const labels={'全景':'店内全景','人物近景':'和澪站近点','角色视线':'她的视角','俯视':'看一眼布局','回入口':'回到门口'};
+  const vs=$('views');if(vs)for(const b of vs.children){const t=labels[b.textContent.trim()];if(t)b.textContent=t}
+ }
+ if(stage){
+  window.__applyStageShot(stageOptsFromQuery());
+ }
+})();

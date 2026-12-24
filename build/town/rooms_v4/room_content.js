@@ -1,15 +1,17 @@
 /* 共用室内几何：room.js（室内走查页）与总图 template_v2.html 同一份数据/同一套家具 */
-const RC_ROOMS=[["cafe", "喫茶 凪", "窗边座位与手冲吧台", 5.5, 4.3, 0.325, 1.05, "#24655e", "吧台 92 · 座面 44"], ["cake", "洋菓子店 はな", "草莓橱窗与包装台", 5.75, 4.3, 0.335, 1, "#b65363", "展柜 105 · 包装台 88"], ["books", "汐见书房", "选书长架与阅读桌", 5.5, 4.3, 0.31, 1, "#775737", "书架 210 · 桌面 74"], ["cinema", "潮见电影院", "放映厅与中央走道", 7.75, 5.25, 0, 1.6, "#83374a", "座面 44 · 中道 140"], ["market", "海风商店", "生鲜岛与结账区", 5.5, 4.1, 0.32, 1.1, "#39765c", "货台 82 · 货架 210"], ["diner", "食堂 みなと", "出餐口与双人席", 5.5, 4.3, 0, 1.25, "#ac4732", "餐桌 74 · 座面 44"], ["aqua", "潮见水族馆", "近海大缸与观赏席", 16, 9.5, 0, 2.4, "#12627d", "缸底 52 · 长凳 44"], ["station", "汐见町车站", "站厅 · 站台与两节车厢另计", 11, 4.3, 0, 2, "#426077", "闸机 95 · 座面 44"], ["apt", "汐见ハイツ", "一层公共门厅与信箱", 9.75, 4.3, -0.39, 1, "#546880", "信箱中线 135 · 前台 92"], ["home1", "西街民居 A", "赤瓦屋的榻榻米茶室", 4.3, 3.3, 0.31, 0.9, "#996046", "矮桌 36 · 坐垫 8"], ["home2", "西街民居 B", "深瓦屋的临窗画室", 4.1, 3.2, 0.325, 0.9, "#526950", "画桌 74 · 座面 44"], ["light", "防波堤灯塔", "底层值班室与检修梯", 3.6, 3.6, 0, 0.9, "#b44935", "工作台 74 · 梯档间距 28"]];
+const RC_ROOMS=[["cafe", "喫茶 凪", "窗边座位与手冲吧台", 5.5, 4.3, 0.325, 1.05, "#24655e", "吧台 92 · 座面 44"], ["cake", "洋菓子店 はな", "草莓橱窗与包装台", 5.75, 4.3, 0.335, 1, "#b65363", "展柜 105 · 包装台 88"], ["books", "汐见书房", "选书长架与阅读桌", 5.5, 4.3, 0.31, 1, "#775737", "书架 210 · 桌面 74"], ["cinema", "潮见电影院", "放映厅与中央走道", 7.75, 5.25, 0, 1.6, "#83374a", "座面 44 · 中道 140"], ["market", "海风商店", "生鲜岛与结账区", 5.5, 4.1, 0.32, 1.1, "#39765c", "货台 82 · 货架 210"], ["diner", "食堂 みなと", "出餐口与双人席", 5.5, 4.3, 0, 1.25, "#ac4732", "餐桌 74 · 座面 44"], ["aqua", "潮见水族馆", "近海大缸与观赏席", 16, 9.5, 0, 2.4, "#12627d", "缸底 52 · 长凳 44"], ["station", "汐见町车站", "站厅 · 站台与两节车厢另计", 11, 4.3, 0, 2, "#426077", "闸机 95 · 座面 44"], ["apt", "汐见ハイツ", "一层公共门厅与信箱", 9.75, 4.3, -0.39, 1, "#546880", "信箱中线 135 · 前台 92"], ["home1", "西街民居 A", "赤瓦屋的榻榻米茶室", 4.3, 3.3, 0.31, 0.9, "#996046", "矮桌 36 · 坐垫 8"], ["home2", "西街民居 B", "深瓦屋的临窗画室", 4.1, 3.2, 0.325, 0.9, "#526950", "画桌 74 · 座面 44"], ["light", "防波堤灯塔", "底层值班室与检修梯", 3.6, 3.6, 0, 0.9, "#b44935", "工作台 74 · 梯档间距 28"],
+ ["shopA", "青果 やまもと", "蔬果木台与收银小柜", 5.5, 4.3, 0.32, 1.0, "#3f7a4b", "货台 82 · 木箱 45"], ["shopB", "パン工房 しおさい", "面包架与砖红烤炉柜", 5.4, 4.2, 0.33, 1.0, "#b9655e", "货架 190 · 台面 88"], ["shopC", "古書と珈琲 汐待屋", "旧书架与小吧台", 5.5, 4.3, 0.31, 1.0, "#6f5a34", "书架 210 · 桌面 74"], ["shopD", "駅前喫茶 ひばり", "整排吧台与窗边卡座", 5.6, 4.3, 0.33, 1.05, "#277571", "吧台 92 · 座面 44"], ["shopE", "食堂 ひなた", "定食柜台与四人桌", 5.5, 4.3, 0, 1.2, "#a13d2e", "柜台 90 · 桌面 74"], ["shopF", "乾物 まるしお", "木桶麻袋与干货吊架", 5.4, 4.2, 0.32, 1.05, "#7a6a3e", "货架 210 · 称重台 90"], ["shopG", "珈琲と軽食 ポプラ", "转角吧台与冷藏柜", 5.5, 4.3, 0.32, 1.05, "#4c6a70", "吧台 92 · 桌面 74"], ["shopH", "文具と手紙 ふみや", "中岛货架与抽屉柜", 5.4, 4.3, 0.31, 1.0, "#3b4e7a", "中岛 115 · 台面 90"], ["shopI", "麺処 かもめ", "L 形吧台与四圆凳", 5.5, 4.3, 0, 1.2, "#9c4030", "吧台 92 · 座面 48"], ["shopJ", "和菓子 つきの木", "生果子展柜与和室间", 5.5, 4.3, 0.33, 1.0, "#4f7a52", "展柜 100 · 矮桌 36"], ["shopK", "魚屋 しおまち", "三格鱼槽与砧板台", 5.5, 4.1, 0.32, 1.1, "#2f6a86", "鱼槽 82 · 砧板 88"], ["shopL", "甘味処 かすみ", "矮桌坐垫与甜品味展柜", 5.6, 4.3, 0.33, 1.05, "#6b4a7a", "矮桌 62 · 展柜 100"], ["wh3", "港の直売所 しおさい市場", "四张木台岛与统一收银", 9.0, 6.0, 0, 1.6, "#2f6a86", "木台 82 · 收银 92"]];
 function roomContent(id,T,opts={}){
  const rc=RC_ROOMS[id];
  const [key,title,sub,w0,d0,offset,gate,A,note]=rc;
- const S=null, cw=w0*Math.SQRT2, cD=d0*Math.SQRT2, station=id===7;
+ const station=id===7, S=station?new T.Group():null, cw=w0*Math.SQRT2, cD=d0*Math.SQRT2, lift=opts.lift||0;
  const entry=cw*offset, H=id===6?5:id===3?3.6:2.85;
  const X=cw/2, Z=cD/2, north=station?-9.3:-cD/2, east=station?13.13:cw/2, span=east+cw/2;
  const W=cw, D=cD;
  const root=new T.Group();
 const wood='#986043',oak='#d09a66',milk='#fff0ce',ink='#343136',gold='#dba450',leaf='#477559',dark='#573b31',blue='#366985',red='#cb5140',palette=[red,blue,leaf,gold,milk,'#995569'],blocks=[],cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(.5,18,12),cache={},front=new T.Group(),left=new T.Group(),right=new T.Group(),back=new T.Group(),ceiling=new T.Group()
 root.add(front,left,right,back,ceiling)
+if(S&&!opts.noS)root.add(S)
 let group=root
 function obj(geo,c,x,y,z,w,h,d){
  const m=new T.Mesh(geo,typeof c==='string'?(cache[c]??=new T.MeshLambertMaterial({color:c})):c)
@@ -67,10 +69,10 @@ box(dark,0,-.135,0,W+.22,.24,D+.22)
 let rows=Math.ceil(D/.23)
 if(station){
  const u=W/19,v=D/8
- box('#898883',0,-.022,0,W,.01,D)
- for(let j=0;j<19;j++)for(let i=0;i<8;i++)box((j+i)%2?'#cec6b8':'#d6cdbc',-X+(j+.5)*u,-.009,Bfloor(i),u-.008,.018,v-.008)
+ box('#898883',0,-.022+lift,0,W,.01,D)
+ for(let j=0;j<19;j++)for(let i=0;i<8;i++)box((j+i)%2?'#cec6b8':'#d6cdbc',-X+(j+.5)*u,-.009+lift,Bfloor(i),u-.008,.018,v-.008)
  function Bfloor(i){return -Z+(i+.5)*v}
-} else for(let i=0;i<rows;i++)box(night?(id===3?'#71364a':'#507784'):['#dab583','#dfbe92','#d6ad7e','#dcb784'][i%4],0,-.013,-Z+(i+.5)*D/rows,W,.026,D/rows-.005)
+} else for(let i=0;i<rows;i++)box(night?(id===3?'#71364a':'#507784'):['#dab583','#dfbe92','#d6ad7e','#dcb784'][i%4],0,-.013+lift,-Z+(i+.5)*D/rows,W,.026,D/rows-.005)
 const outTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');
  const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#a9d4e6');gr.addColorStop(.55,'#e8f3f5');gr.addColorStop(1,'#cfc7b4');g.fillStyle=gr;g.fillRect(0,0,256,128);
  g.fillStyle='#8fae95';g.beginPath();g.moveTo(0,78);for(let x=0;x<=256;x+=32)g.lineTo(x,64+Math.sin(x*.05)*8);g.lineTo(256,128);g.lineTo(0,128);g.fill();
@@ -84,7 +86,7 @@ for(let side of [-1,1]){
   const ww=D*.56;
   box(wall,side*(X+.05),.54,0,.1,1.08,D);
   box(wall,side*(X+.05),(H+2.50)/2,0,.1,H-2.50,D);
-  for(const zz of [-(ww/2+(D-ww)/4),(ww/2+(D-ww)/4)])box(wall,side*(X+.05),1.79,zz,.1,1.42,D-ww);
+  for(const zz of [-(ww/2+(D-ww)/4),(ww/2+(D-ww)/4)])box(wall,side*(X+.05),1.79,zz,.1,1.42,(D-ww)/2);
   box(A,side*X,.43,0,.04,.86,D);box(oak,side*X,.88,0,.07,.055,D);box(dark,side*X,H,0,.15,.09,D);
   box(new T.MeshPhongMaterial({color:0xbfe2ec,transparent:true,opacity:.20,shininess:90}),side*(X+.02),1.79,0,.04,1.4,ww);
   for(let j=-2;j<=2;j++)box(wood,side*(X-.05),1.78,D*.14*j,.08,1.52,.048);
@@ -99,7 +101,12 @@ for(let side of [-1,1]){
 group=back;if(!station){box(wall,0,H/2,-Z-.05,W,H,.1);box(A,0,.42,-Z,W,.84,.05);box(dark,0,H,-Z,W+.24,.09,.16);box(oak,0,.86,-Z,W,.05,.08)
 }
 group=front
-if(opts.openFront){
+if(opts.frontInset){
+ /* 门面贴图保持在外壳上（民居/车站/灯塔）：室内这一侧退进 0.1 m 做自己的门厅隔墙 + 玻璃，从里往外看是真实街景 */
+ box(wall,0,.45,Z-.05,W,.9,.1);box(A,0,.92,Z-.08,W,.06,.05)
+ box(new T.MeshPhongMaterial({color:0xbfe2ec,transparent:true,opacity:.16,shininess:90}),0,1.5,Z-.055,W,1.2,.04)
+ box(dark,0,H,Z-.08,W+.24,.09,.16);box(oak,0,1.0,Z-.08,W,.05,.08)
+}else if(opts.openFront){
  box(wall,0,.45,Z+.05,W,.9,.1);box(A,0,.92,Z,W,.06,.05)
  box(new T.MeshPhongMaterial({color:0xbfe2ec,transparent:true,opacity:.16,shininess:90}),0,1.5,Z,W,1.2,.04)
  box(dark,0,H,Z,W+.24,.09,.16);box(oak,0,1.0,Z,W,.05,.08)
@@ -113,7 +120,7 @@ group=ceiling;box(wall,0,H+.06,0,W,.1,D).castShadow=false
 group=root;box(station?leaf:A,entry,.004,Z-.27,gate,.008,.54)
 for(let j of [-1,1])box(gold,entry+j*(gate/2+.04),.055,Z,.08,.11,.16)
 const B=-Z
-if(id<6&&id!==3||id===8)panel(0,H-.42,B+.064,Math.min(3,W*.52),.49,title)
+if((id<6&&id!==3)||id===8||id>=12)panel(0,H-.42,B+.064,Math.min(3,W*.52),.49,title)
 if(id===0||id===5){
  counter(id?0:-.48,B+1.45,3.45)
  if(!id){
@@ -228,6 +235,14 @@ function cabinet(x,z,w,h,d){
  }
  box(milk,x,h,z,w+.04,.035,d+.03)
 }
+/* —— 新店（shopA..L / wh3）局部原语 —— */
+function crate(x,y,z,w,h,d,c){return box(c||wood,x,y,z,w,h,d)}
+function basket(x,z,r,h=.16,c='#c9a66b'){block(x,z,r*1.7,r*1.7);tube(c,x,h/2,z,r*2,h,r*2);tube('#8a6a4a',x,h,z,r*1.8,.022)}
+function paperLantern(x,y,z,r=.15,c='#ffe9b8'){tube(ink,x,y+r*2.2,z,.018,.5);ball(new T.MeshBasicMaterial({color:c}),x,y,z,r*2,r*2.3,r*2);tube(A,x,y-r*1.2,z,r*1.5,.045)}
+function tatami(x,z,w,d){box('#c9bd86',x,.032,z,w,.064,d);for(let i=-1;i<=1;i+=2)box('#8f9a6a',x+i*w*.25,.068,z,.03,.02,d)}
+function shutter(x,y,z,w,h){for(let i=0;i<Math.floor(h/.12);i++)box('#b8bec0',x,y-h/2+.06+i*.12,z,w,.10,.03)}
+function glassBox(x,y,z,w,h,d){return box(new T.MeshPhongMaterial({color:0xbfe2ec,transparent:true,opacity:.20,shininess:90}),x,y,z,w,h,d)}
+function fish(x,y,z,len,c,tilt=0){const m=tube(c,x,y,z,len*.34,len*.9,len*.34);m.rotation.z=Math.PI/2+tilt;return m}
 if(id===0){
  register(.77,B+1.45);sign(.84,B+1.67,.92,'点单',.49)
  sign(-1.68,B+1.68,.92,'取杯',.51)
@@ -309,7 +324,7 @@ if(station){
  }
  box(A,0,2.59,B,5.2,.52,.13)
  panel(0,2.59,B+.1,4.6,.42,'1    海岸公園    10:24    ↑',ink,'#ffda75')
- group=S
+ group=opts.noS?new T.Group():S
  for(let j of [-1,1]){
  for(let u of [.82,2.34]){
  let x=j*u
@@ -365,9 +380,189 @@ if(id===11){
 }
 
 
+/* —— 新店通用件（rack/island/islandRack/pendant）—— */
+function rack(x,z,len,h,n,cols,dir){const d=.44;block(x,z,d,len);box(dark,x,h/2,z,d,h,len);for(let i=0;i<n;i++){const y=.14+i*(h-.14)/n;box(oak,x+dir*.03,y,z,d+.05,.035,len+.02);const m=Math.floor(len/.19);for(let j=0;j<m;j++){const zz=z-len/2+(j+.5)*len/m,c=cols[(i*7+j*3)%cols.length],hh=.12+((i*5+j*11)%5)*.028;box(c,x+dir*.075,y+.018+hh/2,zz,d*.62,hh,len/m*.82)}}}
+function island(x,z,w,d,h,c){block(x,z,w,d);box(c||oak,x,h-.03,z,w,.06,d);for(const i of [-1,1])for(const j of [-1,1])box(dark,x+i*(w/2-.07),h/2-.03,z+j*(d/2-.07),.07,h-.06,.07)}
+function islandRack(x,z,w,d,h,cols){island(x,z,w,d,h,wood);const m=Math.floor(d/.22);for(let i=0;i<3;i++){const y=.28+i*.31;box(oak,x,y,z,w+.04,.035,d+.04);for(let j=0;j<m;j++){const zz=z-d/2+(j+.5)*d/m;for(const s of [-1,1]){const c=cols[(i*5+j*3+(s>0?1:0))%cols.length],hh=.14+((i+j*2)%4)*.02;box(c,x+s*w*.26,y+.02+hh/2,zz,w*.34,hh,.18)}}}}
+function pendant(x,z,c='#ffe9b8',r=.14,y=2.15){const t=y+r*1.3;tube(ink,x,(t+H)/2,z,.018,H-t);ball(new T.MeshBasicMaterial({color:c}),x,y,z,r*2.2,r*2.6,r*2.2);tube(A,x,y-r*1.4,z,r*1.5,.05)}
+/* —— id 12..23 站前 12 店 —— */
+if(id===12){ // 青果 やまもと
+ const veg=[['#cb5140',.115],['#5f8f4c',.085],['#e6a23c',.10],['#f3ead8',.12]];
+ for(let k=0;k<3;k++){const x=-2.55+k*.62;box(wood,x,.13+k*.16,2.64,1.12,.26+k*.32,.38)}
+ block(-1.93,2.64,2.36,.44);
+ for(let k=0;k<3;k++){const x=-2.55+k*.62,y=.26+k*.32;for(let j=0;j<5;j++){const [c,s]=veg[(k+j)%4];ball(c,x-.42+j*.21,y+s*.45,2.62,s*2,s*1.6,s*1.9)}}
+ panel(-1.93,.64,2.86,.66,.36,'本日 トマト','#243b2c','#f6f2df');
+ rack(-X+.24,-.5,2.6,1.5,3,[red,leaf,'#e6a23c','#f3ead8',gold],1);
+ island(.35,.95,1.1,.7,.45,wood);basket(-.12,.95,.19,.2);basket(.5,.95,.19,.2);
+ for(let j=0;j<5;j++){ball(j%2?red:'#e6a23c',-.12+.07*Math.cos(j*1.26),.24+.02*(j%2),.95+.07*Math.sin(j*1.26),.1,.09,.1);ball(j%2?'#5f8f4c':red,.5+.07*Math.cos(j*1.26),.24+.02*(j%2),.95+.07*Math.sin(j*1.26),.1,.09,.1)}
+ counter(2.9,B+.52,1.5,.9);register(3.2,B+.52,.9);box('#e8e4d8',2.42,1.0,B+.52,.28,.19,.26);tube(gold,2.42,1.12,B+.52,.15,.07);
+ panel(-1.0,1.9,B+.1,1.7,.45,'本日 トマト   ¥198',A,milk);
+ box(wood,1.5,.19,2.42,.52,.38,.42);box('#b08a5c',1.5,.57,2.42,.5,.36,.4);block(1.5,2.42,.56,.46);
+ pendant(.35,.95,'#fff1c8',.15,2.05);pendant(-1.9,2.2,'#ffe9b8',.14,2.1);
+}
+if(id===13){ // パン工房 しおさい
+ rack(X-.24,-.3,2.6,1.9,4,['#c98b4a','#e0b06e','#f5e6c8','#d9a05c'],-1);
+ solid('#8f4438',-1.0,B+.42,1.9,1.1,.8);box(ink,-1.0,.55,B+.83,.86,.34,.03);box('#9aa3a6',-1.0,1.62,B+.42,1.9,.44,.8);box('#8a9296',-1.0,1.95,B+.42,.5,.3,.5);
+ solid(oak,-2.6,1.5,1.5,.72,.62);glassBox(-2.6,1.02,1.5,1.44,.6,.58);box(milk,-2.6,1.33,1.5,1.5,.03,.62);
+ for(let j=0;j<5;j++){ball('#c98b4a',-3.15+j*.27,.82,1.42,.2,.14,.16);ball('#f5e6c8',-3.15+j*.27,.82,1.6,.18,.12,.14)}
+ panel(-2.6,.52,1.84,.62,.34,'焼きたて ¥180','#2b2b2b','#f7efcf');
+ counter(1.3,B+.55,1.35,.9);register(1.55,B+.55,.9);
+ for(let j=0;j<3;j++)box('#d9b98a',.8+j*.17,1.0,B+.55,.14,.2,.26);
+ table(0,2.45,1.6,.62,.78);
+ for(let j=0;j<4;j++){tube('#c98b4a',-.58+j*.38,.86,2.45,.2,.14);ball('#e0b06e',-.58+j*.38,.95,2.45,.16,.1,.13)}
+ for(let j=0;j<3;j++)ball('#f5e6c8',-.4+j*.4,.87,2.28,.2,.14,.13);
+ pendant(-2.6,1.45,'#ffe2a8',.14,2.12);pendant(1.0,.2,'#ffe2a8',.14,2.12);
+}
+if(id===14){ // 古書と珈琲 汐待屋
+ rack(-X+.24,-.6,3.0,2.15,5,[red,blue,leaf,gold,milk,'#995569','#6f5a34'],1);
+ shelf(-1.6,B+.2,1.9,true);
+ counter(2.55,B+.55,1.5,.92);register(2.55,B+.55,.92);
+ tube(gold,2.1,1.0,B+.55,.3,.16,.7);tube(ink,2.1,1.11,B+.55,.12,.05);box(ink,3.0,1.1,B+.52,.24,.36,.26);tube(ink,3.0,1.32,B+.52,.12,.1,.7);
+ panel(.55,1.9,B+.08,1.1,.42,'珈琲  450','#2b2b2b','#f2e6c4');
+ table(-2.05,.55,.66,.66,.74);seat(-2.05,1.22,.48,A,1);cup(-2.05,.5,.74);
+ stack(1.42,2.75,0,5);stack(1.0,2.75,0,3);stack(.62,2.75,0,6);block(1.02,2.75,1.25,.48);
+ box(wood,-2.9,.22,2.6,1.05,.44,.42);block(-2.9,2.6,1.05,.44);
+ for(let j=0;j<5;j++){const m=box([red,blue,leaf,gold,'#995569'][j],-3.3+j*.2,.57,2.6,.16,.26,.24);m.rotation.x=-.22}
+ pendant(-2.05,.55,'#ffdf9e',.12,1.95);pendant(.2,.2,'#ffe9b8',.14,2.2);
+}
+if(id===15){ // 駅前喫茶 ひばり
+ counter(0,B+.55,3.4,.92);register(-.45,B+.55,.92);
+ box('#c4cacb',-1.2,1.06,B+.52,.56,.32,.4);tube(ink,-1.2,1.06,B+.78,.1,.05);
+ glassBox(.75,1.1,B+.5,.62,.36,.42);tube(milk,.75,.965,B+.5,.4,.03);
+ for(let j=0;j<3;j++)ball(j%2?'#f2d27a':'#e8a23c',.6+j*.15,1.0,B+.5,.1,.07,.1);
+ sign(0,B+.52,.92,'ひばり',.78);
+ for(let k=0;k<2;k++){const z=-.55+k*1.5;table(-3.1,z,.7,.7,.74);seat(-3.1,z-.62,.5,A,-1);seat(-3.1,z+.62,.5,A,1);cup(-3.1,z,.74)}
+ rack(3.72,-1.2,1.8,1.5,3,[ink,gold,red,blue,milk],-1);
+ const ck=tube(gold,2.75,2.15,B+.07,.46,.05);ck.rotation.x=Math.PI/2;box(ink,2.75,2.2,B+.105,.025,.15,.012);box(ink,2.8,2.15,B+.105,.11,.022,.012);
+ for(const [tx,tz] of [[-1.6,1.75],[1.0,2.05]]){table(tx,tz,.74,.64);seat(tx,tz-.64,.5,A,-1);seat(tx,tz+.64,.5,A,1);cup(tx-.12,tz,.74);box(milk,tx+.14,.775,tz,.09,.06,.09)}
+ for(const x of [-1.15,0,1.15])pendant(x,-2.25,'#ffe2a8',.12,2.05);
+}
+if(id===16){ // 食堂 ひなた
+ counter(0,B+.55,2.8,.9);register(.9,B+.55,.9);
+ box('#c9ced0',-.8,1.01,B+.55,.98,.22,.5);for(let j=0;j<4;j++)box(milk,-1.16+j*.24,1.14,B+.55,.2,.04,.4);
+ for(let i=0;i<5;i++)box(oak,2.1,.3+i*.09,-2.62,.6,.035,.42);block(2.1,-2.62,.64,.46);
+ panel(-1.05,1.9,B+.08,1.2,.42,'本日のおすすめ','#22382f','#f4e9c8');
+ for(const [tx,tz] of [[-2.75,-1.25],[-2.75,.95],[2.75,-1.25]]){
+  table(tx,tz,1.1,.74);for(const sx of [-.3,.3]){seat(tx+sx,tz-.62,.48,A,-1);seat(tx+sx,tz+.62,.48,A,1)}
+  box(milk,tx,.752,tz,.3,.012,.22);
+ }
+ table(2.35,2.05,.74,.62);seat(2.35,1.41,.5,A,-1);seat(2.35,2.69,.5,A,1);cup(2.35,2.0,.74);
+ solid(wood,-1.5,2.45,1.6,.85,.55);box(oak,-1.5,.875,2.45,1.66,.05,.6);
+ for(let j=0;j<3;j++){const x=-2.05+j*.55;tube(milk,x,.93,2.42,.34,.03);ball('#f7f2e4',x,.97,2.42,.24,.07,.2);ball(['#c9783c','#7fae5a','#e8a23c'][j],x+.02,.99,2.44,.12,.06,.1)}
+ pendant(0,.3,'#ffe9b8',.15,2.2);pendant(-2.75,.95,'#ffe9b8',.13,2.1);pendant(2.75,-1.25,'#ffe9b8',.13,2.1);
+}
+if(id===17){ // 乾物 まるしお
+ for(let i=0;i<3;i++){const z=-1.7+i*.85;tube(wood,-3.52,.42,z,.62,.84,.62);tube(dark,-3.52,.85,z,.64,.05);tube(ink,-3.52,.62,z,.645,.04)}
+ block(-3.52,-.85,.66,2.6);
+ for(let i=0;i<2;i++){const z=.85+i*.72;ball('#c9b48e',-3.52,.28,z,.64,.56,.6);ball('#bfa878',-3.52,.66,z,.34,.22,.34)}
+ block(-3.52,1.21,.68,1.5);
+ const rod=tube(wood,-.7,2.02,B+.42,.055,2.2);rod.rotation.z=Math.PI/2;block(-.7,B+.42,2.3,.16);
+ for(let j=0;j<8;j++){const x=-1.65+j*.27,c=['#4a3a2c','#8d6a45','#6b5637','#a07850'][j%4];box(ink,x,1.72,B+.42,.02,.56,.02);box(c,x,1.34,B+.42,.13,.3,.1)}
+ counter(2.55,B+.55,1.5,.9);register(2.85,B+.55,.9);box(ink,2.15,1.0,B+.55,.4,.14,.3);tube(gold,2.15,1.1,B+.55,.04,.34);
+ panel(1.3,1.9,B+.08,1.0,.42,'本日 干物',A,milk);
+ box('#c9a66b',1.35,.14,2.35,.62,.28,.44);box('#4a3a2c',1.22,.36,2.35,.24,.16,.3);box('#8d6a45',1.5,.36,2.35,.22,.14,.3);block(1.35,2.35,.66,.48);
+ box('#8d6a45',-2.3,.16,2.6,.6,.32,.42);box('#6b5637',-1.7,.16,2.6,.6,.32,.42);box('#4a3a2c',-2.0,.48,2.6,.6,.32,.42);
+ ball('#c9b48e',-2.88,.3,2.5,.62,.6,.56);block(-2.1,2.58,2.2,.5);
+ pendant(.1,.2,'#ffe9b8',.14,2.15);pendant(-2.3,2.3,'#ffe9b8',.12,2.1);
+}
+if(id===18){ // 珈琲と軽食 ポプラ
+ counter(.3,B+.55,2.6,.92);solid(A,-1.05,-1.35,.7,.87,1.9);box(oak,-1.05,.905,-1.35,.76,.07,1.96);block(-1.05,-1.35,.72,1.96);
+ register(-.5,B+.55,.92);box('#c4cacb',.9,1.06,B+.52,.5,.32,.4);tube(ink,.9,1.06,B+.76,.1,.05);
+ glassBox(.1,1.1,B+.5,.56,.34,.42);tube(milk,.1,.96,B+.5,.36,.03);ball('#f2d27a',.1,1.0,B+.5,.2,.07,.16);
+ for(let j=0;j<3;j++)panel(-.55+j*.9,1.8,B+.07,.82,.38,['モーニング','ランチ','軽食'][j],A,milk);
+ for(const x of [-.5,.15,.8]){tube(ink,x,.02,-1.88,.4,.04);tube(ink,x,.25,-1.88,.08,.46);tube(A,x,.51,-1.88,.38,.09,.38);block(x,-1.88,.42,.42)}
+ solid('#e8ecec',-3.55,-1.2,.6,1.9,1.1);glassBox(-3.55,1.1,-.64,.5,1.2,.03);
+ for(let i=0;i<3;i++){box(palette[i],-3.55,.6+i*.42,-.72,.4,.16,.2);box(milk,-3.55,.45+i*.42,-.62,.3,.05,.03)}
+ for(const [tx,tz] of [[-2.7,1.55],[-1.45,2.2]]){table(tx,tz,.7,.62);seat(tx,tz-.6,.48,A,-1);seat(tx,tz+.6,.48,A,1);cup(tx,tz,.74)}
+ {const tx=-.1,tz=1.4;table(tx,tz,1.0,.74);for(const sx of [-.28,.28]){seat(tx+sx,tz-.62,.48,A,-1);seat(tx+sx,tz+.62,.48,A,1)}}
+ pendant(-1.05,-1.2,'#ffe9b8',.12,2.1);pendant(-2.7,1.55,'#ffe9b8',.12,2.1);
+}
+if(id===19){ // 文具と手紙 ふみや
+ const cols=[A,red,leaf,gold,milk,'#995569'];
+ islandRack(.55,-.3,.8,2.2,1.2,cols);islandRack(-1.55,-.3,.8,2.2,1.2,cols);
+ solid(wood,-2.2,B+.22,2.4,1.9,.42);
+ for(let r=0;r<6;r++)for(let c=0;c<6;c++){const x=-3.28+c*.42,y=.18+r*.3;box(oak,x,y,B+.44,.36,.24,.03);ball(gold,x,y,B+.46,.035,.035,.03)}
+ cabinet(.2,B+.26,1.2,.9,.5);
+ counter(2.9,B+.55,1.6,.9);register(3.1,B+.55,.9);box('#d9b98a',2.28,1.0,B+.52,.24,.2,.3);
+ table(-2.4,1.6,1.0,.6,.74);box(milk,-2.4,.752,1.6,.5,.008,.3);box(A,-2.2,.76,1.62,.12,.012,.03);
+ for(let k=0;k<3;k++){const z=2.74-k*.14,y=.17+k*.16,h=.34+k*.32;box(wood,-2.6,y,z,1.42,h,.16);
+  for(let j=0;j<9;j++)tube(palette[(j+k*2)%6],-3.2+j*.15,y+h/2+.1,z,.028,.2)}
+ block(-2.6,2.6,1.48,.5);
+ pendant(-2.4,1.6,'#ffe9b8',.13,2.1);pendant(-.5,-.3,'#ffe9b8',.12,2.2);
+}
+if(id===20){ // 麺処 かもめ
+ counter(0,B+.55,3.0,.92);solid(A,-1.85,-1.35,.68,.87,1.7);box(oak,-1.85,.905,-1.35,.74,.07,1.76);block(-1.85,-1.35,.7,1.76);
+ for(const x of [-1.15,-.4,.35,1.1]){tube(dark,x,.02,-1.88,.42,.04);tube(ink,x,.25,-1.88,.08,.46);tube(A,x,.51,-1.88,.4,.09,.4);block(x,-1.88,.42,.42)}
+ for(let j=0;j<3;j++)panel(-.9+j*.9,1.72,B+.07,.82,.36,['醤油','塩','味噌'][j],A,milk);
+ rack(3.65,.2,1.2,1.0,2,[milk,'#b8c0c2',A],-1);
+ solid('#8a9296',-2.4,2.55,1.6,.8,.5);tube('#3a3d40',-2.75,.95,2.55,.5,.3);tube(milk,-2.75,1.11,2.55,.52,.04);tube(milk,-2.35,.93,2.55,.42,.26);
+ box(new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.32}),-2.75,1.42,2.55,.26,.4,.02);
+ box(new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22}),-2.7,1.55,2.6,.32,.44,.02);
+ paperLantern(-.8,2.05,-1.7,.15);paperLantern(.8,2.05,-1.7,.15);
+}
+if(id===21){ // 和菓子 つきの木
+ solid(oak,-.8,B+.5,2.4,.85,.66);glassBox(-.8,1.2,B+.5,2.36,.7,.62);box(wood,-.8,1.57,B+.5,2.44,.04,.68);
+ for(let j=0;j<7;j++)ball(['#f4a6b8','#a9c98a','#fff6e8','#f2d27a'][j%4],-1.85+j*.34,.93,B+.5,.13,.11,.13);
+ cabinet(1.3,B+.42,1.3,.82,.62);for(let i=0;i<3;i++)box(milk,1.3,.86+i*.02,B+.42,.6,.018,.4);
+ tatami(-2.5,1.35,2.1,2.6);table(-2.5,1.5,.8,.55,.34);cup(-2.72,1.5,.34);cup(-2.28,1.5,.34);
+ for(const [dx,dz] of [[-.62,0],[.62,0],[0,-.58],[0,.58]]){box(A,-2.5+dx,.085,1.5+dz,.5,.09,.5);block(-2.5+dx,1.5+dz,.5,.5)}
+ panel(-2.95,1.65,B+.1,.62,1.35,'月',A,milk);
+ island(.9,2.55,.9,.6,.8,wood);box(oak,.9,.82,2.55,.94,.04,.64);
+ for(let j=0;j<3;j++)ball(['#f4a6b8','#a9c98a','#fff6e8'][j],.62+j*.28,.9,2.55,.15,.12,.15);
+ glassBox(.9,1.06,2.55,.84,.42,.54);
+ paperLantern(-2.5,2.05,1.5,.14);paperLantern(.4,2.15,2.35,.13);pendant(-.8,-1.3,'#ffe9b8',.13,2.1);
+}
+if(id===22){ // 魚屋 しおまち
+ solid('#cfd6d8',-1.2,B+.5,2.6,.82,.8);box('#e8f4f8',-1.2,.84,B+.5,2.5,.04,.72);
+ for(const x of [-2.0,-.7])box(ink,x,.9,B+.5,.05,.14,.74);
+ for(let j=0;j<6;j++)fish(-2.25+j*.42,.94,B+.5+(j%2?.16:-.14),.42,['#7d97a8','#c98d6b','#8fb0c0'][j%3],(j%2?.12:-.1));
+ tube(gold,.05,1.12,B+.45,.07,.5);box(gold,-.08,1.37,B+.45,.26,.05,.05);
+ for(let k=0;k<2;k++){const z=-1.9+k*1.1;solid('#eef2f2',-3.55,z,.6,1.9,1.0);glassBox(-3.55,1.12,z+.51,.5,1.2,.03);for(let i=0;i<3;i++)box('#cfe4ea',-3.55,.55+i*.42,z+.3,.42,.16,.16)}
+ solid(oak,3.0,-2.3,1.4,.88,.8);box('#c9a578',3.0,.9,-2.3,1.5,.05,.86);
+ const bar=tube(ink,3.0,2.05,-2.55,.04,1.4);bar.rotation.z=Math.PI/2;
+ for(let j=0;j<3;j++){const x=2.55+j*.45;tube(ink,x,1.85,-2.55,.015,.4);fish(x,1.62,-2.55,.42,j%2?'#c98d6b':'#7d97a8',1.5)}
+ box(new T.MeshLambertMaterial({color:'#8fa5ad',transparent:true,opacity:.35}),1.0,.006,-1.1,1.6,.006,1.0);
+ solid('#cfd6d8',-1.9,2.5,1.8,.8,.55);box('#e8f4f8',-1.9,.84,2.44,1.7,.06,.42);
+ for(let j=0;j<5;j++)ball('#dff2f8',-2.5+j*.3,.89,2.5,.1,.07,.1);
+ for(let j=0;j<4;j++)fish(-2.55+j*.42,.94,2.42,.4,['#7d97a8','#c98d6b'][j%2],.05);
+ panel(-1.9,.55,2.79,.6,.3,'本日 ¥680','#2b2b2b','#f2e6c4');
+ panel(1.2,1.9,B+.08,1.1,.42,'朝獲れ しおまち',A,milk);
+ pendant(-1.9,2.2,'#e8f4ff',.13,2.12);pendant(.6,-.9,'#e8f4ff',.13,2.15);
+}
+if(id===23){ // 甘味処 かすみ
+ solid(oak,-1.5,B+.5,2.2,.82,.66);glassBox(-1.5,1.14,B+.5,2.16,.62,.6);box(wood,-1.5,1.49,B+.5,2.24,.04,.68);
+ for(let j=0;j<6;j++){const x=-2.35+j*.34;tube(['#7fae5a','#dba3b6','#f2e2c4','#e8a23c'][j%4],x,.93,B+.5,.14,.1);ball(['#f4a6b8','#a9c98a'][j%2],x,.99,B+.5,.07,.06,.07)}
+ solid('#6b6f72',.6,B+.5,.9,.7,.66);ball(ink,.6,.86,B+.5,.44,.34,.44);tube(ink,.6,.62,B+.5,.1,.16);tube(gold,.6,1.05,B+.5,.08,.06);
+ panel(2.35,1.95,B+.08,1.1,.42,'あんみつ  600',A,milk);
+ for(const tx of [-3.05,-1.4])for(const tz of [1.35,-.25]){
+  table(tx,tz,.64,.64,.62);box(milk,tx,.63,tz,.2,.012,.2);
+  for(const [dx,dz] of [[-.54,0],[.54,0],[0,-.54],[0,.54]])box(A,tx+dx,.085,tz+dz,.46,.09,.46);
+ }
+ solid(A,-2.4,2.76,1.9,.95,.44);box(oak,-2.4,.98,2.76,1.96,.06,.5);
+ for(let j=0;j<2;j++){tube(milk,-2.85+j*.9,.98,2.62,.14,.03);ball('#7fae5a',-2.85+j*.9,1.0,2.62,.1,.05,.1)}
+ paperLantern(-2.2,2.08,1.35,.15);paperLantern(-.2,2.1,1.35,.15);
+}
+if(id===24){ // 港の直売所 しおさい市場
+ for(const [x,z,top] of [[-4.4,-1.8,'#e8f4f8'],[-1.9,-1.8,'#e8f4f8'],[-4.4,.8,'#d9c9a0'],[-1.9,.8,'#d9c9a0']]){island(x,z,1.5,1.3,.82,wood);box(top,x,.84,z,1.44,.05,1.24)}
+ for(let j=0;j<5;j++){fish(-4.95+j*.27,.9,-1.95,.3,['#7d97a8','#c98d6b'][j%2],.04);fish(-4.95+j*.27,.9,-1.65,.3,['#8fb0c0','#c98d6b'][j%2],-.04)}
+ for(let j=0;j<6;j++)ball(['#f2e2c4','#dba3b6','#e8d9b0'][j%3],-2.55+j*.24,.9,-1.8+(j%2?.2:-.2),.14,.1,.14);
+ for(let j=0;j<4;j++){box('#8d6a45',-4.95+j*.36,.94,.8,.32,.2,.34);box('#4a3a2c',-4.95+j*.36,1.06,.8,.28,.06,.3)}
+ for(let j=0;j<4;j++){box('#c9a66b',-2.45+j*.34,.94,.8,.3,.2,.32);box(['#6b5637','#a07850'][j%2],-2.45+j*.34,1.06,.8,.26,.06,.28)}
+ island(-2.4,2.9,1.8,1.1,.82,wood);box('#e8f4f8',-2.4,.84,2.9,1.72,.05,1.02);
+ for(let j=0;j<6;j++)fish(-3.1+j*.28,.9,2.8,.34,['#7d97a8','#c98d6b','#8fb0c0'][j%3],.06);
+ island(2.7,2.9,1.7,1.1,.82,wood);box('#d9c9a0',2.7,.84,2.9,1.62,.05,1.02);
+ for(let j=0;j<5;j++)ball('#c9a66b',2.1+j*.3,.9,2.9,.22,.12,.2);
+ counter(2.2,B+.55,2.0,.92);register(2.2,B+.55,.92);box(ink,1.6,.965,B+.55,.34,.07,.26);
+ for(const [x,z,t] of [[-4.4,-1.05,'鮮魚'],[-1.9,-1.05,'貝'],[-4.4,1.55,'干物'],[-1.9,1.55,'海産']]){panel(x,2.28,z,1.0,.3,t,A,milk);tube(ink,x,2.7,z,.015,.3)}
+ for(const x of [-4.4,-1.9])for(const z of [-1.8,.8])pendant(x,z,'#eaf4f2',.14,2.32);
+ box('#edbb49',-1.0,.005,-.9,.08,.006,5.0);box('#edbb49',1.05,.005,-.6,.08,.006,5.4);
+ shutter(0,2.56,Z-.08,1.62,.42);for(const s of [-1,1])box('#8a9296',s*.83,2.45,Z-.08,.05,.9,.07);
+ panel(4.6,1.9,B+.08,1.6,.45,'本日の水揚げ','#2b2b2b','#f2e6c4');
+}
+
 const lights=new T.Group();root.add(lights);group=lights; if(!night&&!station)for(let j of [-1,1]){
  let x=j*X*.57,z=-Z*.33
  tube(ink,x,H-.18,z,.023,.36);tube(A,x,H-.43,z,.16,.18,2.6);ball(new T.MeshBasicMaterial({color:0xffefbc}),x,H-.526,z,.2,.14,.2)
 }
-return {root,blocks,groups:{front,left,right,back,ceiling,divider,lights},helpers:{obj,box,ball,tube,block,solid,panel,plant,table,seat,cup,shelf,counter,sign,register,stack,cabinet},dims:{W,D,H,entry,gate,station,north,east,span,X,Z}};
+return {root,blocks,groups:{front,left,right,back,ceiling,divider,lights},helpers:{obj,box,ball,tube,block,solid,panel,plant,table,seat,cup,shelf,counter,sign,register,stack,cabinet,setGroup(g){group=g}},dims:{W,D,H,entry,gate,station,north,east,span,X,Z}};
 }

@@ -13,7 +13,7 @@ for i in (2,3):
    if mod.type=='SUBSURF':mod.levels=min(1,mod.levels)
   if ob.type=='MESH' and len(ob.data.vertices)>600 and ob.name.split('.')[0] not in DETAIL:
    mod=ob.modifiers.new('Game LOD','DECIMATE')
-   mod.ratio=.30 if len(ob.data.vertices)>3000 else .5
+   mod.ratio=.50 if len(ob.data.vertices)>3000 else .70
   if ob.type=='CURVE':
    ob.data.resolution_u=min(ob.data.resolution_u,4)
    ob.data.bevel_resolution=min(ob.data.bevel_resolution,1)
@@ -54,11 +54,15 @@ for i in (2,3):
    a[:,20]=first;a[:,21]=second;a[:,22]=(np.clip(weight,0,1)*255).round()
   if name in ('Hand','Nail','Thumb polish','Bracelet'):
    pair(9+side,8+side,(.815-z)/.054)
-  elif name in ('Sleeve','Arm','Cuff stitch','Cuff stud','Shoulder','Turn up'):
+  elif name in ('Sleeve','Arm','Cuff stitch','Cuff stud','Shoulder','Turn up') and not (name=='Turn up' and z.mean()<.85):
    pair(np.where(z>1.19,6,7)+side,np.where(z>1.19,7,8)+side,np.where(z>1.19,(z-1.28)/.08,(z-1.00)/.10))
-  elif name in ('Leg','Wide trouser','Side seam','Trouser hem','Sock','Sock rib','Upper','Toe stitch','Sole','Lace') and z.mean()<.85:
+  elif name in ('Wide trouser','Turn up','Trouser hem','Side seam') and z.mean()<.85:
+   # Wide-leg trousers (C3): hem follows the knee/shin so it swings and lifts with the step,
+   # instead of staying flat under the ankle counter-rotation.
+   pair(np.where(z>.36,10,11)+side,np.where(z>.36,11,12)+side,np.where(z>.36,(z-.36)/.15,1.0))
+  elif name in ('Leg','Sock','Sock rib','Upper','Toe stitch','Sole','Lace') and z.mean()<.85:
    pair(np.where(z>.23,10,11)+side,np.where(z>.23,11,12)+side,np.where(z>.23,(z-.37)/.14,(z-.055)/.09))
-  elif name in ('Tote','Handle','Warp','Reed','Sea star','Star pearl') and z.mean()<1.15:
+  elif name in ('Tote','Handle','Braid','Cord','Bound edge','Fob','Tab','Warp','Reed','Sea star','Star pearl') and z.mean()<1.15:
    pair(9+int(x.mean()>0)*7,0,1)
   elif z.mean()>1.36 or name in ('Tapered lock','Loose wave','Loose hair','Pony','Flyaway','Whisp','Silk filament','Silk tips'):
    pair(5,4,1)
@@ -68,5 +72,18 @@ for i in (2,3):
  v=np.concatenate(verts)
  pos=v.view('<f4')[:,:3];pos[:,2]-=pos[:,2].min()
  print(source.name,count,pos.min(0),pos.max(0))
+ inds=np.concatenate(indices)
+ if i==3:
+  # C3 裤腿粘连修复：左右腿骨(10..12 / 17..19)混用的三角形会在迈步时把两条裤腿拉在一起。
+  # 1) 裆部(z .45-.98)跨腿顶点统一绑骨盆(1)；2) 余下的跨腿缝桥小三角形直接剔除。
+  tri=inds.reshape(-1,3);first=v[:,20].astype(int)
+  L=(first>=10)&(first<=12);R=(first>=17)&(first<=19)
+  mixed=L[tri].any(1)&R[tri].any(1)
+  cand=np.unique(tri[mixed].ravel())
+  z=pos[cand,2];sel=cand[(z>.45)&(z<.98)]
+  v[sel,20]=1;v[sel,21]=1;v[sel,22]=255
+  first=v[:,20].astype(int);L=(first>=10)&(first<=12);R=(first>=17)&(first<=19)
+  inds=tri[~(L[tri].any(1)&R[tri].any(1))].ravel()
+  print('c3 seam fix: pelvis-rebound',len(sel),'tris',len(tri),'->',len(inds)//3)
  with gzip.GzipFile(str(here/f'c{i}.gz'),'wb',compresslevel=5,mtime=0) as f:
-  f.write(struct.pack('<I',count));f.write(v.tobytes());f.write(np.concatenate(indices).tobytes())
+  f.write(struct.pack('<I',count));f.write(v.tobytes());f.write(inds.astype('<u4').tobytes())

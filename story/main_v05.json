@@ -1,0 +1,3900 @@
+{
+  "title": "汐见町 · 夏日相册（扩容 v05）",
+  "start": "open",
+  "initial": 10,
+  "endThresholds": {
+    "good": 59,
+    "mid": 49
+  },
+  "endNames": {
+    "good": "第二个夏天",
+    "mid": "寄往九月的明信片",
+    "low": "空着的那一页"
+  },
+  "pastHints": {
+    "1": "去「和菓子 つきの木」附近，听她讲第一次买兔耳大福的故事",
+    "2": "去站前通和菓子店一带，翻她拍的旧片",
+    "3": "去「海风商店」附近听她讲橘猫躲雨的下午",
+    "4": "去「文具と手紙 ふみや」附近，听她讲老板纠正她透视的趣事",
+    "5": "去站前通文具店一带，听她讲雨棚下的自行车",
+    "6": "去面包房「パン工房 しおさい」听她讲蒸笼和纸袋",
+    "7": "去「旧书店 汐见书房」，听她讲书店橱窗里的阳光",
+    "8": "去海风商店或食堂一带，听她讲晾在阳台的床单",
+    "9": "去「汐见町站」站厅，听她讲车站前的长椅",
+    "10": "去「南港沙埕」或港口一带，听她讲第一次拍渔船进港",
+    "11": "去「防波堤灯塔」值班室，听她讲风铃与灯塔屋檐",
+    "12": "去站前通面包房一带，听她讲夏天的冰淇淋车",
+    "13": "去汐见町站附近，听她讲放学的小学生与铁轨",
+    "14": "去南港渔港一带，听她讲看渔船进港的傍晚",
+    "15": "去「パン工房 しおさい」听她讲面包店的纸袋",
+    "16": "去「潮见电影院」，听她讲影院旧海报的来历",
+    "17": "去和菓子店附近，听她讲绣球花盆栽",
+    "18": "去防波堤灯塔一带，听她讲黄昏电线杆",
+    "19": "去文具店或商业街一带，听她讲窗台上的绣球花盆栽",
+    "20": "去「潮见水族馆」水母展厅，听她讲水族馆企鹅",
+    "21": "去「夏日祭」摊位区，听她讲夏祭灯笼",
+    "22": "去「汐见町站」等一班傍晚的车，听她讲最后一班电车"
+  },
+  "version": "main_v05",
+  "nodes": {
+    "open": {
+      "speaker": "汐见町商业街 · 16:30",
+      "text": "咖啡店门前，一个挂着相机的女孩向左挪了两步，又向右挪了两步。你也跟着让了两次路。",
+      "next": "hello",
+      "spot": "street",
+      "beat": {
+        "time": "DAY 01 / 16:30",
+        "place": "汐见町商业街"
+      },
+      "chapter": "第一次约会 · 把自己放进镜头",
+      "day": 1,
+      "outfit": 1
+    },
+    "hello": {
+      "speaker": "拿相机的女孩",
+      "text": "“哎呀，咱俩怎么连让路都踩一个拍子！我挡着你了吧？”",
+      "choices": [
+        {
+          "label": "“你是在找拍照的角度吗？”",
+          "delta": 4,
+          "next": "notice"
+        },
+        {
+          "label": "“没事。要不我先站着不动，你走？”",
+          "delta": 2,
+          "next": "laugh"
+        },
+        {
+          "label": "往旁边让一步，示意她先拍。",
+          "delta": 0,
+          "next": "quiet"
+        }
+      ],
+      "scored": true,
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "laugh": {
+      "speaker": "拿相机的女孩",
+      "text": "“好！那我站着不动也行——你先别动，让我看看从这个位置能不能把你框进去。”",
+      "next": "wish",
+      "day": 1,
+      "outfit": 1,
+      "spot": "street"
+    },
+    "notice": {
+      "speaker": "拿相机的女孩",
+      "text": "“这么明显啊？我都在这儿绕三圈了。老板刚才出来倒水，还以为我在量地砖。”",
+      "next": "wish",
+      "day": 1,
+      "outfit": 1,
+      "spot": "street"
+    },
+    "quiet": {
+      "speaker": "拿相机的女孩",
+      "text": "“谢啦！我再绕两圈，这家店门口的地砖都要让我踩熟了。”",
+      "next": "wish",
+      "day": 1,
+      "outfit": 1,
+      "spot": "street"
+    },
+    "wish": {
+      "speaker": "拿相机的女孩",
+      "text": "我在拍一组照片，叫《汐见町的夏天》。刚才翻了一遍，卖花的阿姨、送冰的小哥都在，偏偏少了一个人。",
+      "next": "invite",
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "invite": {
+      "speaker": "拿相机的女孩",
+      "text": "少了我自己。可一对着镜头我就笑得特别僵。你从那边走过来，有没有看见什么好角度？",
+      "choices": [
+        {
+          "label": "“从这边斜着拍咖啡店的玻璃，能拍到你的倒影。”",
+          "delta": 0,
+          "next": "glass"
+        },
+        {
+          "label": "“背对着太阳，拍甜品店墙上的影子，怎么样？”",
+          "delta": 0,
+          "next": "shadow"
+        }
+      ],
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass": {
+      "speaker": "咖啡店门前",
+      "text": "你往招牌旁挪了半步，指给她看。她把相机递给你。透过取景框，她的倒影正好坐在窗内的空椅上。",
+      "next": "glass_q",
+      "cafe": true,
+      "spot": "cafe",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_q": {
+      "speaker": "拿相机的女孩",
+      "text": "这个角度好奇妙……像不像我坐在里面，等外面的我进去？",
+      "choices": [
+        {
+          "label": "“里面那位，等多久了？”",
+          "delta": 4,
+          "next": "glass_fun"
+        },
+        {
+          "label": "稍稍挪开镜头，把窗边的第二把椅子也拍进去。",
+          "delta": 0,
+          "next": "glass_two"
+        }
+      ],
+      "scored": true,
+      "spot": "cafe",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_fun": {
+      "speaker": "拿相机的女孩",
+      "text": "“等到咖啡里的冰都化啦！”……哎，你怎么趁我笑的时候拍！",
+      "next": "mg_d1_g",
+      "cafe": true,
+      "spot": "cafe",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_two": {
+      "speaker": "拿相机的女孩",
+      "text": "（快门轻响）你特意把旁边的空位也留进去了？我看看。",
+      "next": "mg_d1_g",
+      "cafe": true,
+      "spot": "cafe",
+      "day": 1,
+      "outfit": 1
+    },
+    "mg_d1_g": {
+      "speaker": "夏川澪",
+      "text": "“你也帮我按一次吧！别只拍倒影，把橱窗角和我都放在框里——我想看看，在你眼里我是什么样子的。”",
+      "next": "glass_end",
+      "spot": "cafe",
+      "nextLabel": "举起相机 · 开始取景 ▸",
+      "mg": {
+        "kind": "mg1",
+        "id": "mg1_street",
+        "variant": "street",
+        "next": "glass_end",
+        "title": "把你也装进画面 · 橱窗里的夏天"
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_end": {
+      "speaker": "照片回放 ·《窗里的我》",
+      "text": "你把相机还给女孩。她盯着屏幕看了很久，指着玻璃边缘露出的那截袖子：“原来两个人入镜，可以这么自然啊。”",
+      "next": "glass_name",
+      "spot": "cafe",
+      "photo": {
+        "n": 23,
+        "title": "窗里的我",
+        "caption": "她的倒影坐在窗边，玻璃最右侧露出你的一截袖子。",
+        "byMg": "mg1_street",
+        "captions": {
+          "S": "她的倒影正好坐在空椅中央，橱窗木框把你俩框成了一张合影。她当晚写：「第一张不是倒影的我。」",
+          "A": "她的倒影坐在窗边，玻璃最右侧露出你的袖口。她在背面补了一句：「拍照的人也在照片里啦。」",
+          "B": "画面稍微歪了一点，窗框斜斜地切过去，可她还是看了好多遍：「歪一点，反而像真的。」"
+        }
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_name": {
+      "speaker": "拿相机的女孩",
+      "text": "对了，光顾着拍照，都忘了自我介绍了。我叫夏川澪，水字旁的那个澪。你呢？",
+      "next": "d1_list",
+      "cafe": true,
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow": {
+      "speaker": "甜品店外墙边",
+      "text": "你往斜前方指了指。女孩把镜头对准墙面，举起两根手指。白墙上，一只长耳朵兔子正趴在蛋糕招贴画旁。",
+      "next": "shadow__pad",
+      "spot": "cake",
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_q": {
+      "speaker": "拿相机的女孩",
+      "text": "你看，白墙上这只兔子，好像特别想吃那块草莓蛋糕。",
+      "choices": [
+        {
+          "label": "伸手比出另一只兔子，和她的影子碰一下鼻尖。",
+          "delta": 4,
+          "next": "shadow_two"
+        },
+        {
+          "label": "用手影给兔子变出一顶高帽。",
+          "delta": 0,
+          "next": "shadow_hat"
+        }
+      ],
+      "scored": true,
+      "spot": "cake",
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_two": {
+      "speaker": "拿相机的女孩",
+      "text": "慢一点，慢一点……好，就这样！",
+      "next": "shadow_two__pad",
+      "spot": "cake",
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_hat": {
+      "speaker": "拿相机的女孩",
+      "text": "好像店长！等等，我得把它和店招一起拍下来。",
+      "next": "shadow_hat__pad2",
+      "spot": "cake",
+      "day": 1,
+      "outfit": 1
+    },
+    "mg_d1_s": {
+      "speaker": "夏川澪",
+      "text": "“影子只能留一会儿，太阳马上就偏了！你来掌镜，把墙上的兔子和我影子里的手一起框住。”",
+      "next": "shadow_end",
+      "spot": "cake",
+      "nextLabel": "举起相机 · 开始取景 ▸",
+      "mg": {
+        "kind": "mg1",
+        "id": "mg1_street",
+        "variant": "street",
+        "next": "shadow_end",
+        "title": "把影子也装进画面 · 甜品店外墙",
+        "landmarkKind": "cakeWall"
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_end": {
+      "speaker": "照片回放 ·《甜品店门前的兔子》",
+      "text": "快门响了。女孩把屏幕转给你看，长耳朵兔子旁边多了一只高帽，或者另一双耳朵。“发你一份！不许只存我的那半张。”",
+      "next": "shadow_name",
+      "spot": "cake",
+      "photo": {
+        "n": 23,
+        "title": "甜品店门前的兔子",
+        "caption": "白墙上，长耳朵兔子正探头去够招贴画上的草莓蛋糕。",
+        "byMg": "mg1_street",
+        "captions": {
+          "S": "夕阳把两只兔影叠在蛋糕招贴旁，轮廓干净得像剪纸。她在背面画了个小兔印章：「合作愉快！」",
+          "A": "白墙上的兔子旁边多出你的影子。她笑着说：「这张壁纸够我用到九月份了。」",
+          "B": "风一吹树枝晃了一下，影子糊成一团，她笑得直不起腰：「这是兔子跑太快啦！」"
+        }
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_name": {
+      "speaker": "拿相机的女孩",
+      "text": "对了，光顾着拍照，都忘了自我介绍了。我叫夏川澪，水字旁的那个澪。你呢？",
+      "next": "shadow_name__pad",
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "shadow_phone": {
+      "speaker": "商业街 · 16:38",
+      "text": "你报上名字，拿出手机加上好友。她把兔子照片先设成了壁纸，屏幕一亮，长耳朵正好遮住时间的一半。",
+      "next": "shadow_phone__pad",
+      "spot": "street",
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_list": {
+      "speaker": "夏川澪",
+      "text": "“才五点零七分！”她看了看手机，抽出折成四折的便签，“陪我去站前通买点补给吧，明天后天都要用。”",
+      "next": "d1_pick",
+      "spot": "street",
+      "grade": "afternoon",
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_pick": {
+      "speaker": "夏川澪",
+      "text": "她把便签展开：相角贴、明早的面包、给文具店婆婆的和菓子。末尾还有一行小字——「不许走太快」。",
+      "choices": [
+        {
+          "label": "“相角贴最重要，先保证相册不散架。”",
+          "delta": 0,
+          "next": "d1_pick_a",
+          "flag": {
+            "firstBuy": "corner"
+          }
+        },
+        {
+          "label": "“先闻面包香吧，我也有点饿了。”",
+          "delta": 0,
+          "next": "d1_pick_b",
+          "flag": {
+            "firstBuy": "bread"
+          }
+        },
+        {
+          "label": "“你跟老板都熟，你带路就行。”",
+          "delta": 0,
+          "next": "d1_pick_c",
+          "flag": {
+            "firstBuy": "mio"
+          }
+        }
+      ],
+      "spot": "station_street",
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_pick_a": {
+      "speaker": "夏川澪",
+      "text": "“对！相册散了，夏天可就掉一地了。”她把便签郑重收好，拉着你往拓宽后的站前通走。",
+      "next": "d1_pick_a__b",
+      "spot": "station_street",
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_pick_b": {
+      "speaker": "夏川澪",
+      "text": "“就知道你会先选面包！”她笑出声，“行，不过面包房在第二个路口，先忍一小段路。”",
+      "next": "d1_pick_b__b",
+      "spot": "station_street",
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_pick_c": {
+      "speaker": "夏川澪",
+      "text": "“交给我带路，保证一件都落不下。”她迈着小步走在侧前方，走了两步又回头确认你还在。",
+      "next": "d1_pick_c__pad",
+      "spot": "station_street",
+      "day": 1,
+      "outfit": 1
+    },
+    "tr_shopH": {
+      "speaker": "同行 · 站前通",
+      "text": "拐进刚拓宽的站前通，夕阳斜斜铺在店招上。澪走在你侧前方半步，时不时停下来认一家熟店。",
+      "next": "shopH_in",
+      "spot": "station_street",
+      "nextLabel": "陪她走过去 ▸",
+      "travel": {
+        "from": [
+          13,
+          14.2
+        ],
+        "to": [
+          20.2,
+          20.1
+        ],
+        "waypoints": [
+          [
+            14,
+            15.7
+          ],
+          [
+            19.4,
+            18.6
+          ],
+          [
+            19.95,
+            20
+          ]
+        ],
+        "goalLabel": "文具と手紙 ふみや",
+        "lines": [
+          "澪回头看你：「这边以前窄得错不开身，现在好走多啦！」"
+        ],
+        "ambient": [
+          "你看那家店的灯牌，婆婆每天这个点都会把信纸摆到门口。",
+          "第一站是文具店，帮我找找相册能用的相角贴！"
+        ],
+        "arriveLine": "「到啦，就是这家文具店。婆婆人特别好，我们进去吧！」"
+      },
+      "travelNext": "shopH_in",
+      "day": 1,
+      "outfit": 1
+    },
+    "shopH_in": {
+      "speaker": "文具と手紙 ふみや",
+      "text": "推门是纸和胶水的淡香。柜台后的婆婆头也不抬：“小澪，又来买相册的东西啦？”澪冲你眨眨眼。",
+      "next": "shopH_pick",
+      "stage": "shopH",
+      "grade": "afternoon",
+      "beat": {
+        "time": "DAY 01 / 17:12",
+        "place": "文具と手紙 ふみや"
+      },
+      "unlockPast": [
+        4,
+        5,
+        19
+      ],
+      "day": 1,
+      "outfit": 1
+    },
+    "shopH_pick": {
+      "speaker": "夏川澪",
+      "text": "她拿起两包相角贴在你眼前晃：“相册贴歪了可以重撕，相角贴的颜色可得先选好。你要雾蓝还是奶白？”",
+      "choices": [
+        {
+          "label": "“雾蓝，像下午的海面。”",
+          "delta": 0,
+          "next": "shopH_pick_a"
+        },
+        {
+          "label": "“奶白，贴在旧照片上温柔。”",
+          "delta": 0,
+          "next": "shopH_pick_b"
+        }
+      ],
+      "stage": "shopH",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopH_pick_a": {
+      "speaker": "夏川澪",
+      "text": "“跟我想的一样！蓝色的贴住夏天，看起来凉快点。”她把雾蓝那包放进你的手心让你拿着。",
+      "next": "shopH_pick_a__b",
+      "stage": "shopH",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopH_pick_b": {
+      "speaker": "夏川澪",
+      "text": "“奶白像相纸的边儿！也好，那就两包都拿，回去拼着用。”婆婆在旁边笑着摇了摇头。",
+      "next": "shopH_pick_b__pad2",
+      "stage": "shopH",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "mg_shopH": {
+      "speaker": "夏川澪",
+      "text": "她念出一条备忘录线索：“找‘能把两张照片并排贴牢的小方块’——你来认认，哪一盘才是对的？”",
+      "next": "tr_shopB",
+      "stage": "shopH",
+      "nextLabel": "帮她找一找 ▸",
+      "mg": {
+        "kind": "mg2",
+        "id": "mg2_shopH",
+        "shop": "shopH",
+        "index": 1,
+        "total": 3,
+        "next": "tr_shopB"
+      },
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "tr_shopB": {
+      "speaker": "同行 · 站前通中段",
+      "text": "沿着站前通往回走，东边飘来面包房的黄油香。澪跟你讲这条街上谁家的猫爱睡在哪辆车上。",
+      "next": "shopB_in",
+      "spot": "station_street",
+      "nextLabel": "陪她走过去 ▸",
+      "travel": {
+        "from": [
+          20.2,
+          20.1
+        ],
+        "to": [
+          11.25,
+          20.05
+        ],
+        "waypoints": [
+          [
+            12.65,
+            20.15
+          ],
+          [
+            11.35,
+            20.15
+          ]
+        ],
+        "goalLabel": "パン工房 しおさい",
+        "lines": [
+          "澪侧身躲着行人，朝你招手：「这边走，面包店就在前面那个拐角！」"
+        ],
+        "ambient": [
+          "早上店门一开，整条街都是甜的。下次早点来还能买到刚出炉的吐司边。"
+        ],
+        "arriveLine": "「闻到没？就是这家！晚一步招牌圆面包就没啦。」"
+      },
+      "travelNext": "shopB_in",
+      "day": 1,
+      "outfit": 1
+    },
+    "shopB_in": {
+      "speaker": "パン工房 しおさい",
+      "text": "玻璃柜里码着金黄的面包。店员小哥指了指最里面一排：“给你留了三个，小澪，今天还要那个烤焦一点的圆面包吗？”",
+      "next": "mg_shopB",
+      "stage": "shopB",
+      "grade": "afternoon",
+      "beat": {
+        "time": "DAY 01 / 17:26",
+        "place": "パン工房 しおさい"
+      },
+      "unlockPast": [
+        15,
+        6,
+        12
+      ],
+      "day": 1,
+      "outfit": 1
+    },
+    "mg_shopB": {
+      "speaker": "夏川澪",
+      "text": "“线索是——‘烤得比太阳还焦一点的圆东西’！”她指着货架最里面那一排，“来吧搭档，可别再拿成白吐司啦。”",
+      "next": "shopB_q",
+      "stage": "shopB",
+      "nextLabel": "去面包架看看 ▸",
+      "mg": {
+        "kind": "mg2",
+        "id": "mg2_shopB",
+        "shop": "shopB",
+        "index": 2,
+        "total": 3,
+        "next": "shopB_q"
+      },
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopB_q": {
+      "speaker": "夏川澪",
+      "text": "纸袋烫乎乎的。她掰开面包分你一半：“刚才那串暗号，你没嫌我事儿多吧？”",
+      "choices": [
+        {
+          "label": "“不觉得麻烦。你念暗号的时候，眼睛特别亮。”",
+          "delta": 4,
+          "next": "shopB_q_r0"
+        },
+        {
+          "label": "“挺有趣的，比直接报商品名好玩。”",
+          "delta": 2,
+          "next": "shopB_q_r1"
+        },
+        {
+          "label": "“有点绕，不过买到就行。”",
+          "delta": 0,
+          "next": "shopB_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "shopB",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopB_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她嚼着面包愣了一下，耳朵慢慢红了：“因为这些都是小事啊……小事有人愿意陪着做，就特别开心。”",
+      "next": "tr_shopJ",
+      "stage": "shopB",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopB_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“那以后我们多发明几个暗号！比如把你爱吃的那款面包叫‘17号’，只有我听得懂。”",
+      "next": "tr_shopJ",
+      "stage": "shopB",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "shopB_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“哈哈，直来直去也很好！”她又咬了一口面包，把纸袋口仔细折了两折，“下一个去和菓子店。”",
+      "next": "tr_shopJ",
+      "stage": "shopB",
+      "day": 1,
+      "outfit": 1,
+      "grade": "afternoon"
+    },
+    "tr_shopJ": {
+      "speaker": "同行 · 站前通北段",
+      "text": "晚风从北面的站前吹过来，澪把装着面包的纸袋抱在怀里，像抱着一个小暖炉。",
+      "next": "shopJ_in",
+      "spot": "station_street",
+      "nextLabel": "陪她走过去 ▸",
+      "travel": {
+        "from": [
+          11.25,
+          20.05
+        ],
+        "to": [
+          19.15,
+          20.85
+        ],
+        "waypoints": [
+          [
+            12.45,
+            20.15
+          ]
+        ],
+        "goalLabel": "和菓子 つきの木",
+        "lines": [
+          "「给婆婆的和菓子不能买太甜的，她牙口不好——但兔耳大福她最爱！」"
+        ],
+        "ambient": [
+          "你冷不冷？太阳一落山，海边来的风就有点凉了。"
+        ],
+        "arriveLine": "「到了到了，木招牌那家！最后一样买完就带你去吹海风。」"
+      },
+      "travelNext": "shopJ_in",
+      "day": 1,
+      "outfit": 1
+    },
+    "shopJ_in": {
+      "speaker": "和菓子 つきの木",
+      "text": "木格橱窗里摆着圆滚滚的生菓子，最上层是兔耳大福。老爷爷戴着老花镜抬头看见澪，笑了。",
+      "next": "mg_shopJ",
+      "stage": "shopJ",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 01 / 17:38",
+        "place": "和菓子 つきの木"
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "mg_shopJ": {
+      "speaker": "夏川澪",
+      "text": "“最后一道暗号！”她学老爷爷的口气，“‘找那盘让人想起兔子的甜点’——拜托搭档，别把我认成大福就行！”",
+      "next": "shopJ_thanks",
+      "stage": "shopJ",
+      "nextLabel": "找出兔耳大福 ▸",
+      "mg": {
+        "kind": "mg2",
+        "id": "mg2_shopJ",
+        "shop": "shopJ",
+        "index": 3,
+        "total": 3,
+        "next": "shopJ_thanks"
+      },
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "shopJ_thanks": {
+      "speaker": "和菓子 つきの木 · 柜台",
+      "text": "老爷爷把和菓子包进木盒，又塞来一小袋金平糖：“给你和你的小朋友。”她没纠正，接盒子时手指轻轻蜷了一下。",
+      "next": "d1_terrace",
+      "stage": "shopJ",
+      "nextLabel": "收下相角贴，去二楼看看 ▸",
+      "giveItem": "相角贴纸",
+      "mgSummary": {
+        "kind": "mg2",
+        "polaroidS": {
+          "title": "站前通的三连战",
+          "caption": "相角贴、焦壳面包和兔耳大福摆了一桌，三个纸袋上写着同一天的日期。"
+        }
+      },
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "d1_terrace": {
+      "speaker": "街角二楼露台 · 晚风",
+      "text": "小楼梯爬上二层露台，站前通在脚下铺开。澪扶着栏杆站了一会，把相机塞给你：“帮我拍一张，把整条亮起来的街也拍进去。”",
+      "next": "tr_station",
+      "spot": "terrace",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 01 / 17:50",
+        "place": "站前通 · 二层露台"
+      },
+      "polaroid": {
+        "title": "街角二楼的风",
+        "caption": "露台的木栏杆被晚风吹得微凉，楼下新拓宽的站前通亮起了第一排路灯，她回头冲你挥手。"
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "tr_station": {
+      "speaker": "同行 · 去汐见町站",
+      "text": "你们顺着站前通往北走。远处车站钟声敲了一下，海风从两栋房子中间的缝里穿过来。",
+      "next": "station_in",
+      "spot": "station_front",
+      "grade": "dusk",
+      "nextLabel": "陪她走去车站 ▸",
+      "travel": {
+        "from": [
+          19.15,
+          20.85
+        ],
+        "to": [
+          13.1,
+          21.3
+        ],
+        "waypoints": [
+          [
+            13.55,
+            20.85
+          ]
+        ],
+        "goalLabel": "汐见町站 · 站厅",
+        "lines": [
+          "「正好有一班车进站！我小时候最爱趴在栏杆上看电车进山洞。」"
+        ],
+        "ambient": [
+          "两条山洞隧道，一条通海那边，一条通山那边。你猜哪边是出远门？"
+        ],
+        "arriveLine": "「到站厅门口啦，进去坐坐，吹会儿站台的风。」"
+      },
+      "travelNext": "station_in",
+      "day": 1,
+      "outfit": 1
+    },
+    "station_in": {
+      "speaker": "汐见町站 · 站厅",
+      "text": "站厅的顶很高，广播声带着温柔的回音。澪没急着进站，趴在检票口外的栏杆上，看着铁轨尽头的山洞黑洞洞的口。",
+      "next": "station_q",
+      "stage": "station",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 01 / 18:05",
+        "place": "汐见町站"
+      },
+      "unlockPast": [
+        9,
+        22,
+        13
+      ],
+      "day": 1,
+      "outfit": 1
+    },
+    "station_q": {
+      "speaker": "夏川澪",
+      "text": "“那时候我一边觉得小镇装不下我，一边又特别害怕。你说……人为什么想离开一个地方，又会舍不得呢？”",
+      "choices": [
+        {
+          "label": "“因为想去看看更大的世界，也知道自己还有想回来的地方。”",
+          "delta": 4,
+          "next": "station_q_r0"
+        },
+        {
+          "label": "“可能害怕本身就是去新地方的门票吧。”",
+          "delta": 2,
+          "next": "station_q_r1"
+        },
+        {
+          "label": "“想那么多干嘛，先买票上车再说。”",
+          "delta": 0,
+          "next": "station_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "station",
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "station_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她转过头看了你两秒，轻轻「嗯」了一声：“想回来的地方……是啊。要是一直有想回来见的人就好了。”",
+      "next": "tr_harbour",
+      "stage": "station",
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "station_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“门票会弄丢吗？”她半开玩笑地问，又自己接下去，“算了，弄丢就重新买一张，大不了站一路。”",
+      "next": "tr_harbour",
+      "stage": "station",
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "station_q_r2": {
+      "speaker": "夏川澪",
+      "text": "她噗嗤笑出来：“也是，想那么多车都开走了！”广播里响起发车铃，她拉着栏杆直起身来。",
+      "next": "tr_harbour",
+      "stage": "station",
+      "day": 1,
+      "outfit": 1,
+      "grade": "dusk"
+    },
+    "tr_harbour": {
+      "speaker": "同行 · 沿海去南港",
+      "text": "顺着海岸线往南走，天色从橘子色变成玫瑰灰。港口仓库亮起灯，渔船回港的汽笛和海鸥声混在一起。",
+      "next": "harbour_1",
+      "spot": "harbour",
+      "grade": "dusk",
+      "nextLabel": "陪她沿海走一段 ▸",
+      "travel": {
+        "from": [
+          13.1,
+          21.1
+        ],
+        "to": [
+          25.1,
+          7.15
+        ],
+        "waypoints": [
+          [
+            13.6,
+            21.2
+          ],
+          [
+            15.0,
+            21.2
+          ],
+          [
+            15.45,
+            20.88
+          ],
+          [
+            17.3,
+            20
+          ],
+          [
+            17.55,
+            18.72
+          ],
+          [
+            17.62,
+            18.5
+          ],
+          [
+            28.72,
+            8.4
+          ],
+          [
+            26.04,
+            8.4
+          ],
+          [
+            25.14,
+            7.26
+          ]
+        ],
+        "goalLabel": "南港沙埕 · 看渔船回港",
+        "lines": [
+          "「跟紧我哦，沿着沙埕边走，脚下有碎石。」"
+        ],
+        "ambient": [
+          "闻见鱼腥味了吗？这就是小镇最精神的味道。",
+          "走累了可以跟我说，不过今天跟你走路一点都不觉得长。"
+        ],
+        "arriveLine": "「到了！你看那几艘船，正好赶上回港！」"
+      },
+      "travelNext": "harbour_1",
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_1": {
+      "speaker": "南港沙埕 · 归港",
+      "text": "几艘渔船正靠上南港的水线。澪站在仓库灯下，举起相机又放下，改用眼睛一眨不眨地看。",
+      "next": "harbour_q",
+      "spot": "harbour",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 01 / 18:48",
+        "place": "南港沙埕"
+      },
+      "unlockPast": [
+        14,
+        10
+      ],
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_q": {
+      "speaker": "夏川澪",
+      "text": "“如果以后有一天，我也坐船或者坐火车去了很远的地方……你会不会觉得，我拍出来的照片就不一样了？”",
+      "choices": [
+        {
+          "label": "“照片会变，但按快门的人是你，这一点不会变。”",
+          "delta": 4,
+          "next": "harbour_q_r0"
+        },
+        {
+          "label": "“那你得多拍点海以外的风景，寄回来看看。”",
+          "delta": 2,
+          "next": "harbour_q_r1"
+        },
+        {
+          "label": "“外面的大海说不定还没这里的好看。”",
+          "delta": 0,
+          "next": "harbour_q_r2"
+        }
+      ],
+      "scored": true,
+      "spot": "harbour",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_q_r0": {
+      "speaker": "夏川澪",
+      "text": "海风把她额前的头发吹乱了。她伸手别到耳后，很认真地说：“这句话我先记下了。你回头不许赖账。”",
+      "next": "harbour_pol",
+      "spot": "harbour",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“那说好了，我每到一个港口就给你寄一张。你要是嫌字丑，也得给我看完！”她笑着说。",
+      "next": "harbour_pol",
+      "spot": "harbour",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“那可说不准，书上写外面有蓝的像墨一样的海呢。”她踮起脚往远处望，眼睛里有一点亮光。",
+      "next": "harbour_pol",
+      "spot": "harbour",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1
+    },
+    "harbour_pol": {
+      "speaker": "南港晚风 · 拍立得",
+      "text": "她摸出小拍立得，趁最后一抹晚霞没落进海里，对着你和渔船按了一张。相纸慢慢显影，海风把边角吹得轻抖。",
+      "next": "d1_bye",
+      "spot": "harbour",
+      "grade": "dusk",
+      "polaroid": {
+        "title": "晚风把船吹回家",
+        "caption": "南港仓库的灯刚亮，她迎着海风笑。相纸背面写着：「Day 1，走了很多路，拍照的手不冷了。」"
+      },
+      "day": 1,
+      "outfit": 1
+    },
+    "d1_bye": {
+      "speaker": "港外的路灯下 · 19:05",
+      "text": "走到路口，澪倒退着走了两步：“今天谢谢你陪我跑这么多地方。晚上回家我把照片导出来发你！”",
+      "next": "glass_night",
+      "spot": "street",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_night": {
+      "speaker": "手机 · 20:16",
+      "text": "手机亮了。夏川澪发来傍晚拍的照片——一半是港口和晚霞，另一半玻璃反光里，正好照见并肩站着的你们。",
+      "next": "glass_msg",
+      "night": true,
+      "spot": "night",
+      "grade": "night",
+      "gift": "photo",
+      "day": 1,
+      "outfit": 1
+    },
+    "glass_msg": {
+      "speaker": "夏川澪 · 新消息",
+      "text": "“今晚回来，相册前几页的旧照片突然看不够了。明天下午三点，陪我去坐坐吧——咖啡店窗边，还是去吃草莓蛋糕？”",
+      "choices": [
+        {
+          "label": "“去喫茶 凪，坐你倒影里的那个窗边座位。”",
+          "delta": 0,
+          "next": "cafe_door"
+        },
+        {
+          "label": "“去はな，把海报上的草莓蛋糕吃掉。”",
+          "delta": 0,
+          "next": "cake_start"
+        }
+      ],
+      "night": true,
+      "spot": "night",
+      "grade": "night",
+      "day": 1,
+      "outfit": 1
+    },
+    "cafe_door": {
+      "speaker": "第二幕 · 次日 15:00",
+      "text": "咖啡店门前，澪远远地就朝你挥起了手。“快来！昨天玻璃里的那位给咱们占好座啦！”她推开门，风铃叮当响。",
+      "next": "cafe_seat",
+      "door": true,
+      "cafe": true,
+      "spot": "cafe",
+      "beat": {
+        "time": "DAY 02 / 15:00",
+        "place": "喫茶 凪"
+      },
+      "chapter": "第二次约会 · 窗边与桌面",
+      "day": 2,
+      "outfit": 2
+    },
+    "cafe_seat": {
+      "speaker": "夏川澪",
+      "text": "（拍拍窗边椅背）今天换咱们坐在里面。第一张桌面合照，拍什么？",
+      "choices": [
+        {
+          "label": "把两只杯柄转到一起，拼成一颗心。",
+          "delta": 4,
+          "next": "cafe_heart"
+        },
+        {
+          "label": "把两杯冰咖啡轻轻碰在一起。",
+          "delta": 0,
+          "next": "cafe_clink"
+        }
+      ],
+      "scored": true,
+      "stage": "cafe",
+      "grade": "afternoon",
+      "day": 2,
+      "outfit": 2
+    },
+    "cafe_clink": {
+      "speaker": "夏川澪",
+      "text": "干杯！哎，等一下，你再碰一次。我刚按成录像了……咦，冰块响那一下还挺好听的！",
+      "next": "cafe_sound",
+      "cafe": true,
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_heart": {
+      "speaker": "夏川澪",
+      "text": "哇，你比我会摆！往左一点……好，拍到了。给这张取个名，叫《两杯一见钟情的冰咖啡》！",
+      "next": "cafe_sound",
+      "cafe": true,
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_sound": {
+      "speaker": "夏川澪",
+      "text": "（冰块碰着杯壁）听！我小时候只要听见这声音，就知道暑假开始了。你一听到什么，就觉得夏天来了？",
+      "choices": [
+        {
+          "label": "“车站的蝉。每年都吵得像在开演唱会。”",
+          "delta": 4,
+          "next": "cafe_cicada"
+        },
+        {
+          "label": "“空调启动的那一声。”",
+          "delta": 0,
+          "next": "cafe_air"
+        }
+      ],
+      "scored": true,
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_cicada": {
+      "speaker": "夏川澪",
+      "text": "哈哈，我知道你说的那棵树！下回带你去坐第一排。记得带耳塞，我负责买冰棍。",
+      "next": "cafe_pol",
+      "cafe": true,
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_air": {
+      "speaker": "夏川澪",
+      "text": "滴！现在是二十六度，送风模式。（她拿起菜单，郑重地朝你扇了两下。）",
+      "next": "cafe_pol",
+      "cafe": true,
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_pol": {
+      "speaker": "夏川澪",
+      "text": "她摸出小拍立得，把甜点框进去：“这张不进三十张的相册——放进单独的拍立得夹，以后厚到夹不住再说。”",
+      "next": "date_walk",
+      "spot": "cafe",
+      "cafe": true,
+      "polaroid": {
+        "title": "桌面上的夏天",
+        "caption": "桌面上的光影正好，杯柄和小叉子挤在一起。她把这张塞进拍立得夹的第一页，写上「Day 2」。"
+      },
+      "day": 2,
+      "outfit": 2
+    },
+    "cake_start": {
+      "speaker": "第二幕 · 次日 15:00",
+      "text": "甜品店门口，澪已经举起两根手指，朝你晃了晃兔耳朵。“昨天那只兔子等不及了，快进来！”",
+      "next": "cake_start__pad",
+      "spot": "cake",
+      "stage": "cake",
+      "grade": "afternoon",
+      "door": true,
+      "beat": {
+        "time": "DAY 02 / 15:00",
+        "place": "洋菓子店 はな"
+      },
+      "chapter": "第二次约会 · 甜品与兔子",
+      "day": 2,
+      "outfit": 2
+    },
+    "cake_plate": {
+      "speaker": "夏川澪",
+      "text": "（把草莓蛋糕转向你）报告！实物比海报少一颗草莓。兔子侦探，这案子你怎么看？",
+      "choices": [
+        {
+          "label": "凑近盘子，装作找证据。",
+          "delta": 4,
+          "next": "cake_clue"
+        },
+        {
+          "label": "“可能躲在奶油里面了。”",
+          "delta": 0,
+          "next": "cake_slice"
+        }
+      ],
+      "scored": true,
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_clue": {
+      "speaker": "夏川澪",
+      "text": "（立刻举起手机前置镜头）嫌疑人就在……啊，我嘴角怎么真有奶油！好吧，我承认，刚才偷尝了一口。",
+      "next": "cake_clue__pad",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_slice": {
+      "speaker": "夏川澪",
+      "text": "（小心切开蛋糕）找到了！还藏了两颗！我得向这家店郑重道歉。",
+      "next": "cake_slice__pad",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_photo": {
+      "speaker": "夏川澪",
+      "text": "最后一口先别吃！我得给昨天那只兔子拍个大结局。你来当导演，怎么收尾？",
+      "choices": [
+        {
+          "label": "用两根手指比出兔耳朵，邀请澪一起入镜。",
+          "delta": 4,
+          "next": "cake_pair"
+        },
+        {
+          "label": "让兔子靠着空盘子打个盹。",
+          "delta": 0,
+          "next": "cake_sleep"
+        }
+      ],
+      "scored": true,
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_sleep": {
+      "speaker": "夏川澪",
+      "text": "（吃掉最后一口，手影慢慢趴下）呼——字幕出来了，主演已经睡着了。",
+      "next": "cake_sleep__pad2",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_pair": {
+      "speaker": "夏川澪",
+      "text": "好！三、二、一，耳朵竖起来！……太好了，这回终于拍到你的正脸啦。",
+      "next": "cake_pair__pad",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cake_chat": {
+      "speaker": "夏川澪",
+      "text": "她舔掉嘴角的奶油，把盘子推到一边：“下午别急着散场好不好？我想带你去港口和灯塔看看……最后还有一个地方，得赶在天黑前到。”",
+      "next": "cake_chat__pad2",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "date_walk": {
+      "speaker": "商业街 · 16:10",
+      "text": "走出店门，你们又同时往左让了一步。这次她先站稳，抬手做了个请的姿势。",
+      "next": "date_end",
+      "spot": "street",
+      "grade": "afternoon",
+      "day": 2,
+      "outfit": 2
+    },
+    "date_end": {
+      "speaker": "夏川澪",
+      "text": "“今天咱们进步了，只跳了一步！”她指尖顿了一下，把脸别向港口方向，“先别走……我还有件事。”",
+      "gift": "date",
+      "next": "tr_wh3",
+      "spot": "street",
+      "grade": "afternoon",
+      "giftWindow": true,
+      "nextLabel": "收下回礼，一起出发 ▸",
+      "day": 2,
+      "outfit": 2
+    },
+    "tr_wh3": {
+      "speaker": "同行 · 去南港直卖所",
+      "text": "澪拉着你拐上海岸街道。云层很薄，风里有海盐的味道。",
+      "next": "wh3_in",
+      "spot": "harbour",
+      "grade": "afternoon",
+      "nextLabel": "陪她走去港口 ▸",
+      "travel": {
+        "from": [
+          13,
+          14.4
+        ],
+        "to": [
+          27.4,
+          6.35
+        ],
+        "waypoints": [
+          [
+            14.05,
+            13.9
+          ],
+          [
+            24.05,
+            13.1
+          ],
+          [
+            28.8,
+            8.3
+          ],
+          [
+            28.8,
+            6.45
+          ]
+        ],
+        "goalLabel": "港の直売所 しおさい市場",
+        "lines": [
+          "「直卖所下午四点半刚上岸那批鱼最新鲜，去晚了阿叔就收摊啦！」"
+        ],
+        "ambient": [
+          "你看那几排仓库，蓝色门帘那家就是直卖所，走到海边沙埕就到了。"
+        ],
+        "arriveLine": "「到门口了！里面摊位多，跟我来～」"
+      },
+      "travelNext": "wh3_in",
+      "day": 2,
+      "outfit": 2
+    },
+    "wh3_in": {
+      "speaker": "港の直売所 しおさい市場",
+      "text": "木台上碎冰冒着白气。摊主阿叔对着几张字条手忙脚乱，一眼看见澪：“小澪！快来帮我搭把手！”",
+      "next": "mg_wh3",
+      "stage": "wh3",
+      "grade": "afternoon",
+      "beat": {
+        "time": "DAY 02 / 16:25",
+        "place": "港の直売所 しおさい市場"
+      },
+      "unlockPast": [
+        14,
+        10
+      ],
+      "day": 2,
+      "outfit": 2
+    },
+    "mg_wh3": {
+      "speaker": "夏川澪",
+      "text": "阿叔把一摞字条拍在木台上：“两人一组，先念单再拿货，别慌！拿错了退回来重新配就行，别跟鱼生气！”",
+      "next": "wh3_thanks",
+      "stage": "wh3",
+      "nextLabel": "帮忙配单 ▸",
+      "mg": {
+        "kind": "mg3",
+        "id": "mg3_wh3",
+        "next": "wh3_thanks"
+      },
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "wh3_thanks": {
+      "speaker": "夏川澪",
+      "text": "最后一箱过秤，阿叔大笑起来，从柜底摸出两块印船锚的小木牌塞给你们：“拿着！以后来买鱼，给你们留头一份！”",
+      "next": "wh3_soda",
+      "stage": "wh3",
+      "giveItem": "港口直卖所木牌",
+      "giftPoints": {
+        "S": 3,
+        "A": 2,
+        "B": 1
+      },
+      "extraItemByRank": {
+        "S": "盐味仙贝"
+      },
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "wh3_soda": {
+      "speaker": "夏川澪",
+      "text": "阿叔开了瓶冰汽水。她喝了一大口眯起眼：“小镇的人好像都认识我——又好像，今天才把你介绍给他们。”",
+      "next": "wh3_q",
+      "stage": "wh3",
+      "polaroid": {
+        "title": "直卖所的冰汽水",
+        "caption": "配完六张字条换来的冰汽水，瓶盖起开时冒出一串白泡。她举着船锚木牌跟你碰了一下。"
+      },
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "wh3_q": {
+      "speaker": "夏川澪",
+      "text": "“以前我一个人买菜，买完低着头就走。今天一起配单，忽然觉得我好像在这里多住了一个夏天。”",
+      "choices": [
+        {
+          "label": "“那就多待几个夏天。这条街的人也都挺喜欢你的。”",
+          "delta": 4,
+          "next": "wh3_q_r0"
+        },
+        {
+          "label": "“是啊，你帮起忙来比我还熟练。”",
+          "delta": 2,
+          "next": "wh3_q_r1"
+        },
+        {
+          "label": "“你是馋人家送的汽水和仙贝吧。”",
+          "delta": 0,
+          "next": "wh3_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "wh3",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "wh3_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她握着汽水瓶的手停了一下，小声说：“想留下的地方，多一个总比少一个好……”后半句混进了冰块的轻响。",
+      "next": "wh3_q_r0__b",
+      "spot": "harbour",
+      "day": 2,
+      "outfit": 2
+    },
+    "wh3_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“那是！我小时候放了学就在这儿写作业，阿叔教我认哪种鱼该看鳃。”她得意地晃了晃木牌。",
+      "next": "wh3_q_r1__b",
+      "spot": "harbour",
+      "day": 2,
+      "outfit": 2
+    },
+    "wh3_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“才不是——好吧，仙贝也是一部分！”她笑得把木牌藏进兜里，“走啦，趁太阳还没掉进海里，去灯塔！”",
+      "next": "wh3_q_r2__b",
+      "spot": "harbour",
+      "day": 2,
+      "outfit": 2
+    },
+    "tr_light": {
+      "speaker": "同行 · 滨海步道去灯塔",
+      "text": "沿着滨海步道往防波堤尖端走。左侧是灰蓝色的海湾，红白灯塔立在尽头。",
+      "next": "light_in",
+      "spot": "lighthouse_out",
+      "grade": "dusk",
+      "nextLabel": "陪她走去灯塔 ▸",
+      "travel": {
+        "from": [
+          27.4,
+          6.35
+        ],
+        "to": [
+          14.9,
+          2.35
+        ],
+        "waypoints": [
+          [
+            28.8,
+            6.45
+          ],
+          [
+            28.8,
+            8.35
+          ],
+          [
+            21.95,
+            8.35
+          ],
+          [
+            21.75,
+            8.15
+          ],
+          [
+            20.45,
+            7.9
+          ],
+          [
+            15.85,
+            3.7
+          ]
+        ],
+        "goalLabel": "防波堤灯塔 · 值班室",
+        "lines": [
+          "「风大的时候挽着我一点，栈桥上桥板会晃！」"
+        ],
+        "ambient": [
+          "灯塔下面那间值班室，以前我帮里面的爷爷送过信，他屋里挂着好多老照片。"
+        ],
+        "arriveLine": "「到了！先带你去看一样我以前没注意过的东西。」"
+      },
+      "travelNext": "light_in",
+      "day": 2,
+      "outfit": 2
+    },
+    "light_in": {
+      "speaker": "防波堤灯塔 · 底层值班室",
+      "text": "值班室满是旧海图和木头味。墙上软木塞钉着一排发黄的相片，边角卷了起来。",
+      "next": "light_photo",
+      "stage": "light",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 02 / 17:05",
+        "place": "防波堤灯塔"
+      },
+      "unlockPast": [
+        11,
+        18
+      ],
+      "day": 2,
+      "outfit": 2
+    },
+    "light_photo": {
+      "speaker": "夏川澪",
+      "text": "她在角落一张相框前停住了：还没翻修的防波堤下，一个扎麻花辫的女孩举着老胶片机笑得灿烂。",
+      "next": "light_cousin",
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_cousin": {
+      "speaker": "夏川澪",
+      "text": "“是我表姐。”她擦了擦玻璃框，“小学时她带我来拍过外景，后来去很远的剧组做录音了……我拿起相机，是想离她近一点。”",
+      "next": "light_q",
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_q": {
+      "speaker": "夏川澪",
+      "text": "她转头看你，夕阳斜照在半边脸上：“那你呢？拍照对你来说算什么？”",
+      "choices": [
+        {
+          "label": "“以前只是爱好。这两天觉得，能留住想记住的人，挺好的。”",
+          "delta": 4,
+          "next": "light_q_r0"
+        },
+        {
+          "label": "“算陪你看风景的借口吧。”",
+          "delta": 2,
+          "next": "light_q_r1"
+        },
+        {
+          "label": "“算锻炼身体，微信步数第一名。”",
+          "delta": 0,
+          "next": "light_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她望向旧相框，嘴角翘起来：“那就说定了……以后要留住的人，不许嫌我拍得慢。”",
+      "next": "light_out",
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“什么借口不借口的，”她笑着推了你一下肩膀，“明明是你也喜欢上拍照了吧？我看得出来。”",
+      "next": "light_out",
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_q_r2": {
+      "speaker": "夏川澪",
+      "text": "她笑得直不起腰：“那我回去给你颁个奖——奖品是明天继续陪我去走路！”",
+      "next": "light_out",
+      "stage": "light",
+      "day": 2,
+      "outfit": 2,
+      "grade": "dusk"
+    },
+    "light_out": {
+      "speaker": "灯塔外平台 · 逆光",
+      "text": "推开值班室小门，海风灌满耳朵。澪站在夕阳逆光里，头发边缘被镶了一圈金边。",
+      "next": "mg_light",
+      "spot": "lighthouse_out",
+      "grade": "dusk",
+      "nextLabel": "举起相机 · 逆光取景 ▸",
+      "day": 2,
+      "outfit": 2
+    },
+    "mg_light": {
+      "speaker": "夏川澪",
+      "text": "“逆光会眯眼！”她侧身望向海湾，抬手挡住落日，“把灯塔顶和我都框进去，拍逆光剪影——你试试！”",
+      "next": "light_pol",
+      "spot": "lighthouse_out",
+      "grade": "dusk",
+      "nextLabel": "按下快门 ▸",
+      "mg": {
+        "kind": "mg1",
+        "id": "mg1_lighthouse",
+        "variant": "lighthouse",
+        "next": "light_pol",
+        "title": "把你也装进画面 · 灯塔逆光剪影"
+      },
+      "day": 2,
+      "outfit": 2
+    },
+    "light_pol": {
+      "speaker": "拍立得 ·《灯塔的白》",
+      "text": "她把拍立得放在手心捂着显影，灯塔的白墙一点点浮出来。她看了很久，把相纸递给你先收着。",
+      "next": "tr_ferris",
+      "spot": "lighthouse_out",
+      "grade": "dusk",
+      "polaroid": {
+        "title": "灯塔的白",
+        "caption": "逆光里灯塔的白墙亮得发光，她的侧影落在画面一角。背面写着：「表姐当年也站在这个位置。今天换我来了。」"
+      },
+      "day": 2,
+      "outfit": 2
+    },
+    "tr_ferris": {
+      "speaker": "同行 · 穿过星见横丁去摩天轮",
+      "text": "穿过星见横丁，矮灯一串接一串亮起。走到尽头，高大的拱门立在落日前方，摩天轮轮盘正缓缓转过天顶。",
+      "next": "ferris_plaza",
+      "spot": "ferris",
+      "grade": "dusk",
+      "nextLabel": "陪她去摩天轮广场 ▸",
+      "travel": {
+        "from": [
+          14.9,
+          2.35
+        ],
+        "to": [
+          1.8,
+          15.5
+        ],
+        "waypoints": [
+          [
+            15.35,
+            3.55
+          ],
+          [
+            15.35,
+            3.7
+          ],
+          [
+            3.1,
+            15.5
+          ]
+        ],
+        "goalLabel": "汐见湾摩天轮 · 登乘广场",
+        "lines": [
+          "「跟紧我，星见横丁的灯晚上最好看，不过我们要趁太阳没落山赶上第一班！」"
+        ],
+        "ambient": [
+          "看到拱门了吗？穿过那个拱门就是摩天轮广场啦！"
+        ],
+        "arriveLine": "「到了！你看它转得多慢……我们有的是时间。」"
+      },
+      "travelNext": "ferris_plaza",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_plaza": {
+      "speaker": "汐见湾摩天轮 · 登乘广场",
+      "text": "轮盘外圈的灯还没全亮，钢架在夕阳下像镀了层蜜。澪站在黄线外仰着头看了很久。",
+      "next": "ferris_drink",
+      "spot": "ferris",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 02 / 18:05",
+        "place": "汐见湾摩天轮"
+      },
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_drink": {
+      "speaker": "夏川澪",
+      "text": "登乘口旁的小推车卖热饮。她搓了搓手：“喝点什么？我请你——纪念第一次一起坐摩天轮。”",
+      "choices": [
+        {
+          "label": "“热麦茶吧，捧在手里暖和。”",
+          "delta": 0,
+          "next": "ferris_drink_a",
+          "flag": {
+            "drink": "tea"
+          }
+        },
+        {
+          "label": "“冰汽水！配摩天轮刚刚好。”",
+          "delta": 0,
+          "next": "ferris_drink_b",
+          "flag": {
+            "drink": "soda"
+          }
+        }
+      ],
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_drink_a": {
+      "speaker": "夏川澪",
+      "text": "她捧来两杯热麦茶，纸杯烫得她倒了一次手，笑着塞进你掌心：“暖吧？一会儿在高空上吹冷风就不怕啦。”",
+      "next": "ferris_drink_a__b",
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_drink_b": {
+      "speaker": "夏川澪",
+      "text": "“我就知道你选汽水！”她拉开拉环，气泡「啵」地冒上来，“这瓶算落日特调，干杯！”",
+      "next": "ferris_drink_b__pad2",
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_q": {
+      "speaker": "夏川澪",
+      "text": "候梯队伍往前挪。她脚尖轻轻点地：“其实我长这么大，一次摩天轮都没坐过。总觉得等长到足够高再坐，就能看到更远。”",
+      "choices": [
+        {
+          "label": "“今天不算晚。以后你看到再远的地方，也可以回来跟我讲。”",
+          "delta": 4,
+          "next": "ferris_q_r0"
+        },
+        {
+          "label": "“第一次就赶上夕阳，你的运气比我好。”",
+          "delta": 2,
+          "next": "ferris_q_r1"
+        },
+        {
+          "label": "“那一会儿你可别腿软抓着我不放。”",
+          "delta": 0,
+          "next": "ferris_q_r2"
+        }
+      ],
+      "scored": true,
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_q_r0": {
+      "speaker": "夏川澪",
+      "text": "队伍正好轮到你们。工作人员拉开舱门，她踏上去之前回头看了你一眼：“那说好了，高处和低处，你都得陪我看。”",
+      "next": "r_d2_board",
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“我运气一向不错啊——不然今天怎么会刚好走到你旁边呢。”她说完就钻进座舱，留你在原地愣了两秒。",
+      "next": "r_d2_board",
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "ferris_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“谁抓谁还不一定呢！”她嘴硬地哼了一声，迈步进舱时却悄悄揪住了你的衣角。",
+      "next": "r_d2_board",
+      "spot": "ferris",
+      "grade": "dusk",
+      "day": 2,
+      "outfit": 2
+    },
+    "r_d2_board": {
+      "speaker": "登乘台 · 关门前",
+      "text": "登上黄色踏板，护栏咔哒合拢。舱里铺着木地板，窗边的座位正对海湾，澪拍了拍身边的椅面。",
+      "next": "r_d2_start",
+      "spot": "ferris",
+      "grade": "dusk",
+      "nextLabel": "陪她坐稳 · 启程 ▸",
+      "saveSafe": true,
+      "day": 2,
+      "outfit": 2
+    },
+    "r_d2_start": {
+      "speaker": "夏川澪",
+      "text": "“动了动了！”她先抓紧座椅边，随即凑近窗边，“地面的人变得好小……那个穿红裙子的，是不是文具店婆婆？”",
+      "next": "r_d2_up",
+      "ride": {
+        "view": "cabin_face",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_up": {
+      "speaker": "夏川澪",
+      "text": "座舱升到屋檐高度。她侧脸映在玻璃上：“从这么高看，你以前每天上学的路，是不是也变样子了？”",
+      "choices": [
+        {
+          "label": "“变小了，但每一条认识你的街都连在一起了。”",
+          "delta": 4,
+          "next": "r_d2_up_a"
+        },
+        {
+          "label": "“更像地图了，想把你标记在上面。”",
+          "delta": 2,
+          "next": "r_d2_up_b"
+        },
+        {
+          "label": "“没注意看路，光看见你了。”",
+          "delta": 0,
+          "next": "r_d2_up_c"
+        }
+      ],
+      "scored": true,
+      "ride": {
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_up_a": {
+      "speaker": "夏川澪",
+      "text": "“连在一起了……”她用手指在玻璃雾气上顺着海湾画了一条线，“原来我以为最远的地方，其实就在一圈里面。”",
+      "next": "r_d2_up_a__b",
+      "ride": {
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_up_b": {
+      "speaker": "夏川澪",
+      "text": "她噗嗤笑出来：“那你得标得准一点，别把文具店标成海里面去了。”说完往你身边靠了靠。",
+      "next": "r_d2_up_b__b",
+      "ride": {
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_up_c": {
+      "speaker": "夏川澪",
+      "text": "“看路啦！这么贵的票，可不是买来看我的。”她嘴上这么说，脸却红到了耳根。",
+      "next": "r_d2_up_c__b",
+      "ride": {
+        "view": "cabin_face",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_mid": {
+      "speaker": "夏川澪",
+      "text": "座舱沿着弧线继续爬高，海湾在右手边铺开。港口仓库、灯塔白点、笔直屋顶，像用尺子画过一样清楚。",
+      "next": "r_d2_apex",
+      "ride": {
+        "view": "cabin_view",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_apex": {
+      "speaker": "夏川澪",
+      "text": "轮速缓下来，座舱稳稳悬停在最高处。脚下是整个汐见町和正在变色的海湾。澪屏住呼吸，握住了你的手腕。",
+      "next": "mg_ferris",
+      "ride": {
+        "top": true,
+        "view": "cabin_view",
+        "speedSec": 55
+      },
+      "beat": {
+        "time": "DAY 02 / 最高点",
+        "place": "离天空最近的座舱"
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "mg_ferris": {
+      "speaker": "夏川澪",
+      "text": "“到了……海岸线弯成了一个圆。”她把相机递给你，“帮我拍下来吧，把我看窗外的那一下，和这片海放在一起。”",
+      "next": "r_d2_core",
+      "ride": {
+        "top": true,
+        "view": "cabin_face",
+        "speedSec": 55
+      },
+      "nextLabel": "在顶点举起相机 ▸",
+      "mg": {
+        "kind": "mg1",
+        "id": "mg1_ferris",
+        "variant": "ferris",
+        "next": "r_d2_core",
+        "title": "离天空最近的快门 · 顶点代表作"
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_core": {
+      "speaker": "夏川澪",
+      "text": "她看了很久取景框里的自己，忽然按住相机后盖：“这张先别发给我，替我留着。你说，夏天过去以后，它还这么好看吗？”",
+      "choices": [
+        {
+          "label": "“我替你保管。就算夏天过去，你也不是只能活在照片里的人。”",
+          "delta": 5,
+          "next": "r_d2_core_0"
+        },
+        {
+          "label": "“好，我存两份，一份给你留着，一份给我留着。”",
+          "delta": 2,
+          "next": "r_d2_core_1"
+        },
+        {
+          "label": "“相机内存快满了，到时候再说啦。”",
+          "delta": 0,
+          "next": "r_d2_core_2"
+        }
+      ],
+      "scored": true,
+      "critical": true,
+      "ride": {
+        "top": true,
+        "view": "cabin_face",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_core_0": {
+      "speaker": "夏川澪",
+      "text": "她愣了几秒，眼圈忽然有点红，又笑着摇摇头：“你怎么比我会说话……那就说好了，放在你那，不许弄丢。”",
+      "next": "r_d2_core_0__b",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "photo": {
+        "n": 24,
+        "title": "离天空最近的快门",
+        "caption": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」",
+        "byMg": "mg1_ferris",
+        "captions": {
+          "S": "海湾弧线在她肩后弯成一个圆，侧脸被落日镀上金边。她后来在背面写：「这张先放在他那，等我来取。」",
+          "A": "从高处拍下去，她的侧脸和窗外的海湾各占一半。她轻声说：「今天先不给你发原图，让我多看两眼。」",
+          "B": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」"
+        }
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_core_1": {
+      "speaker": "夏川澪",
+      "text": "“存两份，一份都不许删！”她伸出小指跟你勾了一下，夕阳正好落在你们交叠的手背上。",
+      "next": "r_d2_core_1__b",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "photo": {
+        "n": 24,
+        "title": "离天空最近的快门",
+        "caption": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」",
+        "byMg": "mg1_ferris",
+        "captions": {
+          "S": "海湾弧线在她肩后弯成一个圆，侧脸被落日镀上金边。她后来在背面写：「这张先放在他那，等我来取。」",
+          "A": "从高处拍下去，她的侧脸和窗外的海湾各占一半。她轻声说：「今天先不给你发原图，让我多看两眼。」",
+          "B": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」"
+        }
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_core_2": {
+      "speaker": "夏川澪",
+      "text": "“小气鬼！”她笑着捶了你一下肩膀，又忍不住把脑袋转向窗外，继续看那轮快掉进海里的太阳。",
+      "next": "r_d2_core_2__b",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "photo": {
+        "n": 24,
+        "title": "离天空最近的快门",
+        "caption": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」",
+        "byMg": "mg1_ferris",
+        "captions": {
+          "S": "海湾弧线在她肩后弯成一个圆，侧脸被落日镀上金边。她后来在背面写：「这张先放在他那，等我来取。」",
+          "A": "从高处拍下去，她的侧脸和窗外的海湾各占一半。她轻声说：「今天先不给你发原图，让我多看两眼。」",
+          "B": "轮架斜斜地切过一角天空，夕阳把她的睫毛照得透明。她笑着说：「糊一点也像梦，先替我留着。」"
+        }
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_down": {
+      "speaker": "夏川澪",
+      "text": "座舱像羽毛被风托着往下落。她把额头抵在玻璃上，看广场的灯光一盏盏亮起，半天没说话。",
+      "next": "r_d2_land",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      },
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_d2_land": {
+      "speaker": "登乘台 · 下舱",
+      "text": "座舱停回黄线旁，工作人员拉开门，晚风裹着烤玉米香扑进来。她踏下台阶时腿还有点软，回头冲你笑。",
+      "next": "d2_after",
+      "nextLabel": "走下登乘台 ▸",
+      "grade": "night",
+      "spot": "ferris",
+      "day": 2,
+      "outfit": 2
+    },
+    "d2_after": {
+      "speaker": "摩天轮广场 · 暮色初合",
+      "text": "广场四周的灯全亮了。澪从售票亭讨了张作废的往返票根，小心地夹进手机壳后面。",
+      "next": "d2_night",
+      "spot": "ferris",
+      "grade": "night",
+      "giveItem": "摩天轮往返票根",
+      "day": 2,
+      "outfit": 2
+    },
+    "d2_night": {
+      "speaker": "夜里 21:40 · 她的消息",
+      "text": "洗完澡，手机震了一下。澪发来一张黑漆漆的海面，远处灯塔一闪一闪：“今天谢谢你。明天……我有件事想当面告诉你。”",
+      "next": "t3_in",
+      "night": true,
+      "spot": "night",
+      "grade": "night",
+      "day": 2,
+      "outfit": 2
+    },
+    "t3_in": {
+      "speaker": "旧书店 汐见书房 · 13:40",
+      "text": "午后旧书店有晒过的纸味。澪抱着牛皮纸包从书架后探出头——今天她换了利落的裤装，笑得比平常响。",
+      "next": "t3_cover",
+      "stage": "books",
+      "grade": "afternoon",
+      "beat": {
+        "time": "DAY 03 / 13:40",
+        "place": "旧书店 汐见书房"
+      },
+      "chapter": "第三次约会 · 带着夏天出发",
+      "unlockPast": [
+        7
+      ],
+      "day": 3,
+      "outfit": 3
+    },
+    "t3_cover": {
+      "speaker": "夏川澪",
+      "text": "她拆开牛皮纸包，是一册封面只印着「30」的空相册。翻内页时她手指快了一下，扯皱一角；包里的手机震了一声，她没看。",
+      "next": "t3_cover_q",
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t3_cover_q": {
+      "speaker": "夏川澪",
+      "text": "她抽出两本样册：一本烫金写着「永远」，一本素白无字。“你说，相册是先写上名字好，还是留着以后填好？”",
+      "choices": [
+        {
+          "label": "“留着以后填吧。空着的地方，才装得下还没发生的事。”",
+          "delta": 4,
+          "next": "t3_cover_q_r0"
+        },
+        {
+          "label": "“写‘永远’挺好的，看着有底气。”",
+          "delta": 2,
+          "next": "t3_cover_q_r1"
+        },
+        {
+          "label": "“哪本打折买哪本。”",
+          "delta": 0,
+          "next": "t3_cover_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t3_cover_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她摩挲着素白封面：“空着的地方装还没发生的事……好，就这本。”她把素白那本抱进怀里。",
+      "next": "t3_a",
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t3_cover_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“也是，写都写了，还能自己往下掉页不成？”她笑笑，可眼睛还是落在那本素白封面上。",
+      "next": "t3_a",
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t3_cover_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“喂，很煞风景欸！”她假装生气地用书脊敲了敲你的胳膊，最后却还是拿了素白那本。",
+      "next": "t3_a",
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t3_a": {
+      "brief": true,
+      "stage": "books",
+      "speaker": "夏川澪",
+      "text": "“那就买这本！”她把相册拍在柜台上，眼睛弯起来，声音却轻了一点，“老板说，这本只能放三十张。”",
+      "next": "test3",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test3": {
+      "speaker": "第三幕 · 旧书店",
+      "text": "老板说这本空相册只能放三十张。要是第三十一张特别好看怎么办？",
+      "choices": [
+        {
+          "label": "把封底的纸袋翻出来，偷偷塞进两人的合照。",
+          "delta": 4,
+          "next": "test3_1"
+        },
+        {
+          "label": "“我给你再买一本。”",
+          "delta": 2,
+          "next": "test3_0"
+        },
+        {
+          "label": "“到时候挑掉一张就好。”",
+          "delta": 0,
+          "next": "test3_2"
+        }
+      ],
+      "scored": true,
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test3_0": {
+      "brief": true,
+      "stage": "books",
+      "speaker": "夏川澪",
+      "text": "成交！我先把第二本的封面画了。",
+      "photo": {
+        "n": 25,
+        "title": "只能放三十张",
+        "caption": "她真的在封底又画了一本相册，封面上写了个歪歪扭扭的「31」。"
+      },
+      "next": "t4_in",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test3_1": {
+      "brief": true,
+      "stage": "books",
+      "speaker": "夏川澪",
+      "text": "哇，隐藏关卡！那这张就归咱俩保密。",
+      "photo": {
+        "n": 25,
+        "title": "只能放三十张",
+        "caption": "封底的纸袋鼓了一小块。她按了按，当没看见，耳朵却红了。"
+      },
+      "next": "t4_in",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test3_2": {
+      "brief": true,
+      "stage": "books",
+      "speaker": "夏川澪",
+      "text": "我试过。每次挑到最后，反倒想多洗两张。",
+      "photo": {
+        "n": 25,
+        "title": "只能放三十张",
+        "caption": "她把新相册抱进怀里，抱得比刚才更紧了点。"
+      },
+      "next": "t4_in",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_in": {
+      "brief": true,
+      "stage": "cinema",
+      "beat": {
+        "time": "DAY 03 / 15:20",
+        "place": "潮见电影院"
+      },
+      "speaker": "潮见电影院 · 15:20",
+      "text": "影厅里冷气很足，屏幕还黑着。澪拍了拍旁边的椅背，把两个人的外套并排放好。",
+      "next": "test4",
+      "grade": "afternoon",
+      "unlockPast": [
+        16
+      ],
+      "chapter": "第三次约会 · 字幕与阵雨",
+      "day": 3,
+      "outfit": 3
+    },
+    "test4": {
+      "speaker": "第三幕 · 电影院",
+      "text": "散场灯亮了，澪还在盯着字幕。“等一下，我表姐参与了这部片子的录音！”",
+      "choices": [
+        {
+          "label": "坐回去，和她一人盯半边银幕。",
+          "delta": 4,
+          "next": "test4_1"
+        },
+        {
+          "label": "“她还参与过哪些电影？”",
+          "delta": 2,
+          "next": "test4_2"
+        },
+        {
+          "label": "“我先出去找个吃饭的地方。”",
+          "delta": 0,
+          "next": "test4_0"
+        }
+      ],
+      "scored": true,
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test4_0": {
+      "brief": true,
+      "stage": "cinema",
+      "speaker": "夏川澪",
+      "text": "行，我找到名字就去找你。",
+      "photo": {
+        "n": 26,
+        "title": "字幕里的名字",
+        "caption": "字幕滚完，影厅里只剩她一个人，还坐在座位上没动。"
+      },
+      "next": "t4_lobby_q",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test4_1": {
+      "brief": true,
+      "stage": "cinema",
+      "speaker": "夏川澪",
+      "text": "左边交给你！……看到啦！快看，她名字后面还跟了只小猫！",
+      "photo": {
+        "n": 26,
+        "title": "字幕里的名字",
+        "caption": "两颗脑袋凑在银幕的光里，她指着字幕回头冲你笑，像个刚拆到礼物的小孩。"
+      },
+      "next": "t4_lobby_q",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "test4_2": {
+      "brief": true,
+      "stage": "cinema",
+      "speaker": "夏川澪",
+      "text": "等我找到她就给你列片单！",
+      "photo": {
+        "n": 26,
+        "title": "字幕里的名字",
+        "caption": "她掏出手机，在备忘录里认认真真记下了第一个名字。"
+      },
+      "next": "t4_lobby_q",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_lobby_q": {
+      "speaker": "夏川澪",
+      "text": "灯亮了，澪却多坐了五秒才起身：“这椅子好像从没这么软过……以后去很远的地方，不知道还有没有这么软的椅子。”",
+      "choices": [
+        {
+          "label": "“到时候我给你寄一把软椅子的照片，或者回来坐。”",
+          "delta": 4,
+          "next": "t4_lob_q_r0"
+        },
+        {
+          "label": "“说明这家店椅子买得好，跟我们一样有眼光。”",
+          "delta": 2,
+          "next": "t4_lob_q_r1"
+        },
+        {
+          "label": "“走啦，后面还有人要进场呢。”",
+          "delta": 0,
+          "next": "t4_lob_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_lob_q_r0": {
+      "speaker": "夏川澪",
+      "text": "“回来坐……”她重复了一遍这三个字，终于从座位上站起来，把两个人并排放好的外套抱在一起，“嗯，回来坐。”",
+      "next": "t4_out",
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_lob_q_r1": {
+      "speaker": "夏川澪",
+      "text": "她失笑：“你怎么跟我妈一样，夸东西只会夸质量好。”嘴上这么说，起身时却拍了拍椅背，像在道别。",
+      "next": "t4_out",
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_lob_q_r2": {
+      "speaker": "夏川澪",
+      "text": "她被你逗笑了，拎起包往外走：“急什么，下一场的人还在检票呢……不过也是，该走啦。”",
+      "next": "t4_out",
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "t4_out": {
+      "speaker": "影厅门外 · 突雨",
+      "text": "自动门一开，豆大的雨点噼里啪啦砸下来，整条主街瞬间浇成了深灰色。",
+      "next": "tr_market",
+      "spot": "cinema",
+      "grade": "rain",
+      "beat": {
+        "time": "DAY 03 / 16:40",
+        "place": "潮见电影院 · 门口"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "tr_market": {
+      "speaker": "同行 · 共伞跑向海风商店",
+      "text": "雨又急又密。澪把帆布包顶在头上冲进雨里，跑了两步回头冲你喊：“别愣着，跟我跑到街对面商店躲雨！”",
+      "next": "market_in",
+      "spot": "market",
+      "grade": "rain",
+      "nextLabel": "跟她一起跑进雨里 ▸",
+      "travel": {
+        "from": [
+          13.75,
+          12.6
+        ],
+        "to": [
+          13.95,
+          9.75
+        ],
+        "waypoints": [
+          [
+            13.55,
+            11.35
+          ],
+          [
+            13.6,
+            10.1
+          ]
+        ],
+        "goalLabel": "海风商店 · 躲雨",
+        "lines": [
+          "雨水顺着刘海往下滴，澪一边跑一边笑，喊你快跑几步！"
+        ],
+        "ambient": [
+          "前面挂蓝白招牌的就是海风商店，冲过去就到了！"
+        ],
+        "arriveLine": "「呼呼……到门口了，差点淋成落汤鸡吧！」"
+      },
+      "travelNext": "market_in",
+      "rainUmbrella": true,
+      "day": 3,
+      "outfit": 3
+    },
+    "market_in": {
+      "speaker": "海风商店 · 屋檐下",
+      "text": "门楣铜铃叮铃一响，店里暖气混着烘干雨水的味道。澪拧了拧袖口的水，接过店员递来的干毛巾。",
+      "next": "market_q",
+      "stage": "market",
+      "grade": "rain",
+      "beat": {
+        "time": "DAY 03 / 16:48",
+        "place": "海风商店"
+      },
+      "unlockPast": [
+        3,
+        8
+      ],
+      "day": 3,
+      "outfit": 3
+    },
+    "market_q": {
+      "speaker": "夏川澪",
+      "text": "店员借来一把大黑伞。她把伞往你那边推，自己大半个肩膀淋在雨里：“你下雨时会特地跑回去送伞吗？还是让人淋着清醒一下？”",
+      "choices": [
+        {
+          "label": "“会回来送。被人等着和被人送伞，都是让人安心的事。”",
+          "delta": 4,
+          "next": "market_q_r0"
+        },
+        {
+          "label": "“看雨大不大，雨小就陪你在屋檐下等一会儿。”",
+          "delta": 2,
+          "next": "market_q_r1"
+        },
+        {
+          "label": "“送什么伞，跑两步就到了。”",
+          "delta": 0,
+          "next": "market_q_r2"
+        }
+      ],
+      "scored": true,
+      "stage": "market",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "market_q_r0": {
+      "speaker": "夏川澪",
+      "text": "她握着伞柄的手紧了紧，把伞往你这边又挪了一点：“那你记住了……以后换我去给你送伞，多远都送。”",
+      "next": "market_pol",
+      "stage": "market",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "market_q_r1": {
+      "speaker": "夏川澪",
+      "text": "“在屋檐下等雨停也不赖，”她把毛巾搭在头上擦头发，“只要旁边那个人不催就行。”",
+      "next": "market_pol",
+      "stage": "market",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "market_q_r2": {
+      "speaker": "夏川澪",
+      "text": "“你看我现在，跑两步的后果就是头发全贴在脸上了吧？”她指了指自己湿淋淋的刘海，委屈巴巴地瞪你。",
+      "next": "market_pol",
+      "stage": "market",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "market_pol": {
+      "speaker": "拍立得 ·《雨把伞吹歪了》",
+      "text": "并肩挤进一把大伞，风把伞吹歪，她惊叫着拽伞骨，你伸手帮她扶稳——躲雨的阿姨笑着替你们按下拍立得。",
+      "next": "t5_in",
+      "spot": "diner",
+      "grade": "rain",
+      "polaroid": {
+        "title": "雨把伞吹歪了",
+        "caption": "一把黑伞往一边倒，两颗湿漉漉的脑袋挤在伞骨底下。照片角落里，一只帮她扶伞的手伸得稳稳的。"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t5_in": {
+      "speaker": "食堂 みなと · 16:50",
+      "text": "食堂里炖着萝卜汤，玻璃上全是水汽。澪挑了靠窗的位子，把湿伞靠在最远侧，背包抱在膝头暖了一会才放下。",
+      "next": "t5_a",
+      "stage": "diner",
+      "grade": "rain",
+      "beat": {
+        "time": "DAY 03 / 16:50",
+        "place": "雨天餐厅 食堂 みなと"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t5_a": {
+      "speaker": "夏川澪",
+      "text": "她翻包找纸巾，指尖碰到一个硬边角。摸出来的是一封厚厚的牛皮纸信封——边角被捏得发软，右上角盖着外地邮戳。",
+      "next": "t5_b",
+      "stage": "diner",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "t5_b": {
+      "speaker": "夏川澪",
+      "text": "“早上就到了。我在鞋柜前站了十分钟，还是没敢拆……”她把信封放在桌上，用手掌盖住，“万一上面写的是‘不录取’呢？”",
+      "next": "test5",
+      "stage": "diner",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "test5": {
+      "speaker": "夏川澪",
+      "text": "“它一早就在包里了。”她盯着信封角，“我怕它说我不行。更怕……万一考上了，九月就要去很远的地方。”",
+      "choices": [
+        {
+          "label": "“最让你害怕的，是没考上，还是去了之后发现自己很普通？”",
+          "delta": 5,
+          "next": "test5_0"
+        },
+        {
+          "label": "“信封先放在这，我陪你坐到你敢拆为止。”",
+          "delta": 2,
+          "next": "test5_1"
+        },
+        {
+          "label": "“先吃饭吧，信又不会长腿跑了。”",
+          "delta": 0,
+          "next": "test5_2"
+        }
+      ],
+      "scored": true,
+      "critical": true,
+      "stage": "diner",
+      "grade": "rain",
+      "day": 3,
+      "outfit": 3
+    },
+    "test5_0": {
+      "speaker": "夏川澪",
+      "text": "“都有……”她深吸一口气，眼圈红了，却笑了一下，“怕去了发现自己很普通，也怕小镇把我忘了，把你……”后半句她没说。",
+      "next": "t6_in",
+      "stage": "diner",
+      "photo": {
+        "n": 27,
+        "title": "雨停在窗外",
+        "caption": "没拆的信封被她抚平了三次，最后压在热茶杯旁边，邮戳上的日期是今天早上。"
+      },
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "test5_1": {
+      "speaker": "夏川澪",
+      "text": "她把信封往你手边推了一点：“那你别走。再等我把这碗热汤喝完……我就拆。”热茶杯壁上的水汽一滴滴滑下去。",
+      "next": "test5_1__b",
+      "stage": "diner",
+      "photo": {
+        "n": 27,
+        "title": "雨停在窗外",
+        "caption": "信封靠着热茶杯，她的手一直搭在桌沿没缩回去。背面写着：「有人陪着，信封好像没那么重了。」"
+      },
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "test5_2": {
+      "speaker": "夏川澪",
+      "text": "“嗯，先吃饭。”她把信封翻了个面，邮戳朝下扣在桌上，拿起筷子时手还是有点抖，“吃饱了才有力气拆。”",
+      "next": "test5_2__b",
+      "stage": "diner",
+      "photo": {
+        "n": 27,
+        "title": "雨停在窗外",
+        "caption": "雨声替她把剩下的话说完了。信封翻扣在桌角，汤端上来的时候还冒着热气。"
+      },
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
+    },
+    "t6_in": {
+      "brief": true,
+      "stage": "aqua",
+      "beat": {
+        "time": "DAY 03 / 18:20",
+        "place": "潮见水族馆"
+      },
+      "speaker": "潮见水族馆 · 18:20",
+      "text": "玻璃门后凉气裹着海水咸味扑过来。澪已经站到顶到天花板的大缸前——今天她没有举相机。",
+      "next": "t6_a",
+      "grade": "dusk",
+      "unlockPast": [
+        20
+      ],
+      "day": 3,
+      "outfit": 3
+    },
+    "t6_a": {
+      "brief": true,
+      "stage": "aqua",
+      "speaker": "夏川澪",
+      "text": "水母缸的灯暗下来，一群透明的小伞拖着长触须，一开一合地往上飘。她仰着头，手指停在玻璃前，没有去够快门。",
+      "next": "test6",
+      "echo": {
+        "when": {
+          "gift": "手绘兔子卡片"
+        },
+        "text": "她从相机包里翻出你送的手绘兔子卡片，轻轻贴在玻璃边上：“让它也看看水母。要是以后我不在，你也替它们看看。”"
+      },
+      "day": 3,
+      "outfit": 3,
+      "grade": "dusk"
+    },
+    "test6": {
+      "speaker": "第六幕 · 水族馆",
+      "text": "水母缸的灯暗下来，透明的小伞一开一合往上飘。澪收起相机：“今天我想试试，不拍照能不能记住一种蓝。”",
+      "choices": [
+        {
+          "label": "把手机收起来，陪她看完一整轮灯光。",
+          "delta": 4,
+          "next": "test6_2"
+        },
+        {
+          "label": "“像车站最后一班电车开走以后的天。”",
+          "delta": 2,
+          "next": "test6_0"
+        },
+        {
+          "label": "“要不我帮你拍一张留底？”",
+          "delta": 0,
+          "next": "test6_1"
+        }
+      ],
+      "scored": true,
+      "stage": "aqua",
+      "day": 3,
+      "outfit": 3,
+      "grade": "dusk"
+    },
+    "test6_0": {
+      "brief": true,
+      "stage": "aqua",
+      "speaker": "夏川澪",
+      "text": "有点像！不过这里面还飘着几把透明小伞。",
+      "photo": {
+        "n": 28,
+        "title": "不按快门的蓝",
+        "caption": "她没拍水母，把镜头转过来，拍下你仰头看缸的样子。"
+      },
+      "next": "test6_0__b",
+      "day": 3,
+      "outfit": 3,
+      "grade": "dusk"
+    },
+    "test6_1": {
+      "brief": true,
+      "stage": "aqua",
+      "speaker": "夏川澪",
+      "text": "“今天先放过快门吧，它都加班一个夏天啦。”她顿了顿，指尖贴在玻璃上，“而且有些东西，拍下来了反而会怕忘。”",
+      "photo": {
+        "n": 28,
+        "title": "不按快门的蓝",
+        "caption": "快门今天请假。水母替它值班。"
+      },
+      "next": "test6_1__b",
+      "day": 3,
+      "outfit": 3,
+      "grade": "dusk"
+    },
+    "test6_2": {
+      "brief": true,
+      "stage": "aqua",
+      "speaker": "夏川澪",
+      "text": "刚才那一秒，蓝得像汽水。以后我一说汽水蓝，你就知道是哪种了！",
+      "photo": {
+        "n": 28,
+        "title": "不按快门的蓝",
+        "caption": "一整轮灯光暗下去又亮起来，两个人的影子并排映在玻璃上。"
+      },
+      "next": "test6_2__b",
+      "day": 3,
+      "outfit": 3,
+      "grade": "dusk"
+    },
+    "t6_out": {
+      "speaker": "潮见水族馆 · 出口",
+      "text": "出口印章在她手背压出一只蓝色小水母。她看了一会：“你出门喜欢买纪念品带回家吗？还是只带照片？”",
+      "choices": [
+        {
+          "label": "“带小东西。照片存在手机里，小东西能摸得到。”",
+          "delta": 4,
+          "next": "t6_out_r0"
+        },
+        {
+          "label": "“只带照片，家小放不下太多东西。”",
+          "delta": 2,
+          "next": "t6_out_r1"
+        },
+        {
+          "label": "“什么也不带，记得住就记得住。”",
+          "delta": 0,
+          "next": "t6_out_r2"
+        }
+      ],
+      "scored": true,
+      "spot": "aqua",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 03 / 18:50",
+        "place": "潮见水族馆 · 出口"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t6_out_r0": {
+      "speaker": "夏川澪",
+      "text": "“摸得到的东西好啊，”她看了看手背的小水母印章，“印章洗掉了，至少包上挂的还能碰一下。”",
+      "next": "tr_sea",
+      "day": 3,
+      "outfit": 3,
+      "spot": "aqua"
+    },
+    "t6_out_r1": {
+      "speaker": "夏川澪",
+      "text": "“也是，家里再放一堆小摆件真要没地方落脚了。”她把水母贴纸收进了口袋。",
+      "next": "tr_sea",
+      "day": 3,
+      "outfit": 3,
+      "spot": "aqua"
+    },
+    "t6_out_r2": {
+      "speaker": "夏川澪",
+      "text": "“我不行，我老怕忘，所以才一直拍照。”她低头按了按手背的蓝印章。",
+      "next": "tr_sea",
+      "day": 3,
+      "outfit": 3,
+      "spot": "aqua"
+    },
+    "tr_sea": {
+      "speaker": "同行 · 从水族馆到防波堤",
+      "text": "出馆时天已经擦黑，路灯排到防波堤尽头。澪把背包斜跨在身前，手一直搭在包带上——信封就在包里。",
+      "next": "t7_in",
+      "spot": "sea",
+      "grade": "dusk",
+      "nextLabel": "陪她走向防波堤 ▸",
+      "travel": {
+        "from": [
+          31.6,
+          9.25
+        ],
+        "to": [
+          17,
+          4.35
+        ],
+        "waypoints": [
+          [
+            20.05,
+            7.45
+          ]
+        ],
+        "goalLabel": "防波堤 · 拆信的地方",
+        "lines": [
+          "澪今晚走路比白天慢了一点，像是在给自己攒勇气。"
+        ],
+        "ambient": [
+          "你听，海浪的声音比早上大了一点。潮要涨上来了。"
+        ],
+        "arriveLine": "「到了……风好大。我们就在这儿停一下吧。」"
+      },
+      "travelNext": "t7_in",
+      "day": 3,
+      "outfit": 3
+    },
+    "t7_in": {
+      "speaker": "汐见町防波堤 · 19:20",
+      "text": "防波堤的灯刚亮，浪一下一下拍在脚下。澪站在灯下，慢慢拉开了一直抱在胸前的背包拉链。",
+      "next": "t7_a",
+      "spot": "sea",
+      "grade": "dusk",
+      "beat": {
+        "time": "DAY 03 / 19:20",
+        "place": "防波堤"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t7_a": {
+      "brief": true,
+      "grade": "dusk",
+      "speaker": "夏川澪",
+      "text": "“早上到的，我一直忍着没拆。”她把信举到灯下，又塞回你手里，“……你帮我拆。不对，还是我自己来。”",
+      "next": "test7",
+      "spot": "sea",
+      "day": 3,
+      "outfit": 3
+    },
+    "test7": {
+      "speaker": "第七幕 · 防波堤",
+      "text": "“我考上啦！”她把录取信举高，跑出几步又折回来。“九月三号出发，坐第一排。你刚才怎么没说话？”",
+      "choices": [
+        {
+          "label": "“我舍不得你走，也真替你开心。”",
+          "delta": 4,
+          "next": "test7_0"
+        },
+        {
+          "label": "“第一堂课是什么时候？路上要坐几小时车？”",
+          "delta": 2,
+          "next": "test7_2"
+        },
+        {
+          "label": "“没什么，海风太大了。”",
+          "delta": 0,
+          "next": "test7_1"
+        }
+      ],
+      "scored": true,
+      "spot": "sea",
+      "grade": "dusk",
+      "day": 3,
+      "outfit": 3
+    },
+    "test7_0": {
+      "brief": true,
+      "grade": "dusk",
+      "speaker": "夏川澪",
+      "text": "那就都说出来啊！我还想让你第一个听见这个好消息呢。",
+      "photo": {
+        "n": 29,
+        "title": "录取信与海风",
+        "caption": "她把录取信举高，风把信纸吹得哗哗响，她笑得比浪还大声。"
+      },
+      "next": "test7_0__b",
+      "spot": "sea",
+      "day": 3,
+      "outfit": 3
+    },
+    "test7_1": {
+      "brief": true,
+      "grade": "dusk",
+      "speaker": "夏川澪",
+      "text": "“是挺大的，风把你眼睛都吹红啦。”她把信折起来护在怀里，脚步却没有往出口挪。",
+      "photo": {
+        "n": 29,
+        "title": "录取信与海风",
+        "caption": "她把信抱在怀里，替你挡住了迎面吹来的风。"
+      },
+      "next": "test7_1__b",
+      "spot": "sea",
+      "day": 3,
+      "outfit": 3
+    },
+    "test7_2": {
+      "brief": true,
+      "grade": "dusk",
+      "speaker": "夏川澪",
+      "text": "九月三号！我要坐最前排。",
+      "photo": {
+        "n": 29,
+        "title": "录取信与海风",
+        "caption": "她掰着手指数日子，好像已经坐进了九月第一排的教室。"
+      },
+      "next": "test7_2__b",
+      "spot": "sea",
+      "day": 3,
+      "outfit": 3
+    },
+    "t7_echo_node": {
+      "speaker": "夏川澪",
+      "text": "她把录取信贴在胸口，迎着海风喊了一句什么，被风声吹散。跑回来拉住你的袖子：“太好了……这张信封纸我要留下来！”",
+      "next": "tr_fest",
+      "spot": "sea",
+      "grade": "dusk",
+      "echoes": [
+        {
+          "when": {
+            "item": "盐味仙贝"
+          },
+          "text": "她从兜里摸出白天港口阿叔送的那包盐味仙贝，拆开倒给你一把：“开心的事就得配咸咸脆脆的东西，我今天一直没舍得吃！”"
+        }
+      ],
+      "day": 3,
+      "outfit": 3
+    },
+    "tr_fest": {
+      "speaker": "同行 · 跑向夏日祭",
+      "text": "坡道两旁的灯笼一路亮到山顶，苹果糖的甜味扑面而来。澪拉着你钻过木牌坊，水球摊在灯下闪得五颜六色。",
+      "next": "mg_fest",
+      "spot": "fest",
+      "grade": "fest",
+      "nextLabel": "陪她走进祭典摊位 ▸",
+      "travel": {
+        "from": [
+          17,
+          4.35
+        ],
+        "to": [
+          19.65,
+          7
+        ],
+        "waypoints": [],
+        "goalLabel": "夏日祭 · 捞水球摊位",
+        "lines": [
+          "「先别急着去三脚架那儿，我看到捞水球了！小时候我一次能捞三个！」"
+        ],
+        "arriveLine": "「就这个水盆！老板，给我们两个纸网～」"
+      },
+      "travelNext": "mg_fest",
+      "day": 3,
+      "outfit": 3
+    },
+    "mg_fest": {
+      "speaker": "夏日祭 · 水球摊前",
+      "text": "老板把纸网放在木盆边，说捞上来多少都能换奖品。澪卷起袖子：“说好了，你捞到的算你的，一会儿去换纪念品！”",
+      "next": "t8_prize",
+      "spot": "fest",
+      "grade": "fest",
+      "nextLabel": "拿起纸网 · 开始捞水球 ▸",
+      "mg": {
+        "kind": "mg4",
+        "id": "mg4_fest",
+        "next": "t8_prize"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t8_prize": {
+      "speaker": "夏川澪",
+      "text": "老板把小奖品装进透明袋子递给你们。澪翻来覆去看了两遍，小心挂在自己相机包的拉链环上。",
+      "next": "t8_in",
+      "spot": "fest",
+      "grade": "fest",
+      "polaroid": {
+        "title": "灯笼底下的奖品",
+        "caption": "小木盆的水面映着一串红灯笼，刚捞上来的战利品躺在透明袋子里，被她举在镜头正中间。"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "t8_in": {
+      "brief": true,
+      "grade": "fest",
+      "beat": {
+        "time": "DAY 03 / 20:10",
+        "place": "夏日祭"
+      },
+      "speaker": "夏日祭 · 20:10",
+      "text": "“到了，就是这片灯架！”澪把相机架在三脚架上，红灯笼把新相册封皮照得发亮。她低头调参数时，手已经不抖了。",
+      "next": "t8_a",
+      "spot": "fest",
+      "day": 3,
+      "outfit": 3
+    },
+    "t8_a": {
+      "brief": true,
+      "grade": "fest",
+      "speaker": "夏川澪",
+      "text": "“说好了，这是第三十张。”她解开最后一页的塑料膜，又拍了拍旁边空着的位置。远处第一朵烟花在夜空散开。",
+      "next": "test8",
+      "spot": "fest",
+      "day": 3,
+      "outfit": 3
+    },
+    "test8": {
+      "speaker": "第八幕 · 夏日祭",
+      "text": "第一朵烟花升起。澪按下十秒倒计时跑回来：“第三十张！这回你可不许只露半截袖子。”",
+      "choices": [
+        {
+          "label": "站到她身边。“明年夏天，还一起拍吗？”",
+          "delta": 4,
+          "next": "test8_1"
+        },
+        {
+          "label": "站到她旁边，朝镜头比个兔耳朵。",
+          "delta": 2,
+          "next": "test8_0"
+        },
+        {
+          "label": "替她扶稳三脚架，留在镜头外。",
+          "delta": 0,
+          "next": "test8_2"
+        }
+      ],
+      "scored": true,
+      "spot": "fest",
+      "grade": "fest",
+      "day": 3,
+      "outfit": 3
+    },
+    "test8_0": {
+      "brief": true,
+      "grade": "fest",
+      "speaker": "夏川澪",
+      "text": "哈哈，明年我要把这招教给全镇的人。",
+      "photo": {
+        "n": 30,
+        "title": "第三十张 · 两个人",
+        "caption": "倒计时“滴”的一声，两只兔耳朵同时竖了起来。"
+      },
+      "next": "test8_0__b",
+      "echo": {
+        "when": {
+          "gift": "折纸相机"
+        },
+        "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+      },
+      "spot": "fest",
+      "day": 3,
+      "outfit": 3,
+      "echo2": {
+        "when": {
+          "item": "兔子水引"
+        },
+        "text": "她又解下包上刚换的兔子水引，系在三脚架腿上：“让它也入个镜，保佑我们下次还一起来！”"
+      }
+    },
+    "test8_1": {
+      "brief": true,
+      "grade": "fest",
+      "speaker": "夏川澪",
+      "text": "快门都要响了，你偏挑这个时候让我笑！",
+      "photo": {
+        "n": 30,
+        "title": "第三十张 · 两个人",
+        "caption": "快门抢在她笑出声之前落下。这一次，两个人都没有只露半截袖子。"
+      },
+      "next": "test8_1__b",
+      "echo": {
+        "when": {
+          "gift": "折纸相机"
+        },
+        "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+      },
+      "spot": "fest",
+      "day": 3,
+      "outfit": 3,
+      "echo2": {
+        "when": {
+          "item": "兔子水引"
+        },
+        "text": "她又解下包上刚换的兔子水引，系在三脚架腿上：“让它也入个镜，保佑我们下次还一起来！”"
+      }
+    },
+    "test8_2": {
+      "brief": true,
+      "grade": "fest",
+      "speaker": "夏川澪",
+      "text": "哎，又让你溜了。下回得换个广角。",
+      "photo": {
+        "n": 30,
+        "title": "第三十张 · 镜头外",
+        "caption": "十秒到了，她按下快门才回头找你。最后一页上，只有她一个人。"
+      },
+      "next": "test8_2__b",
+      "echo": {
+        "when": {
+          "gift": "折纸相机"
+        },
+        "text": "她忽然举起你折的那台纸相机，对准你“咔嚓”了一声：“第三十张，先拿它试拍！”"
+      },
+      "spot": "fest",
+      "day": 3,
+      "outfit": 3
+    },
+    "tr_nferris": {
+      "speaker": "同行 · 夜路去西半岛",
+      "text": "祭典余温还在巷子里发烫。你们沿着亮灯的小路往西走，远远望见摩天轮亮起一圈圈暖金灯珠，像挂在夜空的星星。",
+      "next": "r_n_plaza",
+      "spot": "ferris",
+      "grade": "fest",
+      "nextLabel": "陪她去看夜景摩天轮 ▸",
+      "travel": {
+        "from": [
+          19.65,
+          7
+        ],
+        "to": [
+          1.8,
+          15.5
+        ],
+        "waypoints": [
+          [
+            8.45,
+            10.2
+          ],
+          [
+            3.1,
+            15.5
+          ]
+        ],
+        "goalLabel": "汐见湾摩天轮 · 夜乘登乘台",
+        "lines": [
+          "「跑慢点，烟花落完之前还能看见最亮的那几朵！」"
+        ],
+        "ambient": [
+          "夜里的海风吹着好舒服。你知道吗，晚上从上面看灯海，跟下午完全不是一座城。"
+        ],
+        "arriveLine": "「到了！售票亭居然还没关，运气太好了！」"
+      },
+      "travelNext": "r_n_plaza",
+      "day": 3,
+      "outfit": 3
+    },
+    "r_n_plaza": {
+      "speaker": "摩天轮广场 · 夜",
+      "text": "街灯和轮体灯带一起亮着，候梯的人不多。澪把白天那张拍立得又掏出来看了看，才走向登乘口。",
+      "next": "r_n_start",
+      "spot": "ferris",
+      "grade": "night",
+      "beat": {
+        "time": "DAY 03 / 21:00",
+        "place": "汐见湾摩天轮 · 夜乘"
+      },
+      "day": 3,
+      "outfit": 3
+    },
+    "r_n_start": {
+      "speaker": "夏川澪",
+      "text": "夜舱暖黄的小灯亮了。脚下的广场灯火缓缓往下沉，她轻声说：“这是今晚最后一次升高了。”",
+      "next": "r_n_talk",
+      "ride": {
+        "start": true,
+        "night": true,
+        "view": "cabin_face",
+        "speedSec": 60
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_talk": {
+      "speaker": "夏川澪",
+      "text": "海面在窗外铺成深蓝色的绸。她转过头：“要是以后我在外地、你在小镇，我们怎么拍照给对方看？不许说随便拍拍。”",
+      "choices": [
+        {
+          "label": "“每周互发一张‘不讲究构图的废片’，只拍今天最想让你看到的那一秒。”",
+          "delta": 0,
+          "next": "r_n_talk_a"
+        },
+        {
+          "label": "“看到好看的云就拍下来发你，不管你在上课还是在吃饭。”",
+          "delta": 0,
+          "next": "r_n_talk_b"
+        },
+        {
+          "label": "“寄胶片过去，攒够一卷一起洗出来寄回去。”",
+          "delta": 0,
+          "next": "r_n_talk_c"
+        }
+      ],
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_talk_a": {
+      "speaker": "夏川澪",
+      "text": "“废片才真实啊……”她点点头，眼睛弯起来，“那我连拍糊了的双下巴也不删，全都发给你看。”",
+      "next": "r_n_talk_a__b",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "setFlag": {
+        "contactWay": "waste"
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_talk_b": {
+      "speaker": "夏川澪",
+      "text": "“好！那我这边天一亮，就先把好看的云拍给你，让你那边先天亮一步。”",
+      "next": "r_n_talk_b__b",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "setFlag": {
+        "contactWay": "cloud"
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_talk_c": {
+      "speaker": "夏川澪",
+      "text": "“这个像寄情书一样，还得去邮局盖章。”她认真地想了一下，“我喜欢！等胶片寄到的那几天都可以期待。”",
+      "next": "r_n_talk_c__pad2",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "setFlag": {
+        "contactWay": "film"
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_apex": {
+      "speaker": "夏川澪",
+      "text": "座舱减速，稳稳停在最高处。渔火、车灯和没散完的灯海全在脚下亮着。她握住你的手，没有按快门。",
+      "next": "r_n_promise",
+      "ride": {
+        "top": true,
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "day": 3,
+      "outfit": 3,
+      "echoes": [
+        {
+          "when": {
+            "item": "摩天轮往返票根"
+          },
+          "text": "她掏出手机壳后面那张下午夹进去的票根，借着舱灯看见背面你随手画的小太阳：“原来你那时候就留了记号……这次票根不换地方了，就放我钱包里。”"
+        },
+        {
+          "when": {
+            "gift": "手绘兔子卡片"
+          },
+          "text": "她从相机包最里层抽出那张边角已经有点卷的兔子卡片：“卡片我都带了一个夏天了。你说，它算不算我的护身符？”"
+        }
+      ],
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_promise": {
+      "speaker": "夏川澪",
+      "text": "“九月三号，不用你送——不，还是你来送吧。”她改口得快，笑着吸了吸鼻子，“新拍的第一张照片，贴在第一页还是最后一页？”",
+      "choices": [
+        {
+          "label": "“贴第一页。那是下一本相册的第一张。”",
+          "delta": 0,
+          "next": "r_n_prom_a"
+        },
+        {
+          "label": "“先别贴，留着当书签，夹在去年的夏天中间。”",
+          "delta": 0,
+          "next": "r_n_prom_b"
+        }
+      ],
+      "ride": {
+        "descend": true,
+        "night": true,
+        "view": "cabin_side",
+        "speedSec": 60
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_prom_a": {
+      "speaker": "夏川澪",
+      "text": "“下一本相册的第一张……”她重复了一遍，笑开了，“好啊！那本相册的名字我都想好了——叫《第二个夏天》？”",
+      "next": "r_n_prom_a__b",
+      "ride": {
+        "descend": true,
+        "night": true,
+        "view": "cabin_side",
+        "speedSec": 60
+      },
+      "setFlag": {
+        "promiseWay": "first"
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_prom_b": {
+      "speaker": "夏川澪",
+      "text": "她愣了一下，把头轻轻靠过来一点：“夹在去年的夏天中间……那今年这一页，就算我送给它的夹层了。”",
+      "next": "r_n_prom_b__pad2",
+      "ride": {
+        "descend": true,
+        "night": true,
+        "view": "cabin_side",
+        "speedSec": 60
+      },
+      "setFlag": {
+        "promiseWay": "bookmark"
+      },
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "night": true
+    },
+    "r_n_land": {
+      "speaker": "夜舱 · 回到地面",
+      "text": "座舱顺着灯海降回地面。门打开时，远处祭典方向正好升起最后一朵烟花，在夜空停了一秒才散开。",
+      "next": "finish",
+      "nextLabel": "一起走完这个夏天 ▸",
+      "grade": "night",
+      "night": true,
+      "spot": "ferris",
+      "day": 3,
+      "outfit": 3
+    },
+    "finish": {
+      "speaker": "片尾",
+      "text": "夏末",
+      "night": true,
+      "spot": "cafe",
+      "day": 3,
+      "outfit": 3
+    },
+    "shadow_two__b": {
+      "speaker": "拿相机的女孩",
+      "text": "两只兔影在白墙上碰到一起，她屏住了呼吸不敢动。",
+      "next": "mg_d1_s",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "shadow_hat__b": {
+      "speaker": "拿相机的女孩",
+      "text": "她笑得肩膀直抖，手里的相机差点没拿稳。",
+      "next": "mg_d1_s",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "cake_clue__b": {
+      "speaker": "夏川澪",
+      "text": "她赶紧抽了张纸巾按嘴角，粉耳朵露在发夹上。",
+      "next": "cake_photo",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_slice__b": {
+      "speaker": "夏川澪",
+      "text": "叉子切下去，奶油里的草莓果然露了出来。",
+      "next": "cake_photo",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_pair__b": {
+      "speaker": "夏川澪",
+      "text": "镜头里两只「兔耳朵」一左一右，稳稳地立着。",
+      "next": "cake_chat",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_sleep__b": {
+      "speaker": "夏川澪",
+      "text": "她把最后一口草莓留给了你，勺子递得很自然。",
+      "next": "cake_chat",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "wh3_q_r0__b": {
+      "speaker": "夏川澪",
+      "text": "她把剩下的半瓶汽水瓶盖拧紧，小幅度晃了晃，听气泡的声音。",
+      "next": "tr_light",
+      "day": 2,
+      "outfit": 2,
+      "spot": "harbour"
+    },
+    "wh3_q_r1__b": {
+      "speaker": "夏川澪",
+      "text": "木台后面阿叔喊了一嗓子号子，她笑着朝那边挥了挥手。",
+      "next": "tr_light",
+      "day": 2,
+      "outfit": 2,
+      "spot": "harbour"
+    },
+    "wh3_q_r2__b": {
+      "speaker": "夏川澪",
+      "text": "她拿胳膊肘轻轻撞了你一下，力道轻得像在撒娇。",
+      "next": "tr_light",
+      "day": 2,
+      "outfit": 2,
+      "spot": "harbour"
+    },
+    "r_d2_up_a__b": {
+      "speaker": "夏川澪",
+      "text": "玻璃上两道影子挨在一起，随轮盘轻轻晃了一下。",
+      "next": "r_d2_mid",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "view": "cabin_side",
+        "speedSec": 55
+      }
+    },
+    "r_d2_up_b__b": {
+      "speaker": "夏川澪",
+      "text": "她在玻璃雾气上画的小圆点，慢慢又消失了。",
+      "next": "r_d2_mid",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "view": "cabin_side",
+        "speedSec": 55
+      }
+    },
+    "r_d2_up_c__b": {
+      "speaker": "夏川澪",
+      "text": "她扭头看向窗外的晚霞，嘴角压不住地笑。",
+      "next": "r_d2_mid",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "view": "cabin_face",
+        "speedSec": 55
+      }
+    },
+    "r_d2_core_0__b": {
+      "speaker": "夏川澪",
+      "text": "海风吹动窗边的发丝，舱内安静得只剩轮轴的轻响。",
+      "next": "r_d2_down",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      }
+    },
+    "r_d2_core_1__b": {
+      "speaker": "夏川澪",
+      "text": "她把相机包抱在怀里，像替你把这份夏天也抱住了。",
+      "next": "r_d2_down",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      }
+    },
+    "r_d2_core_2__b": {
+      "speaker": "夏川澪",
+      "text": "座舱里的暖灯亮了一点，她的侧脸重新映回玻璃上。",
+      "next": "r_d2_down",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk",
+      "ride": {
+        "descend": true,
+        "view": "cabin_side",
+        "speedSec": 55
+      }
+    },
+    "test5_1__b": {
+      "speaker": "夏川澪",
+      "text": "她把热茶杯往你手边挪了挪，指尖慢慢暖回来。",
+      "next": "t6_in",
+      "day": 3,
+      "outfit": 3,
+      "stage": "diner",
+      "grade": "rain"
+    },
+    "test5_2__b": {
+      "speaker": "夏川澪",
+      "text": "汤碗里的热气升上来，模糊了她低垂的眉眼。",
+      "next": "t6_in",
+      "day": 3,
+      "outfit": 3,
+      "stage": "diner",
+      "grade": "rain"
+    },
+    "test6_2__b": {
+      "speaker": "夏川澪",
+      "text": "缸里的蓝光把你们的影子都染成了浅浅的海色。",
+      "next": "t6_out",
+      "day": 3,
+      "outfit": 3,
+      "stage": "aqua",
+      "grade": "dusk"
+    },
+    "test6_0__b": {
+      "speaker": "夏川澪",
+      "text": "她把相机肩带绕在手上，安安静静看了一会。",
+      "next": "t6_out",
+      "day": 3,
+      "outfit": 3,
+      "stage": "aqua",
+      "grade": "dusk"
+    },
+    "test6_1__b": {
+      "speaker": "夏川澪",
+      "text": "远处一个孩子指着水母小声惊叹，她弯了弯嘴角。",
+      "next": "t6_out",
+      "day": 3,
+      "outfit": 3,
+      "stage": "aqua",
+      "grade": "dusk"
+    },
+    "test7_0__b": {
+      "speaker": "夏川澪",
+      "text": "浪头打在堤脚上，溅起一小片碎白沫。",
+      "next": "t7_echo_node",
+      "day": 3,
+      "outfit": 3,
+      "spot": "sea",
+      "grade": "dusk"
+    },
+    "test7_2__b": {
+      "speaker": "夏川澪",
+      "text": "她掰着手指算九月的日子，掰到第三根就笑了。",
+      "next": "t7_echo_node",
+      "day": 3,
+      "outfit": 3,
+      "spot": "sea",
+      "grade": "dusk"
+    },
+    "test7_1__b": {
+      "speaker": "夏川澪",
+      "text": "她把信折好塞进最里层口袋，用力按了两下。",
+      "next": "t7_echo_node",
+      "day": 3,
+      "outfit": 3,
+      "spot": "sea",
+      "grade": "dusk"
+    },
+    "test8_1__b": {
+      "speaker": "夏川澪",
+      "text": "夜空里第二朵烟花紧跟着升起来，照亮她半边的侧脸。",
+      "next": "tr_nferris",
+      "day": 3,
+      "outfit": 3,
+      "spot": "fest",
+      "grade": "fest"
+    },
+    "test8_0__b": {
+      "speaker": "夏川澪",
+      "text": "她笑着学你比了个更大的兔耳朵，连自己也拍进去了。",
+      "next": "tr_nferris",
+      "day": 3,
+      "outfit": 3,
+      "spot": "fest",
+      "grade": "fest"
+    },
+    "test8_2__b": {
+      "speaker": "夏川澪",
+      "text": "快门落下时，她的目光越过取景框看了你一眼。",
+      "next": "tr_nferris",
+      "day": 3,
+      "outfit": 3,
+      "spot": "fest",
+      "grade": "fest"
+    },
+    "d1_pick_a__b": {
+      "speaker": "夏川澪",
+      "text": "婆婆在门口听见，笑着探出头喊了一声「慢点走」。",
+      "next": "tr_shopH",
+      "day": 1,
+      "outfit": 1,
+      "spot": "station_street"
+    },
+    "d1_pick_b__b": {
+      "speaker": "夏川澪",
+      "text": "她把便签折回原样塞回兜里，拍了拍帆布包。",
+      "next": "tr_shopH",
+      "day": 1,
+      "outfit": 1,
+      "spot": "station_street"
+    },
+    "d1_pick_c__b": {
+      "speaker": "夏川澪",
+      "text": "她跟柜台后的人挥了挥手，熟稔得像回自己家。",
+      "next": "tr_shopH",
+      "day": 1,
+      "outfit": 1,
+      "spot": "station_street"
+    },
+    "shopH_pick_a__b": {
+      "speaker": "夏川澪",
+      "text": "婆婆在旁边听着，顺手多送了一卷同色的纸胶带。",
+      "next": "mg_shopH",
+      "day": 1,
+      "outfit": 1,
+      "stage": "shopH",
+      "grade": "afternoon"
+    },
+    "shopH_pick_b__b": {
+      "speaker": "夏川澪",
+      "text": "她把两包贴纸叠在一起，对着光看了看颜色。",
+      "next": "mg_shopH",
+      "day": 1,
+      "outfit": 1,
+      "stage": "shopH",
+      "grade": "afternoon"
+    },
+    "ferris_drink_a__b": {
+      "speaker": "夏川澪",
+      "text": "纸杯外壁冒着细小的水珠，她用掌心捂着暖手。",
+      "next": "ferris_q",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "ferris_drink_b__b": {
+      "speaker": "夏川澪",
+      "text": "汽水瓶碰在一起，清脆的一声响混进广场的广播里。",
+      "next": "ferris_q",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_n_talk_a__b": {
+      "speaker": "夏川澪",
+      "text": "远处的渔火轻轻晃了一下，像在水面上眨眼睛。",
+      "next": "r_n_apex",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "night": true
+    },
+    "r_n_talk_b__b": {
+      "speaker": "夏川澪",
+      "text": "她掏出手机把这句话打在备忘录里，存进了置顶。",
+      "next": "r_n_apex",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "night": true
+    },
+    "r_n_talk_c__b": {
+      "speaker": "夏川澪",
+      "text": "轮盘缓缓转动，把舱外的一片灯光推到了窗边。",
+      "next": "r_n_apex",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "ride": {
+        "night": true,
+        "view": "cabin_view",
+        "speedSec": 60
+      },
+      "night": true
+    },
+    "r_n_prom_a__b": {
+      "speaker": "夏川澪",
+      "text": "烟花的光映在玻璃上，一闪一闪地落在她肩头。",
+      "next": "r_n_land",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "ride": {
+        "descend": true,
+        "night": true,
+        "view": "cabin_side",
+        "speedSec": 60
+      },
+      "night": true
+    },
+    "r_n_prom_b__b": {
+      "speaker": "夏川澪",
+      "text": "她把额头贴在微凉的玻璃上，轻轻笑了。",
+      "next": "r_n_land",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night",
+      "ride": {
+        "descend": true,
+        "night": true,
+        "view": "cabin_side",
+        "speedSec": 60
+      },
+      "night": true
+    },
+    "shadow__pad": {
+      "speaker": "夏川澪",
+      "text": "她回头冲你比了个「别动」的手势，连呼吸都放轻了半拍。",
+      "next": "shadow_q",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "shadow_two__pad": {
+      "speaker": "夏川澪",
+      "text": "两只影子碰在一起的瞬间，远处电车正好拉了一声汽笛。",
+      "next": "shadow_two__b",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "shadow_hat__pad": {
+      "speaker": "夏川澪",
+      "text": "她笑得蹲下身去，影子里的高帽跟着晃了两下。",
+      "next": "shadow_hat__b",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "shadow_name__pad": {
+      "speaker": "夏川澪",
+      "text": "她把手机揣回兜里，像藏好了一个小秘密。",
+      "next": "shadow_phone",
+      "day": 1,
+      "outfit": 1,
+      "spot": "street"
+    },
+    "shadow_phone__pad": {
+      "speaker": "夏川澪",
+      "text": "晚霞往墙根又挪了一寸，两个人都没急着走。",
+      "next": "d1_list",
+      "day": 1,
+      "outfit": 1,
+      "spot": "street"
+    },
+    "cake_start__pad": {
+      "speaker": "夏川澪",
+      "text": "玻璃柜里的草莓蛋糕在暖灯下亮晶晶的，她先拿手机拍了一张橱窗。",
+      "next": "cake_plate",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "spot": "cake",
+      "grade": "afternoon",
+      "chapter": "第二次约会 · 甜品与兔子"
+    },
+    "cake_clue__pad": {
+      "speaker": "夏川澪",
+      "text": "她凑得很近，鼻尖都快碰到盘子边，忽然噗嗤笑出来。",
+      "next": "cake_clue__b",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_slice__pad": {
+      "speaker": "夏川澪",
+      "text": "奶油顺着叉子尖滑下来一点，她赶紧用手背接住。",
+      "next": "cake_slice__b",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_sleep__pad": {
+      "speaker": "夏川澪",
+      "text": "「让它睡五分钟，」她压低声音，「五分钟后归我。」",
+      "next": "cake_sleep__b",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "cake_pair__pad": {
+      "speaker": "夏川澪",
+      "text": "快门响的时候，她嘴角的奶油还没擦干净。",
+      "next": "cake_pair__b",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "d1_pick_c__pad": {
+      "speaker": "夏川澪",
+      "text": "她哼着不成调的歌往前迈步，帆布包上的小挂件一晃一晃。",
+      "next": "d1_pick_c__b",
+      "day": 1,
+      "outfit": 1,
+      "spot": "station_street"
+    },
+    "shopH_pick_b__pad": {
+      "speaker": "夏川澪",
+      "text": "婆婆从抽屉里翻出一卷旧包装纸，说送你们包点心用。",
+      "next": "shopH_pick_b__b",
+      "day": 1,
+      "outfit": 1,
+      "stage": "shopH",
+      "grade": "afternoon"
+    },
+    "cake_chat__pad2": {
+      "speaker": "夏川澪",
+      "text": "窗外的云慢慢飘过屋顶，她托着腮多坐了一小会儿。",
+      "next": "cafe_pol",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    },
+    "ferris_drink_b__pad2": {
+      "speaker": "夏川澪",
+      "text": "她晃了晃手里的瓶子，说气泡声听起来就很夏天。",
+      "next": "ferris_drink_b__b",
+      "day": 2,
+      "outfit": 2,
+      "spot": "ferris",
+      "grade": "dusk"
+    },
+    "r_n_talk_c__pad2": {
+      "speaker": "夏川澪",
+      "text": "她把「寄胶片」三个字在指尖比划了一遍，笑得很认真。",
+      "next": "r_n_talk_c__b",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night"
+    },
+    "r_n_prom_b__pad2": {
+      "speaker": "夏川澪",
+      "text": "海风吹起她额前的碎发，她眯着眼望了一会远方的渔火。",
+      "next": "r_n_prom_b__b",
+      "day": 3,
+      "outfit": 3,
+      "spot": "ferris",
+      "grade": "night"
+    },
+    "shopH_pick_b__pad2": {
+      "speaker": "夏川澪",
+      "text": "婆婆推了推老花镜，说雾蓝和奶白配在一起才好看。",
+      "next": "shopH_pick_b__pad",
+      "day": 1,
+      "outfit": 1,
+      "stage": "shopH",
+      "grade": "afternoon"
+    },
+    "shadow_hat__pad2": {
+      "speaker": "夏川澪",
+      "text": "她又给兔子变出一对长耳朵，自己先笑出了声。",
+      "next": "shadow_hat__pad",
+      "day": 1,
+      "outfit": 1,
+      "spot": "cake"
+    },
+    "cake_sleep__pad2": {
+      "speaker": "夏川澪",
+      "text": "阳光从橱窗斜斜照进来，落在桌沿那一小摊融化的奶油上。",
+      "next": "cake_sleep__pad",
+      "day": 2,
+      "outfit": 2,
+      "stage": "cake",
+      "grade": "afternoon"
+    }
+  }
+}
