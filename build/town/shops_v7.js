@@ -196,7 +196,7 @@ const V7_SHAPE = (() => {
       box(t, .54, .10, .20, '#b08a5c', 0, .05, 0); box(t, .56, .02, .22, '#c9a06a', 0, .11, 0);
       const cols = ['#cb5140', '#e6a23c', '#5f8f4c'];
       for (let c = 0; c < 3; c++) { box(t, .15, .055, .16, '#8a6a44', -.17 + c * .17, .145, 0); for (let k = 0; k < 3; k++) V7K.ball(t, .028, cols[c], -.21 + c * .17 + k * .05, .185, .02 * (k - 1)); }
-      box(g, .20, .12, .16, '#b08a5c', q.w * .38, .06, zf + .18); box(g, .17, .10, .14, '#a07c52', q.w * .38, .17, zf + .18);
+      box(g, .20, .12, .16, '#b08a5c', q.w * .085, .06, zf + .18); box(g, .17, .10, .14, '#a07c52', q.w * .085, .17, zf + .18);
       aframeSign(g, -q.w * .40, zf + .40, 'トマト', '#2f3a33', '#f4efd8'); pottedPlant(g, q.w * .45, zf + .42, .55);
     },
     shopB(g) { const q = o(), zf = q.d / 2; awning(g, q, '#b9655e', '#fdf1e3');
@@ -204,7 +204,7 @@ const V7_SHAPE = (() => {
       box(g, .30, .16, .26, '#fdf1e6', 0, q.h + .08, -.02);
       const c = new THREE.Mesh(new THREE.ConeGeometry(.24, .16, 4), mat('#b9655e')); c.position.set(0, q.h + .24, -.02); c.rotation.y = Math.PI / 4; c.castShadow = true; g.add(c);
       box(g, .08, .20, .08, '#8a4b40', .36, q.h + .12, -.10); box(g, .10, .03, .10, '#6b3a32', .36, q.h + .235, -.10);
-      box(g, .22, .12, .16, '#c9a15a', q.w * .40, .06, zf + .16); for (let i = 0; i < 4; i++) V7K.ball(g, .03, '#e0b06e', q.w * .40 - .06 + i * .04, .145, zf + .16, .7, 1.7, .7);
+      box(g, .22, .12, .16, '#c9a15a', q.w * .06, .06, zf + .16); for (let i = 0; i < 4; i++) V7K.ball(g, .03, '#e0b06e', q.w * .06 - .06 + i * .04, .145, zf + .16, .7, 1.7, .7);
       aframeSign(g, -q.w * .34, zf + .38, '焼きたて', '#fdf1e3', '#8a4b40');
     },
     shopC(g) { const q = o(), zf = q.d / 2;
@@ -230,7 +230,7 @@ const V7_SHAPE = (() => {
       pottedPlant(g, -q.w * .44, zf + .14, .7); pottedPlant(g, q.w * .44, zf + .34, .55);
     },
     shopE(g) { const q = o(), zf = q.d / 2; awning(g, q, '#2f4a73', '#f3eee0');
-      for (const s of [-1, 1]) v7Lantern(g, s * q.w * .41, q.h * .60, zf + .11, '#e0553f', .06);
+      for (const s of [-1, 1]) v7Lantern(g, s * q.w * .41, .445, zf + .11, '#e0553f', .06);
       const fr = new THREE.Group(); fr.position.set(q.w * .36, 0, zf + .24); g.add(fr);
       box(fr, .26, .26, .16, '#eef2f2', 0, .13, 0); box(fr, .235, .17, .012, '#bfe2ec', 0, .15, .085);
       for (let i = 0; i < 4; i++) { cyl(fr, .022, .022, .085, '#f6f6f2', -.075 + i * .05, .115, .075, 8); V7K.ball(fr, .012, '#e06555', -.075 + i * .05, .165, .075); }
@@ -243,7 +243,7 @@ const V7_SHAPE = (() => {
       for (const s of [-1, 1]) { const br = box(g, .035, .035, .32, '#5d4a2c', s * q.w * .42, q.h * .80, zf + .14); br.rotation.x = .48; }
       for (const [x, z] of [[-q.w * .34, zf + .20], [-q.w * .16, zf + .26]]) { cyl(g, .09, .085, .19, '#8a6744', x, .095, z, 12); cyl(g, .094, .094, .015, '#5c5c5c', x, .145, z, 12); cyl(g, .094, .094, .015, '#5c5c5c', x, .05, z, 12); V7K.ball(g, .06, '#c9a36a', x, .19, z, 1, .45, 1); }
       cyl(g, .075, .09, .16, '#b89a6a', q.w * .06, .08, zf + .30, 10); V7K.torus(g, .078, .016, '#a3845a', q.w * .06, .16, zf + .30);
-      const rx = q.w * .30, rz = zf + .44;
+      const rx = -q.w * .19, rz = zf + .405;
       for (const s of [-1, 1]) cyl(g, .015, .015, .52, '#8a7a4a', rx + s * .24, .26, rz, 6);
       for (let i = 0; i < 3; i++) { const p = cyl(g, .009, .009, .52, '#9c8a5a', rx, .44 + i * .05, rz, 5); p.rotation.z = Math.PI / 2; }
       for (let i = 0; i < 4; i++) V7K.fish(g, rx - .15 + i * .10, .355 + (i % 2) * .05, rz, .10, '#c9a36a');
@@ -252,8 +252,8 @@ const V7_SHAPE = (() => {
     shopG(g) { const q = o(), zf = q.d / 2; awning(g, q, '#4c6a70', '#f2ead8');
       const lb = textPanel('COFFEE', .30, .13, { bg: '#2f4148', fg: '#ffe9b8', border: '#1f2c31', fs: .5 }); lb.position.set(-q.w * .40, .30, zf + .10); g.add(lb);
       box(g, .33, .03, .05, '#253238', -q.w * .40, .225, zf + .085); box(g, .03, .22, .03, '#253238', -q.w * .46, .11, zf + .085); box(g, .03, .22, .03, '#253238', -q.w * .34, .11, zf + .085);
-      const mb = textPanel('サンド', .18, .24, { bg: '#f2ead8', fg: '#3a4a50', border: '#4c6a70', fs: .36 }); mb.position.set(q.w * .36, .32, zf + .26); mb.rotation.x = -.12; g.add(mb);
-      box(g, .20, .02, .10, '#4c6a70', q.w * .36, .20, zf + .24); pottedPlant(g, q.w * .45, zf + .42, .5);
+      const mb = textPanel('サンド', .18, .24, { bg: '#f2ead8', fg: '#3a4a50', border: '#4c6a70', fs: .36 }); mb.position.set(q.w * .07, .32, zf + .26); mb.rotation.x = -.12; g.add(mb);
+      box(g, .20, .02, .10, '#4c6a70', q.w * .07, .20, zf + .24); pottedPlant(g, q.w * .45, zf + .42, .5);
     },
     shopH(g) { const q = o(), zf = q.d / 2;
       v7Noren(g, 0, .445, zf + .065, q.gate + .02, .17, 3, '#3b4e7a');
@@ -264,7 +264,7 @@ const V7_SHAPE = (() => {
         const t = new THREE.Mesh(new THREE.TorusGeometry(.085, .008, 6, 18), mat('#b9c2c6')); t.position.y = .20 + i * .12; t.rotation.x = Math.PI / 2; rk.add(t);
         for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + i * .4; const cd = box(rk, .055, .075, .006, ['#f4e6d0', '#f6c1cf', '#cfe3f0', '#e8e0b0'][k], Math.cos(a) * .085, .20 + i * .12, Math.sin(a) * .085); cd.rotation.y = -a + Math.PI / 2; }
       }
-      box(g, .20, .10, .14, '#e8dcc4', q.w * .38, .05, zf + .18);
+      box(g, .20, .10, .14, '#e8dcc4', q.w * .055, .05, zf + .18);
     },
     shopI(g) { const q = o(), zf = q.d / 2;
       const e1 = box(g, q.w + .22, .03, .40, '#3a2a22', 0, q.h, zf + .15); e1.rotation.x = -.30;
@@ -275,48 +275,50 @@ const V7_SHAPE = (() => {
     },
     shopJ(g) { const q = o(), zf = q.d / 2; awning(g, q, '#4f7a52', '#f7f0dc');
       for (let i = 0; i < 4; i++) box(g, .02, .34, .03, '#6b5236', -q.w * .45 + i * .055, q.h * .42, zf + .02);
-      v7Lantern(g, q.w * .34, q.h * .62, zf + .16, '#ffe9b8', .075); box(g, .012, .12, .012, '#3a2a20', q.w * .34, q.h * .62 + .12, zf + .16);
+      v7Lantern(g, q.w * .13, q.h * .62, zf + .16, '#ffe9b8', .075); box(g, .012, .12, .012, '#3a2a20', q.w * .13, q.h * .62 + .12, zf + .16);
       const s = textPanel('和菓子', .18, .26, { bg: '#f7f0dc', fg: '#3f5f40', border: '#6b5236', fs: .4 }); s.position.set(-q.w * .36, .16, zf + .30); s.rotation.x = -.14; g.add(s);
       box(g, .20, .02, .10, '#6b5236', -q.w * .36, .05, zf + .28);
     },
     shopK(g) { const q = o(), zf = q.d / 2; awning(g, q, '#2f6a86', '#f2f7f8');
-      for (const [x, y, w] of [[q.w * .38, .05, .17], [q.w * .40, .15, .16], [q.w * .22, .05, .15]]) { box(g, w, .10, .13, '#eef2f2', x, y, zf + .20); box(g, w + .01, .015, .135, '#d9e2e2', x, y + .05, zf + .20); }
+      for (const [x, y, w] of [[q.w * .025, .05, .17], [q.w * .025, .16, .16], [q.w * .137, .05, .15]]) { box(g, w, .10, .13, '#eef2f2', x, y, zf + .20); box(g, w + .01, .015, .135, '#d9e2e2', x, y + .05, zf + .20); }
       aframeSign(g, -q.w * .34, zf + .38, '朝獲れ', '#2f3a3f', '#e9f2f4');
       box(g, .34, .11, .20, '#d6e2e6', -q.w * .16, .055, zf + .20); box(g, .32, .02, .18, '#eef7fa', -q.w * .16, .115, zf + .20);
       for (let i = 0; i < 3; i++) V7K.fish(g, -q.w * .16 - .10 + i * .10, .15, zf + .20, .14, ['#7d97a8', '#c98d6b', '#b0504a'][i], 0, 1);
     },
     shopL(g) { const q = o(), zf = q.d / 2;
       v7Noren(g, 0, .445, zf + .065, q.gate + .02, .17, 2, '#6b4a7a');
-      const sl = box(g, q.w * .86, .025, .34, '#6b4a7a', 0, q.h * .82, zf + .16); sl.rotation.x = -.24;
-      for (const s of [-1, 1]) { const br = box(g, .03, .03, .28, '#553a63', s * q.w * .38, q.h * .77, zf + .16); br.rotation.x = .46; }
-      v7Lantern(g, q.w * .34, q.h * .68, zf + .18, '#ffe9c8', .07);
+      const sl = box(g, q.w * .86, .025, .34, '#6b4a7a', 0, .57, zf + .16); sl.rotation.x = -.24;
+      for (const s of [-1, 1]) { const br = box(g, .03, .03, .28, '#553a63', s * q.w * .38, .535, zf + .16); br.rotation.x = .46; }
+      v7Lantern(g, q.w * .18, .443, zf + .18, '#ffe9c8', .07);
       const s = textPanel('あんみつ', .17, .25, { bg: '#f6ead6', fg: '#5a3c68', border: '#6b4a7a', fs: .34 }); s.position.set(-q.w * .36, .17, zf + .30); s.rotation.x = -.14; g.add(s);
       box(g, .19, .02, .10, '#6b4a7a', -q.w * .36, .05, zf + .28);
-      for (let i = 0; i < 3; i++) box(g, .02, .30, .03, '#6b4a7a', q.w * .41 + i * .038, q.h * .46, zf + .03);
+      for (let i = 0; i < 3; i++) box(g, .02, .30, .03, '#6b4a7a', q.w * .14 + i * .038, q.h * .46, zf + .03);
     }
   };
 })();
 /* ---------- 三座仓库的门外立体件 ---------- */
 const V7_WH_EXT = {
   wh1(g, o) { const zf = o.d / 2, W = o.w;
-    for (const s of [-1, 1]) { box(g, .22, .26, .12, '#c9d2d6', s * (W / 2 + .055), .30, 0); for (let i = 0; i < 5; i++) box(g, .20, .012, .012, '#8a959b', s * (W / 2 + .058), .21 + i * .045, .062); }
+    for (const s of [-1, 1]) { box(g, .22, .26, .12, '#c9d2d6', s * (W / 2 + .048), .30, 0); for (let i = 0; i < 5; i++) box(g, .20, .012, .012, '#8a959b', s * (W / 2 + .048), .21 + i * .045, .062); }
     box(g, .46, .035, .30, '#b08a5c', -W * .30, .02, zf + .20); box(g, .40, .03, .24, '#a07c52', -W * .30, .055, zf + .20);
-    const sg = textPanel('汐見漁協', .36, .12, { bg: '#2f6a86', fg: '#ffffff', border: '#1f4a60', fs: .5 }); sg.position.set(W * .30, o.h * .56, zf + .03); g.add(sg);
+    const sg = textPanel('汐見漁協', .36, .12, { bg: '#2f6a86', fg: '#ffffff', border: '#1f4a60', fs: .5 }); sg.position.set(W * .30, o.h * .56, zf + .003); g.add(sg);
     box(g, .16, .14, .16, '#c9d2d6', -W * .26, o.h + .19, -.2);
     const c = new THREE.Mesh(new THREE.ConeGeometry(.13, .08, 8), mat('#9fb0b8')); c.position.set(-W * .26, o.h + .30, -.2); c.castShadow = true; g.add(c);
   },
   wh2(g, o) { const zf = o.d / 2, W = o.w;
-    box(g, .42, .26, .34, '#7a5a48', W / 2 + .26, .16, .10); for (let i = 0; i < 7; i++) box(g, .012, .24, .30, '#6b4c3c', W / 2 + .06 + i * .056, .16, .10);
+    box(g, .42, .29, .34, '#7a5a48', W * .31, .145, zf + .22); for (let i = 0; i < 7; i++) box(g, .012, .24, .30, '#6b4c3c', W * .31 - .17 + i * .056, .15, zf + .25);
     for (const x of [-W * .34, -W * .28]) { cyl(g, .025, .025, .20, '#d9a63a', x, .10, zf + .20, 8); V7K.torus(g, .028, .008, '#3a3a36', x, .14, zf + .20); }
-    const sg = textPanel('埠頭 2 号', .30, .11, { bg: '#5d666d', fg: '#f2f4f5', border: '#3a4248', fs: .46 }); sg.position.set(-W * .30, o.h * .56, zf + .03); g.add(sg);
-    box(g, .50, .06, .20, '#7c8489', 0, o.h + .22, 0); box(g, .50, .02, .26, '#8f979c', 0, o.h + .26, 0);
+    const sg = textPanel('埠頭 2 号', .30, .11, { bg: '#5d666d', fg: '#f2f4f5', border: '#3a4248', fs: .46 }); sg.position.set(-W * .30, o.h * .56, zf + .003); g.add(sg);
+    box(g, .50, .13, .20, '#7c8489', 0, o.h + .185, 0); box(g, .50, .02, .26, '#8f979c', 0, o.h + .26, 0);
   },
   wh3(g, o) { const zf = o.d / 2, W = o.w;
     const e = box(g, W * .92, .04, .46, '#8a6a46', 0, o.h * .72, zf + .20); e.rotation.x = -.22;
-    for (const s of [-1, 1]) cyl(g, .022, .022, o.h * .70, '#7a5a3a', s * W * .42, o.h * .35, zf + .36, 8);
+    for (const s of [-1, 1]) cyl(g, .022, .022, o.h * .76, '#7a5a3a', s * W * .42, o.h * .38, zf + .36, 8);
     box(g, .22, .12, .16, '#c9a36a', -W * .36, .06, zf + .22); V7K.ball(g, .05, '#e8c97a', -W * .36, .14, zf + .22, 2, .6, 1.4);
-    for (const x of [-W * .26, W * .30]) cyl(g, .10, .085, .10, '#c9a66b', x, .05, zf + .24, 12);
+    for (const x of [-W * .26, W * .24]) cyl(g, .10, .085, .10, '#c9a66b', x, .05, zf + .11, 12);
     const sg = textPanel('しおさい市場', .44, .14, { bg: '#2f6a86', fg: '#fff8ea', border: '#e8e2d2', fs: .5 }); sg.position.set(0, o.h + .20, zf + .06); g.add(sg);
+    box(g,.47,.16,.036,'#5d4a34',0,o.h+.20,zf+.039);
+    for(const side of [-1,1])box(g,.023,.48,.032,'#5d4a34',side*.19,o.h-.082,zf+.038);
     box(g, .48, .02, .03, '#5d4a34', 0, o.h + .20 + .085, zf + .05);
   }
 };

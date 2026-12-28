@@ -1,0 +1,60 @@
+<style>
+#loading{position:fixed;inset:0;isolation:isolate;z-index:9999;overflow:hidden;color:#173f58;background:linear-gradient(#78bfda,#bee7ea 32%,#fff0ca 65%,#52adbc 65%,#236583 82%,#123952);font-family:"Microsoft YaHei",sans-serif;transition:opacity .5s ease}
+#loading[hidden]{display:none}
+#loading .coast{position:absolute;bottom:21%;left:50%;width:max(100%,140vh);height:56%;transform:translateX(-50%);pointer-events:none}
+#loading .mast{position:absolute;top:12%;width:100%;text-align:center;animation:sh-arrive .85s ease-out both}
+#loading .mast b{display:block;font:700 clamp(46px,min(10vh,10vw),110px)/1.3 "Songti SC","SimSun",serif;letter-spacing:.2em;padding-left:.2em;text-shadow:0 2px #ffffff80}
+#loading .mast i{font:600 clamp(10px,1.55vh,15px)/2 Georgia,serif;letter-spacing:.43em;padding-left:.43em}
+#loading .season{display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(14px,2.4vh,25px);letter-spacing:.45em;padding-left:.45em}
+#loading .season:before,#loading .season:after{content:"";width:34px;height:1px;background:#42798b}
+#loading .meter{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:min(400px,77vw);color:#fff7e2}
+#loading .status{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;letter-spacing:.08em}
+#loading .number{font:italic 24px Georgia,serif;white-space:nowrap}
+#loading .rail{height:5px;margin-top:10px;border-radius:8px;background:#ffffff38;overflow:hidden}
+#loading .fill{height:100%;background:linear-gradient(90deg,#ffe6a4,#fffce5);transform-origin:left;transform:scaleX(.04);transition:transform .32s ease;box-shadow:0 0 10px #ffe1aa}
+#loading .fine{display:flex;justify-content:space-between;margin-top:12px;font:11px Georgia,serif;letter-spacing:.22em;opacity:.8}
+#loading .wheel{transform-origin:366px 278px;animation:sh-spin 30s linear infinite}
+#loading .sail{animation:sh-sail 16s ease-in-out infinite alternate}
+#loading .light{animation:sh-glint 2.35s ease-in-out infinite alternate}
+#loading .cloud{animation:sh-cloud 19s ease-in-out infinite alternate}
+#loading .retry{display:block;margin:12px auto 0;background:#fff4dc;color:#183d52;border:0;border-radius:20px;padding:9px 24px;cursor:pointer}
+#loading .retry[hidden]{display:none}
+#loading.depart{opacity:0}
+@keyframes sh-spin{to{transform:rotate(360deg)}}
+@keyframes sh-sail{from{transform:translate(-65px,0)}to{transform:translate(72px,2px)}}
+@keyframes sh-glint{to{opacity:.38;transform:translateX(6px)}}
+@keyframes sh-cloud{to{transform:translateX(48px)}}
+@keyframes sh-arrive{from{opacity:0;transform:translateY(10px)}}
+@media(max-aspect-ratio:3/4){#loading .coast{width:180%;height:39%;bottom:25.25%}#loading .mast{top:19%}}
+@media(max-height:480px){#loading .mast{top:4%}#loading .meter{bottom:5%}#loading .fine{display:none}}
+@media(prefers-reduced-motion:reduce){#loading,#loading *{animation:none!important;transition:none!important}}
+</style>
+<div id="loading" aria-label="汐见町加载画面">
+<svg class="coast" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sh-hill" x2="0" y2="1"><stop stop-color="#6eacb3"/><stop offset="1" stop-color="#428493"/></linearGradient>
+ <g id="sh-house"><path fill="#ffe5b7" d="M0 0h44v27H0z"/><path fill="#bc6253" d="M-4 1 5-12h34l9 13z"/><path stroke="#416c78" stroke-width="5" d="M9 6v9m9-9v9m14-9v21"/></g>
+ <g id="sh-arm"><path d="M366 278v-85" stroke="#537c85" stroke-width="1.7"/><rect x="358" y="186" width="16" height="15" rx="5" fill="#d96548"/><path stroke="#fff3cf" stroke-width="5" d="M360 193h12"/></g>
+</defs>
+<circle cx="786" cy="272" r="64" fill="#fff4cb" opacity=".52"/><circle cx="786" cy="272" r="51" fill="#fff9dc"/>
+<g class="cloud" fill="#fffdf0" opacity=".7"><path d="M60 100q9-13 47-13 25-42 72-20 11 4 19 17 34-8 49 9h47l19 7zM855 137q28-15 51-11 29-36 64-16 23-60 92-31 24 9 28 35 37-5 66 23z"/></g>
+<path fill="#93bdbe" d="M0 310Q130 186 251 281T498 321L590 344Q642 325 676 330L803 297 870 302 1070 209 1200 255V360H0Z"/>
+<path fill="url(#sh-hill)" d="M0 203Q82 210 174 281T404 324L550 360H0ZM763 360Q837 323 903 323L1051 261 1200 219V360Z"/>
+<g stroke="#245873" fill="none"><path d="M329 354 366 278 402 354M343 329h47" stroke-width="6"/>
+<g class="wheel"><circle cx="366" cy="278" r="85" stroke-width="4"/><circle cx="366" cy="278" r="47" stroke-width="2" stroke="#cc7751"/>
+<!--SPOKES--><circle cx="366" cy="278" r="9" fill="#ecae59"/></g></g>
+<g fill="#32687b"><path d="M0 281h115v37h66v-14h68v19h70v27h128v7h46v9H0Z"/><path d="M1200 302H982v22H870v24H765v10h-43v5h478z"/></g>
+<use href="#sh-house" x="171" y="308"/><use href="#sh-house" x="218" y="315"/><use href="#sh-house" x="275" y="329"/><use href="#sh-house" x="315" y="325"/><use href="#sh-house" x="385" y="330"/><use href="#sh-house" x="892" y="325"/><use href="#sh-house" x="944" y="316"/>
+<path fill="#1a5169" d="M0 322h206v15h121v10h123v9h67v10H0ZM1200 323H989v15H875v13H766v13h434Z"/>
+<g transform="translate(815 353)"><path fill="#fff2d2" d="M-15 0-9-66H9L15 0Z"/><path fill="#d95e46" d="M-13-18l2-18h22l2 18zM-16-63v-5h32v5zM-14-82 0-93 14-82Z"/><path stroke="#244f60" stroke-width="3" fill="#ffdc7d" d="M-9-81H9v13H-9Z"/></g>
+<g fill="none" stroke="#33586b" stroke-width="2.6" stroke-linecap="round"><path d="M690 186q10-2 16 6 3-9 14-12m16-25q7-1 11 4 3-7 11-8m-92 54q6-1 10 4 3-6 9-7"/></g>
+<g class="light" stroke="#ffedb2" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M548 364h125m-78 10h43m103 5h83m-125 8h64m-5 10h30m-96 12h46m-15 12h85m-112 14h39m-73 13h66m-197-48h62m-179-11h87m-267 42h134m626-34h56m-3 42h123"/></g>
+<g class="sail" transform="translate(0 0)"><path stroke="#224e68" stroke-width="3" d="M565 403v-81"/><path fill="#fff3cc" d="M561 328v65h-44z"/><path fill="#e67e55" d="M569 345v48h26z"/><path fill="#244d62" d="M510 398h93l-13 12h-71z"/><path stroke="#fbf3d8" stroke-width="3" d="M493 412h86m-85 7h39"/></g>
+</svg>
+<div class="mast"><i>SHIOMI</i><b>汐见町</b><div class="season">夏日相册</div></div>
+<div class="meter">
+<div class="status"><span id="sh-phase" role="status">正在打开相册</span><span class="number" id="sh-value">4%</span></div>
+<div class="rail" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><div class="fill"></div></div>
+<div class="fine"><span>SUMMER ALBUM</span><span>V1.1.8</span></div>
+<button class="retry" type="button" hidden>重新加载</button>
+</div></div>

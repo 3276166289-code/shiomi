@@ -10,7 +10,10 @@
   let cur = null; // current session cleanup handle
 
   const CSS = `
-  #mgLayer{position:fixed;inset:0;z-index:30;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#173b4a;user-select:none;-webkit-user-select:none;touch-action:none}
+  #mgLayer{position:fixed;inset:0;z-index:30;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#173b4a;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  #mgLayer button.mg-exit{position:fixed;top:max(8px,env(safe-area-inset-top));right:12px;z-index:55;background:#173e49;color:white;border:1px solid #ffffff75;padding:10px 16px;border-radius:24px;pointer-events:auto;touch-action:manipulation}
+  #mgLayer .mg-card{touch-action:pan-y;overscroll-behavior:contain}
+  @media(max-width:980px){#mgLayer .mg-card{max-height:calc(100dvh - 72px)!important;top:54px!important;transform:translateX(-50%)!important}}
   #mgLayer .mg-dim{position:absolute;inset:0;background:rgba(8,30,44,.34);backdrop-filter:blur(2px)}
   #mgLayer .mg-dim.mg-clear{background:rgba(8,30,44,0);backdrop-filter:none}
   #mgLayer .mg-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#fffaf0,#f7eedb);border-radius:20px;box-shadow:0 24px 64px rgba(4,20,32,.45),0 0 0 1px #ffffffaa inset;padding:20px 24px 20px}
@@ -21,6 +24,12 @@
   #mgLayer .mg-acts{display:flex;gap:8px;flex-wrap:wrap}
   #mgLayer button{font-family:inherit;cursor:pointer;border-radius:999px;font-size:13px;font-weight:700;padding:8px 14px;border:1px solid #d7c6a6;background:#fffdf7;color:#1d4654;transition:transform .12s,background .15s}
   #mgLayer button:hover{background:#fff3d6}
+  #mgLayer button.mg-exit:hover{background:#265b6a}
+  #mgLayer .mg-dim.mg-clear{touch-action:none}
+  @media(max-width:600px){
+   #mgLayer .mg-hud-pill{width:94vw;flex-wrap:wrap;justify-content:center;gap:6px}
+   #mgLayer .mg-hud-pill span{font-size:11px}
+  }
   #mgLayer button:active{transform:scale(.96)}
   #mgLayer .mg-btn-main{background:#d95b43;color:#fff;border-color:#c24c35;padding:11px 24px;font-size:15px;box-shadow:0 5px 0 #9e3c29}
   #mgLayer .mg-btn-main:hover{background:#e3684f}
@@ -63,7 +72,57 @@
    #mgLayer .mg-items{grid-template-columns:repeat(3,1fr)}
    #mgLayer .mg-title{font-size:19px}
   }
+  #mgLayer button:disabled{cursor:default;transform:none}
+  #mgLayer .mg-prod:disabled{opacity:.62}
+  #mgLayer .mg-note{text-align:left;overflow-wrap:anywhere}
+  #mgLayer .mg-strip{position:absolute;z-index:33;left:2vw;bottom:100px;display:flex;flex-direction:column;gap:6px}
+  #mgLayer .mg-print{background:#fff8ea;box-shadow:0 3px 12px #08273555;border:2px solid transparent;border-radius:9px;padding:3px;font-size:11px}
+  #mgLayer .mg-print img{display:block;width:clamp(72px,9vw,126px);height:clamp(36px,8vh,72px);object-fit:cover;border-radius:5px;margin-bottom:3px}
+  #mgLayer .mg-print[aria-pressed=true]{background:#ffd680;border-color:#fff;outline:2px solid #b46b25}
+  #mgLayer .mg-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#112e3b;pointer-events:none}
+  #mgLayer [hidden]{display:none!important}
+  #mgLayer .mg-card{z-index:2}
+  #mgLayer.pond{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;padding:12px;gap:10px;box-sizing:border-box}
+  #mgLayer.pond .mg-card{position:relative;top:auto!important;left:auto;transform:none!important;max-height:43dvh!important;padding:10px 16px!important}
+  #mgLayer.pond .mg-top{margin:0;gap:5px}
+  #mgLayer.pond .mg-mio{margin:4px 0 0;padding:5px 9px}
+  #mgLayer.pond .mg-basin{position:relative;width:100%;height:100%;container-type:size;display:grid;place-items:center}
+  #mgLayer.pond .mg-basin canvas{width:min(700px,100cqw,152cqh)!important;height:auto!important}
+  @media(max-width:980px){#mgLayer.pond{padding-top:54px}}
+  @media(max-width:660px),(max-height:560px){
+    #mgLayer .mg-strip{flex-direction:row;bottom:98px;left:50%;transform:translateX(-50%)}
+    #mgLayer .mg-hud-pill{border-radius:16px;bottom:8px;padding:5px;gap:4px;justify-content:center}
+    #mgLayer .mg-hud-pill button{padding:6px 9px!important;font-size:12px!important}
+    #mgLayer .mg-kicker{display:none}
+    #mgLayer .mg-rule{font-size:12px;line-height:1.35}
+    #mgLayer .mg-top{gap:4px}
+    #mgLayer.pond .mg-card{max-height:38dvh!important}
+  }
+  @media(max-height:510px) and (orientation:landscape){
+    #mgLayer.pond{grid-template-columns:38% 1fr;grid-template-rows:100%;padding:50px 8px 6px}
+    #mgLayer.pond .mg-card{width:100%!important;max-height:100%!important;box-sizing:border-box}
+    #mgLayer .mg-strip{left:8px;bottom:8px;transform:none;flex-direction:column}
+  }
   `;
+
+  function shuffled(list) {
+    const a=list.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  // Ignore suspended frames so switching tabs doesn't consume the countdown.
+  function gameClock(){
+    let last=performance.now(), seconds=0;
+    return now=>{
+      const dt=(now-last)/1000; last=now;
+      if(!document.hidden && dt>0 && dt<1)seconds+=dt;
+      return seconds;
+    };
+  }
 
   function injectStyle() {
     if (document.getElementById('mgStyle')) return;
@@ -115,6 +174,10 @@
     sb.type = 'button'; sb.title = '跳过小游戏，按普通完成继续剧情';
     sb.onclick = onSkip;
     acts.append(hb, sb);
+    const exit=el('button','mg-exit','跳过并继续  ×');
+    exit.type='button'; exit.title='按普通档完成本次小游戏（Esc）';
+    exit.onclick=onSkip;
+    acts.closest('#mgLayer').append(exit);
   }
 
   function showStamp(root, rank, cb) {
@@ -135,15 +198,20 @@
 
   function downsizeDataUrl(dataUrl, maxW = 640, q = .72) {
     return new Promise(res => {
+      if(!dataUrl){res('');return;}
       const img = new Image();
+      const fallback=setTimeout(()=>res(''),2400);
       img.onload = () => {
+        clearTimeout(fallback);
+        try {
         const k = Math.min(1, maxW / Math.max(img.width, img.height));
         const c = document.createElement('canvas');
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         res(c.toDataURL('image/jpeg', q));
+        } catch (_) { res(''); }
       };
-      img.onerror = () => res(dataUrl);
+      img.onerror = () => { clearTimeout(fallback); res(''); };
       img.src = dataUrl;
     });
   }
@@ -174,7 +242,7 @@
       card.style.cssText = 'top:14px;transform:translateX(-50%);width:min(680px,92vw);padding:11px 18px;border-radius:16px;background:rgba(255,250,240,.92)';
       const top = el('div', 'mg-top'); top.style.marginBottom = '0';
       const lt = el('div');
-      lt.append(el('div', 'mg-kicker', 'MG1 · 取景快门'));
+      lt.append(el('div', 'mg-kicker', '取景快门'));
       const ttl = el('div', 'mg-title', opts.title || '把你也装进画面'); ttl.style.fontSize = '17px'; lt.append(ttl);
       const rl = el('p', 'mg-rule', opts.rule || '拖动画面（或方向键）转动取景角度，让两个浮动标记靠近金色圆环，按下快门！');
       rl.style.marginTop = '2px'; lt.append(rl);
@@ -184,13 +252,30 @@
       const bar = el('div', 'mg-bar'); bar.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(420px,80vw);z-index:31;background:#0d293bb8';
       const barI = el('i'); bar.append(barI); root.append(bar);
       const hud = el('div', 'mg-hud-pill');
-      const stTxt = el('span', '', '机会 3/3');
+      const stTxt = el('span', '', '机会 '+maxShots+'/'+maxShots);
       const shootBtn = el('button', '', '按下快门（空格）');
       shootBtn.style.padding = '9px 20px'; shootBtn.style.fontSize = '14px';
       const finishBtn = el('button', '', '就用这张');
       finishBtn.style.background = '#fffdf7';
       hud.append(stTxt, shootBtn, finishBtn); root.append(hud);
 
+      const strip=el('div','mg-strip'), preview=el('img','mg-preview');
+      preview.hidden=true; preview.alt='选片预览';
+      root.append(preview,strip);
+      let selected=null, reviewStart=null;
+      function choose(photo){
+        selected=photo;
+        for(const item of shots)item.btn.ariaPressed=String(item===photo);
+        preview.hidden=!photo.raw;
+        if(photo.raw)preview.src=photo.raw;
+        cv.hidden=!preview.hidden;
+        stTxt.textContent='已选第 '+(shots.indexOf(photo)+1)+' 张 · '+photo.score+' 分';
+        shootBtn.textContent='继续拍摄';
+      }
+      function resume(){
+        preview.hidden=true;cv.hidden=false;shootBtn.textContent='按下快门（空格）';
+        stTxt.textContent='已拍 '+used+'/'+maxShots+' · 点小图选片';
+      }
       function applyFrameCam(yo, po) {
         if (opts.customCam) { opts.customCam(yo, po); return; }
         const hy = opts.headOffsetY !== undefined ? opts.headOffsetY : .275;
@@ -225,6 +310,8 @@
 
       function showHelp() {
         if (done) return;
+        if(used>=maxShots){choose(best);return;}
+        resume();
         helpUsed = true;
         let bestY = yawOff, bestP = pitchOff, bestSc = -1;
         for (let y = -.5; y <= .5; y += .025) {
@@ -242,21 +329,23 @@
       helpButtons(acts, showHelp, () => {
         if (done) return;
         skipped = true; done = true;
-        applyFrameCam(0, 0);
-        const raw = takeCapture();
+        let raw='';
+        try { applyFrameCam(0, 0); raw=takeCapture(); }
+        catch(err){ console.warn('取景不可用，继续剧情',err); }
         const myClean = cur.cleanup;
         myClean(); cur = null;
         downsizeDataUrl(raw, 640, .72).then(src => resolve({ rank: 'B', done: true, skipped: true, data: { score: 55, src, skipped: true, shots: [] } }));
       });
 
       let drag = null;
-      const onPD = e => { if (e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, y0: yawOff, p0: pitchOff }; };
+      const onPD = e => { if (!preview.hidden || e.target.closest('button')) return; drag = { x: e.clientX, y: e.clientY, y0: yawOff, p0: pitchOff }; };
       const onPM = e => {
         if (!drag) return;
         yawOff = Math.max(-.5, Math.min(.5, drag.y0 + (e.clientX - drag.x) * .0016));
         pitchOff = Math.max(-.24, Math.min(.24, drag.p0 - (e.clientY - drag.y) * .0012));
       };
       const onPU = () => { drag = null; };
+      const cancelInput=()=>{onPU();keys.clear()};
       const keys = new Set();
       const onKD = e => {
         if (done) return;
@@ -268,11 +357,14 @@
       window.addEventListener('pointerdown', onPD);
       window.addEventListener('pointermove', onPM);
       window.addEventListener('pointerup', onPU);
+      window.addEventListener('pointercancel', cancelInput);
+      window.addEventListener('blur', cancelInput);
       window.addEventListener('keydown', onKD, true);
       window.addEventListener('keyup', onKU);
 
       function drawGuide(now) {
-        cv.width = innerWidth; cv.height = innerHeight;
+        if(cv.width!==innerWidth)cv.width=innerWidth;
+        if(cv.height!==innerHeight)cv.height=innerHeight;
         ctx.clearRect(0, 0, cv.width, cv.height);
         const W = cv.width, H = cv.height;
         ctx.strokeStyle = 'rgba(255,248,222,.24)'; ctx.lineWidth = 1;
@@ -292,22 +384,31 @@
         const s = scoreNow();
         ctx.lineWidth = 2.5; ctx.strokeStyle = s.sc >= 85 ? '#52e0b0' : s.sc >= 65 ? '#7fd0ff' : '#ff9c7a';
         ctx.beginPath(); ctx.arc(s.mx, s.my, 22, 0, Math.PI * 2); ctx.stroke();
-        ctx.save(); ctx.translate(s.lx, s.ly); ctx.rotate(Math.PI / 4); ctx.strokeRect(-13, -13, 26, 26); ctx.restore();
+        // Keep the artwork clear. Only mark the four outer corners of the subject.
+        ctx.save(); ctx.translate(s.lx, s.ly);
+        for(const x of [-1,1])for(const y of [-1,1]){
+          ctx.beginPath();ctx.moveTo(x*24,y*32);ctx.lineTo(x*32,y*32);ctx.lineTo(x*32,y*24);ctx.stroke();
+        }
+        ctx.restore();
         ctx.fillStyle = 'rgba(12,40,56,.78)';
         const msg = `构图评分 ${s.sc} / 100　${s.sc >= 85 ? '严丝合缝！' : s.sc >= 65 ? '快对准金色框啦' : '再挪一挪取景框'}`;
         ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillRect(W / 2 - 175, H - 136, 350, 32);
-        ctx.fillStyle = '#fff5d6'; ctx.fillText(msg, W / 2, H - 115);
+        const scoreY=W<=660||H<=560?H-204:H-136;
+        ctx.fillRect(W / 2 - 175, scoreY, 350, 32);
+        ctx.fillStyle = '#fff5d6'; ctx.fillText(msg, W / 2, scoreY + 21);
       }
 
       function takeCapture() {
-        renderer.render(scene, camera);
-        return canvas.toDataURL('image/jpeg', .85);
+        try {
+          renderer.render(scene, camera);
+          return canvas.toDataURL('image/jpeg', .85);
+        } catch(err) { console.warn('无法保存取景，继续剧情',err); return ''; }
       }
 
       function shoot() {
         if (done) return;
-        if (used >= maxShots) { stTxt.textContent = '次数用完啦，就用最好的一张吧'; return; }
+        if (used >= maxShots) return;
+        if (!preview.hidden){resume();return;}
         used++;
         applyFrameCam(yawOff, pitchOff);
         const s = scoreNow();
@@ -316,21 +417,27 @@
         shots.push(rec);
         if (!best || rec.score > best.score) best = rec;
         if (!RM) { flash.classList.add('on'); setTimeout(() => flash.classList.remove('on'), 40); }
-        if (used >= maxShots) {
-          stTxt.textContent = `3 张拍完（最高 ${best.score} 分）`;
-          setTimeout(() => finish(), 360);
-        } else {
-          stTxt.textContent = `已拍 ${used}/3（最高 ${best.score} 分）`;
-          if (s.sc >= 85) stTxt.textContent += ' · 很稳！也可以直接点「就用这张」';
+        rec.btn=el('button','mg-print');
+        if(raw){const img=el('img');img.src=raw;img.alt='第 '+used+' 张';rec.btn.append(img);}
+        rec.btn.append(el('span','',used+' · '+rec.score+'分'));
+        rec.btn.onclick=()=>{if(!done)choose(rec)};
+        strip.append(rec.btn);
+        selected=best;
+        for(const item of shots)item.btn.ariaPressed=String(item===best);
+        resume();
+        if (used>=maxShots){
+          shootBtn.hidden=true;
+          choose(best);
+          rl.textContent='已选最高分。点缩略图换一张，倒计时结束时保存当前选择。';
         }
       }
       shootBtn.onclick = shoot;
-      finishBtn.onclick = () => { if (used === 0) { shoot(); return; } finish(); };
+      finishBtn.onclick = () => { if (used === 0) shoot(); finish(); };
 
       function finish() {
         if (done) return;
         done = true;
-        const b = best || { score: 68, raw: (applyFrameCam(0, 0), takeCapture()), yaw: 0, pitch: 0 };
+        const b = selected || best || { score: 68, raw: (applyFrameCam(0, 0), takeCapture()), yaw: 0, pitch: 0 };
         applyFrameCam(b.yaw || 0, b.pitch || 0);
         const rank = b.score >= 85 ? 'S' : b.score >= 65 ? 'A' : 'B';
         const myClean = cur.cleanup;
@@ -341,14 +448,19 @@
         });
       }
 
-      const t0 = performance.now();
+      const elapsed = gameClock();
       let raf = 0;
+      if(opts.setRings) window.addEventListener('resize',opts.setRings);
       cur = {
         cleanup: () => {
+          if(opts.setRings) window.removeEventListener('resize',opts.setRings);
+          if(opts.restoreLens) opts.restoreLens();
           cancelAnimationFrame(raf);
           window.removeEventListener('pointerdown', onPD);
           window.removeEventListener('pointermove', onPM);
           window.removeEventListener('pointerup', onPU);
+          window.removeEventListener('pointercancel', cancelInput);
+          window.removeEventListener('blur', cancelInput);
           window.removeEventListener('keydown', onKD, true);
           window.removeEventListener('keyup', onKU);
           const l = document.getElementById('mgLayer'); if (l) l.remove();
@@ -361,13 +473,16 @@
         const sp = dt * .7;
         if (keys.has('ArrowLeft') || keys.has('KeyA')) yawOff = Math.max(-.5, yawOff - sp);
         if (keys.has('ArrowRight') || keys.has('KeyD')) yawOff = Math.min(.5, yawOff + sp);
-        if (keys.has('ArrowUp') || keys.has('KeyW')) pitchOff = Math.max(-.24, pitchOff + sp * .6);
+        if (keys.has('ArrowUp') || keys.has('KeyW')) pitchOff = Math.min(.24, pitchOff + sp * .6);
         if (keys.has('ArrowDown') || keys.has('KeyS')) pitchOff = Math.max(-.24, Math.min(.24, pitchOff - sp * .6));
         applyFrameCam(yawOff, pitchOff);
         renderer.render(scene, camera);
-        drawGuide(now);
-        const left = Math.max(0, timeLimit - (now - t0) / 1000);
-        barI.style.width = (left / timeLimit * 100).toFixed(1) + '%';
+        if(!cv.hidden)drawGuide(now);
+        const t=elapsed(now);
+        if(used>=maxShots && reviewStart===null)reviewStart=t;
+        const left=Math.max(0,reviewStart===null?timeLimit-t:12-(t-reviewStart));
+        if(reviewStart!==null)rl.textContent='点缩略图选片 · '+Math.ceil(left)+' 秒后保存当前选择';
+        barI.style.width = (left / (reviewStart===null?timeLimit:12) * 100).toFixed(1) + '%';
         if (left <= 0) { if (!best) shoot(); finish(); return; }
         raf = requestAnimationFrame(loop);
       }
@@ -428,8 +543,16 @@
     const d = MG2_DATA[opts.shop] || MG2_DATA.shopH;
     return new Promise(resolve => {
       const root = openShell({ clearBg: false });
+      // 每场采买独立持有自己的遮罩，迟到的回调不可移除下一场。
+      const session={cleanup:()=>root.remove()};
+      cur=session;
+      function settle(result){
+        session.cleanup();
+        if(cur===session)cur=null;
+        resolve(result);
+      }
       const { card, acts } = makeCard(root, {
-        kicker: `MG2 · 拍照补给清单 ${opts.index ? `（第 ${opts.index} / ${opts.total || 3} 站）` : ''}`,
+        kicker: `拍照补给清单 ${opts.index ? `（第 ${opts.index} / ${opts.total || 3} 站）` : ''}`,
         title: `在「${d.shopName}」找这样东西`,
         rule: '读一读澪的线索备忘录，从柜台上 4 件商品里挑出对的那件。选错可以重选，不会卡关。'
       });
@@ -446,7 +569,7 @@
       card.append(mioLine);
 
       let mistakes = 0, hints = 0, done = false;
-      const order = d.items.slice().sort(() => Math.random() - .5);
+      const order = shuffled(d.items);
       const btnMap = new Map();
       for (const it of order) {
         const b = el('button', 'mg-prod');
@@ -458,6 +581,8 @@
       function pick(it, b) {
         if (done) return;
         if (it.id !== 'ok') {
+          if (b.disabled) return;
+          b.disabled=true; b.append(el('span','','已排除'));
           mistakes++;
           b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss');
           mioLine.textContent = mistakes === 1
@@ -471,8 +596,7 @@
         mioLine.textContent = '澪：「对！就是这个！老板，帮我们包起来——」';
         const rank = (mistakes === 0 && hints === 0) ? 'S' : (mistakes <= 1 ? 'A' : 'B');
         setTimeout(() => {
-          const clean = cur && cur.cleanup; if (clean) clean(); cur = null;
-          resolve({ rank, done: true, skipped: false, data: { mistakes, hints, shop: opts.shop, clean: rank === 'S' } });
+          settle({ rank, done: true, skipped: false, data: { mistakes, hints, shop: opts.shop, clean: rank === 'S' } });
         }, RM ? 300 : 950);
       }
       helpButtons(acts, () => {
@@ -481,8 +605,8 @@
         mioLine.textContent = d.hint;
       }, () => {
         if (done) return;
-        done = true; cur.cleanup(); cur = null;
-        resolve({ rank: 'B', done: true, skipped: true, data: { mistakes, hints, shop: opts.shop, clean: false, skipped: true } });
+        done = true;
+        settle({ rank: 'B', done: true, skipped: true, data: { mistakes, hints, shop: opts.shop, clean: false, skipped: true } });
       });
     });
   }
@@ -513,12 +637,12 @@
     return new Promise(resolve => {
       const root = openShell({ clearBg: false });
       const { card, acts } = makeCard(root, {
-        kicker: 'MG3 · 港口直卖所帮忙',
+        kicker: '港口直卖所帮忙',
         title: '替摊主阿叔配三张字条单',
         rule: '先点上方一张顾客字条（也可以先点鱼），再点下方货箱配对。配满 3 单自动交给阿叔过秤，共两轮。点错只会退回，不卡关。'
       });
       const status = el('div', 'mg-status');
-      status.innerHTML = '<span id="mg3Round">第 1 / 2 轮</span><span id="mg3Stat">错配 0 次 · 剩余 90s</span>';
+      status.innerHTML = '<span id="mg3Round">第 1 / 2 轮</span><span id="mg3Stat">错配 0 次 · 剩余 95s</span>';
       card.append(status);
       const bar = el('div', 'mg-bar'); const barI = el('i'); bar.append(barI); card.append(bar);
       const notesBox = el('div', 'mg-notes'); card.append(notesBox);
@@ -529,28 +653,29 @@
       let round = 0, misses = 0, helps = 0, done = false, selNote = null, selItem = null;
       let notes = [], items = [], locked = {};
       const timeTotal = 95;
-      const t0 = performance.now();
+      const elapsed = gameClock();
 
       function setupRound() {
         const slice = NOTES_POOL.slice(round * 3, round * 3 + 3);
         const correctIds = slice.map(n => n.want);
-        const decoys = FISH_POOL.filter(f => !correctIds.includes(f.id)).sort(() => Math.random() - .5).slice(0, 2);
-        items = FISH_POOL.filter(f => correctIds.includes(f.id)).concat(decoys).sort(() => Math.random() - .5);
+        const decoys = shuffled(FISH_POOL.filter(f => !correctIds.includes(f.id))).slice(0, 2);
+        items = shuffled(FISH_POOL.filter(f => correctIds.includes(f.id)).concat(decoys));
         notes = slice; locked = {}; selNote = null; selItem = null;
         render();
       }
 
       function render() {
         notesBox.replaceChildren(); itemsBox.replaceChildren();
-        card.querySelector('#mg3Round').textContent = `第 ${round + 1} / 2 轮`;
+        card.querySelector('#mg3Round').textContent = `第 ${round + 1} / 2 轮 · 已配 ${round*3+Object.keys(locked).length}/6`;
         notes.forEach((n, i) => {
-          const nd = el('div', 'mg-note' + (locked[n.want] ? ' done' : '') + (selNote === i ? ' sel' : ''));
+          const nd = el('button', 'mg-note' + (locked[n.want] ? ' done' : '') + (selNote === i ? ' sel' : ''));
           nd.append(el('div', 'who', n.who + (locked[n.want] ? '' : ' 的字条')));
           nd.append(el('p', '', '「' + n.note + '」'));
           if (locked[n.want]) {
             const f = FISH_POOL.find(x => x.id === locked[n.want]);
             nd.append(el('span', 'got', '✓ ' + f.name));
           }
+          nd.disabled=!!locked[n.want]; nd.ariaPressed=String(selNote===i);
           nd.onclick = () => {
             if (locked[n.want]) return;
             selNote = selNote === i ? null : i;
@@ -561,8 +686,9 @@
         });
         for (const f of items) {
           const used = Object.values(locked).includes(f.id);
-          const cd = el('div', 'mg-fish' + (used ? ' used' : '') + (selItem === f.id ? ' sel' : ''));
+          const cd = el('button', 'mg-fish' + (used ? ' used' : '') + (selItem === f.id ? ' sel' : ''));
           cd.innerHTML = `<div class="em">${f.em}</div><b>${f.name}</b><small>${f.tag}</small>`;
+          cd.disabled=used; cd.ariaPressed=String(selItem===f.id);
           cd.onclick = () => {
             selItem = selItem === f.id ? null : f.id;
             if (selItem !== null && selNote !== null) tryMatch(selNote, selItem);
@@ -610,8 +736,9 @@
 
       helpButtons(acts, () => {
         if (done) return;
+        if(Object.keys(locked).length===notes.length)return;
         helps++;
-        const openIdx = notes.findIndex(n => !locked[n.want]);
+        const openIdx = selNote ?? notes.findIndex(n => !locked[n.want]);
         if (openIdx >= 0) {
           const n = notes[openIdx];
           locked[n.want] = n.want; selNote = null; selItem = null;
@@ -630,7 +757,7 @@
       cur = { cleanup: () => { cancelAnimationFrame(raf); const l = document.getElementById('mgLayer'); if (l) l.remove(); } };
       function tick(now) {
         if (done) return;
-        const left = Math.max(0, timeTotal - (now - t0) / 1000);
+        const left = Math.max(0, timeTotal - elapsed(now));
         card.querySelector('#mg3Stat').textContent = `错配 ${misses} 次 · 剩余 ${Math.ceil(left)}s`;
         barI.style.width = (left / timeTotal * 100).toFixed(1) + '%';
         if (left <= 0) {
@@ -652,14 +779,14 @@
       const root = openShell({ clearBg: true });
       const dim = root.querySelector('.mg-dim'); dim.classList.add('mg-clear');
       const { card } = makeCard(root, {
-        kicker: 'MG4 · 夏日祭摊位',
+        kicker: '夏日祭摊位',
         title: '纸网捞水球',
-        rule: '移动鼠标/手指（或方向键）把纸网挪到水球上方，按住左键/屏幕下潜蓄力，松手捞起。蓄力条在绿色区间时最稳！35 秒内捞到 4 个就是 S。'
+        rule: '拖动或用方向键瞄准，按住屏幕或空格，看到「松手」就捞。36 秒内独立捞到 4 个得 S。'
       });
       card.style.top = '12px'; card.style.transform = 'translateX(-50%)';
       card.style.width = 'min(560px,94vw)'; card.style.padding = '12px 18px';
-      const wrap = el('div');
-      wrap.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding-top:125px';
+      root.classList.add('pond');
+      const wrap = el('div','mg-basin');
       const cv = document.createElement('canvas');
       cv.width = 760; cv.height = 500;
       cv.style.cssText = 'position:relative;left:auto;top:auto;width:min(700px,94vw);height:auto;aspect-ratio:760/500;pointer-events:auto;touch-action:none;border-radius:22px;box-shadow:0 20px 50px #0007;cursor:crosshair';
@@ -667,7 +794,7 @@
       const ctx = cv.getContext('2d');
       const bar = el('div', 'mg-bar'); const barI = el('i'); bar.append(barI); card.append(bar);
       const status = el('div', 'mg-status');
-      status.innerHTML = '<span id="mg4Cnt">已捞 0 个</span><span id="mg4Net">纸网完好度 100%</span><span id="mg4Time">35s</span>';
+      status.innerHTML = '<span id="mg4Cnt">已捞 0 个</span><span id="mg4Net">纸网完好度 100%</span><span id="mg4Time">36s</span>';
       card.append(status);
       const mioLine = el('div', 'mg-mio', '澪在摊位边给你加油：「轻一点！纸网湿了最容易破——看准颜色再下手！」');
       card.append(mioLine);
@@ -687,25 +814,47 @@
       }
       let net = { x: B.x + B.w / 2, y: B.y + B.h / 2, down: false, charge: 0, downAt: 0 };
       let caught = [], netHp = 100, helps = 0, spareUsed = false, done = false;
-      const timeLimit = 36, t0 = performance.now();
+      const timeLimit = 36, elapsed = gameClock();
       const keys = new Set();
 
       function toLocal(cx, cy) {
         const r = cv.getBoundingClientRect();
         return { x: (cx - r.left) * (cv.width / r.width), y: (cy - r.top) * (cv.height / r.height) };
       }
-      function onPM(e) { const p = toLocal(e.clientX, e.clientY); net.x = p.x; net.y = p.y; }
-      function onPD(e) { if (e.target !== cv) return; e.preventDefault(); const p = toLocal(e.clientX, e.clientY); net.x = p.x; net.y = p.y; net.down = true; net.charge = 0; net.downAt = performance.now(); }
-      function onPU() { if (net.down) scoop(); net.down = false; }
+      let pointer=null;
+      function onPM(e) {
+        if(pointer!==null ? e.pointerId!==pointer : e.target!==cv)return;
+        const p=toLocal(e.clientX,e.clientY);net.x=p.x;net.y=p.y;
+      }
+      function onPD(e) {
+        if(done || e.target!==cv || net.down || e.button!==0)return;
+        e.preventDefault();pointer=e.pointerId;cv.setPointerCapture?.(pointer);onPM(e);
+        net.down=true;net.charge=0;net.downAt=performance.now();
+      }
+      function onPU(e) {
+        if(pointer!==e.pointerId)return;
+        onPM(e);scoop();net.down=false;pointer=null;
+      }
+      function cancelInput(){pointer=null;net.down=false;keys.clear()}
+      function nearest(){
+        let hit=null,dist=Infinity;
+        for(const b of balls){
+          const d=Math.hypot(b.x-net.x,(b.drawY??b.y)-net.y);
+          if(d<b.r+26 && d<dist){hit=b;dist=d}
+        }
+        return hit;
+      }
       function onKD(e) {
         if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) { e.stopPropagation(); e.preventDefault(); }
-        if (e.code === 'Space' && !e.repeat) { net.down = true; net.charge = 0; net.downAt = performance.now(); }
+        if (e.code === 'Space' && !e.repeat && !net.down) { net.down = true; net.charge = 0; net.downAt = performance.now(); }
         keys.add(e.code);
       }
-      function onKU(e) { if (e.code === 'Space') { if (net.down) scoop(); net.down = false; } keys.delete(e.code); }
+      function onKU(e) { if (e.code === 'Space' && pointer===null) { if (net.down) scoop(); net.down = false; } keys.delete(e.code); }
       window.addEventListener('pointermove', onPM);
       window.addEventListener('pointerdown', onPD);
       window.addEventListener('pointerup', onPU);
+      window.addEventListener('pointercancel', cancelInput);
+      window.addEventListener('blur', cancelInput);
       window.addEventListener('keydown', onKD, true);
       window.addEventListener('keyup', onKU);
 
@@ -718,11 +867,7 @@
           netHp = Math.max(10, netHp - 6);
           return;
         }
-        let bestB = null, bd = 1e9;
-        for (const b of balls) {
-          const d = Math.hypot(b.x - net.x, b.y - net.y);
-          if (d < b.r + 26 && d < bd) { bd = d; bestB = b; }
-        }
+        const bestB=nearest();
         if (bestB) {
           caught.push(bestB);
           balls.splice(balls.indexOf(bestB), 1);
@@ -774,13 +919,16 @@
           window.removeEventListener('pointermove', onPM);
           window.removeEventListener('pointerdown', onPD);
           window.removeEventListener('pointerup', onPU);
+          window.removeEventListener('pointercancel', cancelInput);
+          window.removeEventListener('blur', cancelInput);
           window.removeEventListener('keydown', onKD, true);
           window.removeEventListener('keyup', onKU);
           const l = document.getElementById('mgLayer'); if (l) l.remove();
         }
       };
       function draw(now) {
-        const dt = Math.min(.5, (now - last) / 1000); last = now;
+        if(done)return;
+        const dt = Math.min(.05, (now - last) / 1000); last = now;
         ctx.clearRect(0, 0, cv.width, cv.height);
         // night stall backdrop
         const bg = ctx.createLinearGradient(0, 0, 0, cv.height);
@@ -810,7 +958,7 @@
           if (b.x > B.x + B.w - b.r) { b.x = B.x + B.w - b.r; b.vx = -Math.abs(b.vx); }
           if (b.y < B.y + b.r) { b.y = B.y + b.r; b.vy = Math.abs(b.vy); }
           if (b.y > B.y + B.h - b.r) { b.y = B.y + B.h - b.r; b.vy = -Math.abs(b.vy); }
-          const by = b.y + Math.sin(now / 420 + b.ph) * 4;
+          const by = b.drawY = b.y + Math.sin(now / 420 + b.ph) * 4;
           ctx.fillStyle = 'rgba(10,45,70,.25)'; ctx.beginPath(); ctx.ellipse(b.x + 4, by + 6, b.r, b.r * .55, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, by, b.r, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(b.x - b.r * .35, by - b.r * .35, b.r * .24, 0, Math.PI * 2); ctx.fill();
@@ -826,8 +974,13 @@
         if (keys.has('ArrowDown')) net.y += 260 * dt;
         net.x = Math.max(B.x - 20, Math.min(B.x + B.w + 20, net.x));
         net.y = Math.max(B.y - 20, Math.min(B.y + B.h + 20, net.y));
-        const sink = net.down ? Math.min(1, net.charge) * 10 : 0;
-        ctx.save(); ctx.translate(net.x, net.y + sink);
+        const hit=nearest();
+
+        if(hit){
+          ctx.strokeStyle='#ffedaa';ctx.lineWidth=3;ctx.beginPath();
+          ctx.arc(hit.x,hit.drawY,hit.r+6,0,Math.PI*2);ctx.stroke();
+        }
+        ctx.save(); ctx.translate(net.x, net.y);
         ctx.rotate(-.35);
         // handle
         ctx.strokeStyle = '#8b5a32'; ctx.lineWidth = 8; ctx.lineCap = 'round';
@@ -840,17 +993,20 @@
         ctx.restore();
         // charge meter near cursor
         if (net.down) {
-          ctx.fillStyle = '#10293dd0'; ctx.fillRect(net.x - 34, net.y - 54, 68, 9);
-          ctx.fillStyle = net.charge >= .28 && net.charge <= 1 ? '#4be0a4' : '#e06452';
-          ctx.fillRect(net.x - 33, net.y - 53, Math.min(1, net.charge) * 66, 7);
+          const x=net.x,y=net.y-68;
+          ctx.fillStyle='#102f42ed';ctx.fillRect(x-66,y-35,132,54);
+          ctx.fillStyle='#5edfb4';ctx.fillRect(x-31,y+1,70,10);
+          ctx.fillStyle='#fff6dc';ctx.fillRect(x-58+net.charge*100,y-3,5,18);
+          ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+          ctx.fillText(!hit?'对准水球':net.charge<.28?'按住蓄力':net.charge<=1?'松手！':'提网',x,y-10);
         }
 
-        const left = Math.max(0, timeLimit - (now - t0) / 1000);
+        const left = Math.max(0, timeLimit - elapsed(now));
         barI.style.width = (left / timeLimit * 100).toFixed(1) + '%';
         status.querySelector('#mg4Cnt').textContent = `已捞 ${caught.length} 个`;
         status.querySelector('#mg4Net').textContent = `纸网完好度 ${Math.round(netHp)}%`;
         status.querySelector('#mg4Time').textContent = `${Math.ceil(left)}s`;
-        if (left <= 0) { finish(); return; }
+        if (left <= 0 || !balls.length) { finish(); return; }
         raf = requestAnimationFrame(draw);
       }
       raf = requestAnimationFrame(draw);

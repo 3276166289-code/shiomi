@@ -13,7 +13,7 @@ const STAGE_SCENE_SHOT = {
   cafe:    { a: .20, p: .04, z: .48, px: -2.74, pz: 2.24,  ty: 1.04, ox: .36 },
   cake:    { a: .22, p: .04, z: .48, px: -.68,  pz: .74,   ty: 1.04, ox: .36 },
   books:   { a: .30, p: .04, z: .48, px: -1.2,  pz: -1.73, ty: 1.04, ox: .36 },
-  cinema:  { a: .18, p: .04, z: .48, px: 2.54,  pz: .33,   ty: 1.04, ox: .36 },
+  cinema:  { a: .36, p: .04, z: .48, px: 4.15,  pz: -2.40, ty: 1.04, ox: -.32 },
   diner:   { a: .28, p: .04, z: .50, px: -1.06, pz: -.58,  ty: 1.04, ox: .36 },
   market:  { a: .25, p: .04, z: .48, px: -1.07, pz: .76,   ty: 1.04, ox: .36 },
   aqua:    { a: .08, p: .03, z: .50, px: 0,     pz: -2.86, ty: 1.04, ox: .36 },
@@ -26,7 +26,53 @@ const STAGE_SCENE_SHOT = {
 };
 
 function indBaseY(key) { return key === 'light' ? .54 : UP; }
-function indFloorY(key) { return (key === 'station' ? UP + deck : key === 'light' ? .54 : UP) + .036; }
+function indFloorY(key){
+ const h=scene.getObjectByName('interior:'+key);
+ return (key==='station'?UP+deck:indBaseY(key))+(h?.userData.blocks ? .032 : .028);
+}
+// 统一为店铺局部坐标。大件家具用原始占地，散件从几何包围盒补齐。
+const furnishings=new Map();
+function roomSolids(lot){
+ if(furnishings.has(lot.key))return furnishings.get(lot.key);
+ const g=scene.getObjectByName('lot:'+lot.key),h=g?.getObjectByName('interior:'+lot.key),boxes=[];
+ if(!h)return boxes;
+ g.updateWorldMatrix(true,true);
+ const inv=g.matrixWorld.clone().invert(),floor=indFloorY(lot.key)-g.position.y;
+ for(const [x,z,w,d] of h.userData.blocks||[]){
+  const u=h.scale.x;
+  boxes.push([(x-w)*u,(x+w)*u,(z-d)*u,(z+d)*u,0,.14]);
+ }
+ h.traverse(o=>{
+  if(!o.isMesh||!o.visible)return;
+  if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+  const {min:l,max:r}=o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
+  if(r.y-floor<.018||l.y-floor>.53||((r.x-l.x)>lot.w*.9&&(r.z-l.z)>lot.d*.9))return;
+  boxes.push([l.x,r.x,l.z,r.z,l.y-floor,r.y-floor]);
+ });
+ furnishings.set(lot.key,boxes);return boxes;
+}
+function freeInRoom(boxes,x,z,r=.071,y0=.018,y1=.36){
+ return !boxes.some(b=>b[5]>y0&&b[4]<y1&&x>b[0]-r&&x<b[1]+r&&z>b[2]-r&&z<b[3]+r);
+}
+function findRoomSpot(lot,x,z,dx=0,dz=0){
+ const boxes=roomSolids(lot),w=lot.w/2-.104,d=lot.d/2-.104;
+ const valid=(a,b)=>{
+  if(Math.abs(a)>w||Math.abs(b)>d||Math.abs(a+dx)>w+.03||Math.abs(b+dz)>d+.03||!freeInRoom(boxes,a,b))return false;
+  if(dx||dz)for(let i=1;i<=14;i++){
+   if(!freeInRoom(boxes,a+dx*i/14,b+dz*i/14,.025,.20,.32))return false;
+  }
+  return true;
+ };
+ if(valid(x,z))return [x,z];
+ for(let step=1;step<100;step++){
+  const radius=.035*step,parts=Math.ceil(radius*170);
+  for(let k=0;k<parts;k++){
+   const angle=k*2*Math.PI/parts,a=x+radius*Math.cos(angle),b=z+radius*Math.sin(angle);
+   if(valid(a,b))return [a,b];
+  }
+ }
+ return null;
+}
 function indScale(key) {
   const g = scene.getObjectByName('lot:' + key), h = g && g.getObjectByName('interior:' + key);
   if (!h) return 1;
@@ -52,52 +98,181 @@ function enterRoom(key, door) {
   const lot = lots.find(l => l.key === key);
   if (!lot) return false;
   const sc = indScale(key);
-  const hw = Math.max(.2, lot.w * sc / 2 - .06);
-  const hzF = Math.max(.16, lot.d * sc / 2 - .085);
-  const hzB = -Math.max(.16, lot.d * sc / 2 - .06);
+  const hw = Math.max(.2, lot.w / 2 - .10);
+  const hzF = Math.max(.16, lot.d / 2 - .11);
+  const hzB = -Math.max(.16, lot.d / 2 - .10);
   let [lx, lz] = indLocal(lot, lot.door[0], lot.door[1]);
-  lx *= sc;
+  lx *= .45;
   const mid = (hzB + hzF) / 2;
   lz = Math.max(hzB + .22, Math.min(hzF - .22, mid + .04));   // 站到房间中部，身后留出取景空间
   lx = Math.max(-hw + .14, Math.min(hw - .14, lx));
+  const stair=scene.getObjectByName('lot:'+key)?.userData.upper;
+  if(key==='cinema'){lx=.065;lz=.86}
+  // Spawn beside the entrance with a clear lateral path to the first tread.
+  const spawn=stair?findRoomSpot(lot,stair.balcony||key==='school'?stair.x+.34:0,hzF-.008):findRoomSpot(lot,lx,lz);
+  if(!spawn)return false;
+  [lx,lz]=spawn;
   walk.in = {
+    doorUntil:performance.now()+720,
+    project:key==='cinema'?scene.getObjectByName('interior:cinema').userData.project:null,
+    filmStart:performance.now(),
+    boxes:roomSolids(lot), lower:roomSolids(lot),
+    stair,level:0,
     key, lot, sc, hw, hzB, hzF, lx, lz,
     floorY: indFloorY(key), baseY: indBaseY(key),
     theta: lot.rot || 0, phi: 1.17,
-    dist: Math.max(.42, Math.min(.85, lot.d * sc * .42)),
+    dist: Math.max(.42, Math.min(.85, lot.d * .42)), near:camera.near, fov:camera.fov,
     out: { x: walk.x, y: walk.y }
   };
   /* 注意：不改 walk.x / walk.y —— 出门后仍站在进门前的位置（与旧版一致） */
-  walk.speed = 0; walk.target = null;
-  mio.rotation.y = -(lot.rot || 0);           // 面朝室内（lot 局部 -z）
+  walk.motion={};walk.speed = 0; walk.target = null;
+  camera.near=.012; camera.fov=54; camera.updateProjectionMatrix();
+  camGoal=null; drag=null;
+  mio.rotation.y = Math.PI+(lot.rot || 0);           // 面朝室内（lot 局部 -z）
   mioShadow.visible = true;
   return true;
 }
 function leaveRoom() {
   const r = walk.in;
   if (!r) return;
+  if(r.stair){$('#upperLook').hidden=true;walk.tread=null;if(playing==='Climb')play('Idle')}
   walk.in = null;
+  walk.x=r.out.x; walk.y=r.out.y;
+  camera.near=r.near; camera.fov=r.fov; camera.updateProjectionMatrix();
+  drag=null; mio.visible=mioShadow.visible=true;
+  if(playing==='Walk')play('Idle');
   walk.keys.clear();
 }
 
+// Velocity is in map units/s. Filter in world space so turning never snaps the stride.
+function stride(state,dt,yaw,f,r,speed){
+  const x=speed*(r*Math.cos(yaw)-f*Math.sin(yaw)), y=speed*(f*Math.cos(yaw)+r*Math.sin(yaw));
+  const v=state.velocity??={x:0,y:0};
+  const rate=!(f||r)?32:v.x*x+v.y*y<0?32:26;
+  const a=1-Math.exp(-rate*dt);
+  v.x+=(x-v.x)*a; v.y+=(y-v.y)*a;
+  if(!(f||r)&&Math.hypot(v.x,v.y)<.012)v.x=v.y=0;
+  return [v.x*dt,v.y*dt];
+}
+function easeView(state,dt,axis){
+  const k=1-Math.exp(-24*dt);
+  state.turn=(state.turn||0)*(1-k)+axis*2.12*k;
+  const take=key=>{const total=state[key]||0;state[key]=total*(1-k);return total*k};
+  return [state.turn*dt+take('panX'),take('panY'),Math.exp(take('zoom'))];
+}
+// Local +z points to the street. The stair can only be entered from its landings.
+function storeyFree(r,x,z){
+  const a=r.stair;
+  if(!a)return freeInRoom(r.boxes,x,z);
+  const balcony=r.level&&a.balcony;
+  if(balcony&&z>r.hzF){
+    if(z<balcony.edge+.081)return Math.abs(x-balcony.center)<balcony.half-.055;
+    return Math.abs(x)<.253;
+  }
+  const edge=a.x+a.width/2, inLane=x<edge;
+  if(z<a.start+.066&&z>a.end-.066&&Math.abs(x-edge)<.074)return false;
+  if(inLane){
+    if(!r.level&&z<a.end && !r.onSteps)return false;
+    if(r.level&&z>a.end && !r.onSteps && r.lx>=edge)return false;
+    if(r.level&&!r.onSteps&&z>a.start-.02)return false;
+    if(z<a.start&&z>a.end)return Math.abs(x-a.x)<a.width/2-.059;
+    if(z<=a.end)return r.level===1||r.onSteps;
+    return !r.level||r.onSteps;
+  }
+  if(r.onSteps)return false;
+  if(!r.level&&Math.hypot(x-a.sign[0],z-a.sign[1])<.078)return false;
+  return freeInRoom(r.boxes,x,z);
+}
+function toggleUpperLook(){
+  const r=walk.in;if(!r?.level||r.onSteps)return;
+  r.look=!r.look;
+  if(r.look)r.savedView=[r.theta,r.phi];
+  else if(r.savedView)[r.theta,r.phi]=r.savedView;
+  r.aim=r.look?Math.atan2(Math.sin(Math.PI+r.lot.rot-r.theta),Math.cos(Math.PI+r.lot.rot-r.theta)):0;
+  $('#upperLook').textContent=r.look?'回到背后　V':'窗边视角　V';
+}
+function updateStorey(r,dt,dz){
+  const a=r.stair,edge=a.x+a.width/2;
+  const phase=(a.start-r.lz)/(a.start-a.end)*a.count;
+  r.onSteps=r.lx<edge && phase>0&&phase<a.count;
+  if(r.onSteps){
+    r.look=false;r.aim=0;r.phi=Math.min(1.65,Math.max(.82,r.phi));
+    const n=Math.floor(phase),f=phase-n;
+    const level=n+THREE.MathUtils.smoothstep(f,.04,.86);
+    r.floorY=r.baseY+a.base+(a.top-a.base)*level/a.count;
+    r.direction=Math.abs(dz)>1e-6?Math.sign(-dz):(r.direction||1);
+    walk.tread={phase,dir:r.direction,run:(a.start-a.end)/a.count,rise:(a.top-a.base)/a.count,level,count:a.count};
+    if(playing!=='Climb')play('Climb');
+  }else{
+    if(r.lx<edge)r.level=+(phase>=a.count);
+    r.floorY=r.baseY+(r.level?a.top:a.base);
+    r.boxes=r.level?a.boxes:r.lower;
+    walk.tread=null;
+    if(playing==='Climb')play('Idle');
+  }
+  const status=r.onSteps?'steps':r.level?'upper':'lower';
+  if(r.status!==status){
+    r.status=status;
+    const b=$('#upperLook');b.hidden=status!=='upper';b.onclick=toggleUpperLook;b.textContent='窗边视角　V';
+    if(typeof displayShopAction==='function')displayShopAction(status==='lower'?r.key:null);
+    $('#walkHelp').textContent=r.onSteps?'沿楼梯行走 · 松键停步':r.level?(a.terrace?'穿过后门到露台 · V 平视 · 原路下楼':a.balcony?'沿后墙右转 · 从左侧推拉门上阳台 · V 平视':'出楼梯右转到窗边 · V 平视 · 原路下楼'):'A 向左到木梯 · W 上二楼 · F 互动';
+  }
+  const label=r.onSteps?'木梯 · '+Math.min(a.count,Math.floor(phase)+1)+' / '+a.count:r.level?'2F · '+a.title:'1F · 左侧木梯通往二楼';
+  if($('#place').textContent!==label)$('#place').textContent=label;
+  if(r.aim){
+    const turn=r.aim*(1-Math.exp(-10*dt));r.theta+=turn;r.aim-=turn;
+    r.phi+=(1.31-r.phi)*(1-Math.exp(-10*dt));
+    if(Math.abs(r.aim)<.004)r.aim=0;
+  }
+}
 function stepIndoor(t) {
   const r = walk.in;
   if (!r) return;
-  const dt = Math.max(0, Math.min(.05, (t - walk.last) / 1000)); walk.last = t;
-  if ($('dialog[open]')) { walk.keys.clear(); return; }
+  const dt = Math.max(0, Math.min(.1, (t - walk.last) / 1000)); walk.last = t;
+  if ($('dialog[open]')) { walk.keys.clear(); r.velocity=null;r.turn=0;return; }
+  if(r.project){
+    const reel=explore.cards?.cinema??0;
+    r.project(reel,(t-r.filmStart)*.001);
+    const hall=r.lz<.38;
+    if(hall!==r.hall){
+      r.hall=hall;displayShopAction('cinema');
+      $('#place').textContent=hall?'潮见电影院 · 01 厅':'潮见电影院 · 前厅';
+      $('#walkHelp').textContent=hall?'F 入座 / 起身 · R 出门':'F 前台选片 · 从右侧检票口进入 01 厅';
+    }
+    if(r.watching){
+      mio.visible=mioShadow.visible=false;
+      const fov=Math.max(43,Math.min(112,360/Math.PI*Math.atan(.66/camera.aspect)));
+      if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
+      camera.position.copy(indWorld(r.lot,0,.529,.206));
+      camera.lookAt(indWorld(r.lot,0,.433,-1.074));
+      camera.updateMatrixWorld();return;
+    }
+  }
   const down = (...c) => +c.some(k => walk.keys.has(k));
-  r.theta += dt * 1.9 * (down('KeyQ', 'ArrowLeft') - down('KeyE', 'ArrowRight'));
+  const [yaw,pitch,zoom]=easeView(r,dt,down('KeyQ','ArrowLeft')-down('KeyE','ArrowRight'));
+  r.theta+=yaw;r.phi=Math.max(r.look?.39:.82,Math.min(r.look?2.25:1.65,r.phi+pitch));r.dist=Math.max(.27,Math.min(1.1,r.dist*zoom));
   let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + (typeof joy !== 'undefined' ? joy.y : 0);
   let rr = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + (typeof joy !== 'undefined' ? joy.x : 0);
   const jm = Math.hypot(f, rr); if (jm < .12) f = rr = 0; else if (jm > 1) { f /= jm; rr /= jm; }
-  const k = dt * (down('ShiftLeft', 'ShiftRight') ? .32 : .18);
-  const dxm = k * (rr * Math.cos(r.theta) - f * Math.sin(r.theta));
-  const dym = k * (f * Math.cos(r.theta) + rr * Math.sin(r.theta));
+  const [dxm,dym]=stride(r,dt,r.theta,f,rr,r.onSteps?.113:(down('ShiftLeft','ShiftRight')?.49:.28));
   const lot = r.lot, c = Math.cos(lot.rot || 0), s = Math.sin(lot.rot || 0);
   const dlx = dxm * c + dym * s, dlz = dxm * s - dym * c;
   const ox = r.lx, oz = r.lz;
-  r.lx = Math.max(-r.hw, Math.min(r.hw, r.lx + dlx));
-  r.lz = Math.max(r.hzB, Math.min(r.hzF, r.lz + dlz));
+  const left=r.stair?r.stair.x-.068:-r.hw;
+  r.lx = Math.max(left, Math.min(r.hw, r.lx + dlx));
+  if(!storeyFree(r,r.lx,oz))r.lx=ox;
+  const deck=r.level&&r.stair?.terrace;
+  const inDoor=deck&&Math.abs(r.lx-(deck.entry[0]-lot.x))<.082;
+  if(deck&&oz<r.hzB&&!inDoor)r.lx=ox;
+  r.lz = Math.max(inDoor||oz<r.hzB?-lot.d/2-.046:r.hzB, Math.min(r.level&&r.stair.balcony?r.stair.balcony.limit:r.hzF, r.lz + dlz));
+  if(!storeyFree(r,r.lx,r.lz))r.lz=oz;
+  if(deck&&r.lz<=-lot.d/2+.006){
+    r.out={x:lot.x+r.lx,y:deck.entry[1]+.122};
+    walk.floor=1;walk.deckBounds=deck.bounds;walk.deckTable=deck.table;
+    theta=r.theta;phi=r.phi;walk.gy=undefined;walk.motion={};
+    leaveShop();return;
+  }
+  if(r.stair)updateStorey(r,dt,r.lz-oz);
   const mvx = r.lx - ox, mvz = r.lz - oz;
   const moved = Math.hypot(mvx, mvz);
   const [mx, my] = indMap(lot, r.lx, r.lz);
@@ -106,9 +281,9 @@ function stepIndoor(t) {
   mioShadow.position.set(w.x, r.floorY + .006, w.z);
   if (moved > 1e-5) {
     const dxm2 = mvx * c + mvz * s, dym2 = mvx * s - mvz * c;   // 局部位移 → 地图位移
-    const ang = Math.atan2(dxm2, dym2);
+    const ang = r.onSteps?lot.rot+(r.direction>0?Math.PI:0):Math.atan2(dxm2, -dym2);
     let turn = ang - mio.rotation.y; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
-    mio.rotation.y += turn * Math.min(1, dt * 14);
+    mio.rotation.y += turn * (1-Math.exp(-17*dt));
     if (playing !== 'Walk' && playing !== 'Climb') play('Walk');
     walk.phase = (walk.phase || 0) + moved * (typeof walkRate === 'function' ? walkRate() : 65);
   } else if (playing === 'Walk') play('Idle');
@@ -116,19 +291,91 @@ function stepIndoor(t) {
   const sp = Math.sin(r.phi), cp = Math.cos(r.phi);
   const wx = sp * Math.sin(r.theta) * r.dist, wz = sp * Math.cos(r.theta) * r.dist, wy = cp * r.dist;
   const offx = wx * c - wz * s, offz = wx * s + wz * c, offy = wy;
+  const balcony=r.level&&r.stair.balcony;
+  const frontLimit=balcony&&r.lz>r.hzF?balcony.limit:r.hzF;
+  if(r.look){
+    mio.visible=mioShadow.visible=false;
+    // Shift the eye with the head. Limit the lean at the actual window recess.
+    const eye=r.floorY+.297,lean=.044;
+    const eyeX=THREE.MathUtils.clamp(r.lx-lean*Math.sin(r.theta-lot.rot),-r.hw,r.hw+.027);
+    const eyeZ=THREE.MathUtils.clamp(r.lz-lean*Math.cos(r.theta-lot.rot),r.hzB-.026,frontLimit+.03);
+    camera.position.copy(indWorld(lot,eyeX,eye-r.baseY,eyeZ));
+    camera.lookAt(camera.position.x-wx,eye-wy,camera.position.z-wz);
+    camera.updateMatrixWorld();return;
+  }
   const ceilLy = (r.floorY - r.baseY) + Math.max(.34, .56 * Math.min(1, r.sc) - .03);
   const y0 = (r.floorY - r.baseY) + .17;
   let tt = 1;
   const lim = (o, lo, hi, v) => { if (o > 1e-6) tt = Math.min(tt, (hi - v) / o); else if (o < -1e-6) tt = Math.min(tt, (lo - v) / o); };
   lim(offx, -r.hw + .06, r.hw - .06, r.lx);
-  lim(offz, r.hzB + .06, r.hzF - .04, r.lz);
+  lim(offz, r.hzB + .06, frontLimit - .04, r.lz);
   lim(offy, (r.floorY - r.baseY) + .11, ceilLy, y0);
-  tt = Math.max(.28, tt);
+  tt = Math.max(0, tt);
+  // Keep the boom in the flight opening, away from the slab and upper balustrade.
+  if(r.stair){
+    const a=r.stair,edge=a.x+a.width/2;
+    if(r.onSteps){
+      lim(offx,a.x-a.width/2+.023,edge-.024,r.lx);
+      lim(offy,a.base+.11,a.top+.536,y0);
+      if(offz<0)tt=Math.min(tt,.128/-offz);
+      if(offz>0&&y0+offy*tt>a.top-.06)tt=Math.min(tt,Math.max(0,(a.start-.028-r.lz)/offz));
+    }else if(r.lx>=edge&&offx<0&&r.lz>a.end-.06&&r.lz<a.start+.06)
+      tt=Math.min(tt,(r.lx-edge-.025)/-offx);
+    tt=Math.max(0,tt);
+  }
+  // 从肩部到相机逐段检查柜台、隔断和书架。
+  for(let i=1;i<=24;i++){
+    const f=tt*i/24, y=.23+(.17+offy*tt-.23)*i/24;
+    if(r.stair&&!r.onSteps){
+      const a=r.stair,x=r.lx+offx*f,z=r.lz+offz*f,edge=a.x+a.width/2;
+      if(Math.abs(z)<a.start+.022&&((Math.abs(x-edge)<.028&&(!r.level||y<.24))||
+        (x<edge&&!r.level&&y<(a.start-z)/(a.start-a.end)*(a.top-a.base)+.04))){
+        tt=tt*(i-1)/24;break;
+      }
+    }
+    if(!r.onSteps&&!freeInRoom(r.boxes,r.lx+offx*f,r.lz+offz*f,.024,y-.022,y+.022)){
+      tt=tt*(i-1)/24;break;
+    }
+  }
+  // 靠墙自动切换为人物视角，避免相机穿墙或被后脑挡满。
+  r.arm=Math.min(tt*r.dist,(r.arm??r.dist)+dt*1.55);
+  tt=r.arm/r.dist;
+  const close = r.close = r.arm < (r.close?.245:.205);
+  mio.visible = !close; mioShadow.visible = !close;
+  if(close){
+    camera.position.set(w.x,r.floorY+.293,w.z);
+    camera.lookAt(w.x-wx,r.floorY+.293-wy,w.z-wz);
+    camera.updateMatrixWorld();
+    return;
+  }
   const cpw = indWorld(lot, r.lx + offx * tt, y0 + offy * tt, r.lz + offz * tt);
   camera.position.copy(cpw);
   camera.lookAt(w.x, r.floorY + .23, w.z);
   camera.updateMatrixWorld();
 }
+
+// 在模板的室外相机处理器之前消费室内指针事件。
+canvas.addEventListener('pointerdown',e=>{
+  if(!walk.in)return;
+  e.stopImmediatePropagation(); canvas.setPointerCapture(e.pointerId);
+  walk.in.pointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+},true);
+canvas.addEventListener('pointermove',e=>{
+  const r=walk.in,p=r?.pointer;
+  if(!p||p.id!==e.pointerId)return;
+  e.stopImmediatePropagation();
+  r.aim=0; r.panX=(r.panX||0)-(e.clientX-p.x)*.005;
+  r.panY=(r.panY||0)-(e.clientY-p.y)*.005;
+  p.x=e.clientX;p.y=e.clientY;
+},true);
+for(const ev of ['lostpointercapture','pointercancel','pointerup'])canvas.addEventListener(ev,e=>{
+  if(walk.in?.pointer?.id===e.pointerId)walk.in.pointer=null;
+},true);
+canvas.addEventListener('wheel',e=>{
+  if(!walk.in)return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  walk.in.zoom=(walk.in.zoom||0)+e.deltaY*.0011;
+},{capture:true,passive:false});
 
 stepWalk = function (t) {
   if (walk.inside && walk.in) { stepIndoor(t); return; }
@@ -139,30 +386,34 @@ stepWalk = function (t) {
 function stageScenePlace(r) {
   const lot = lots.find(l => l.key === r);
   if (!lot || !mio) return false;
+  if(r==='cinema')scene.getObjectByName('interior:cinema').userData.project(key==='t4_in'?-1:-2,0);
   const S = Object.assign({ m: 1, a: .2, p: .04, z: .48, px: 0, pz: 0, ty: 1.04, ox: .36 }, STAGE_SCENE_SHOT[r] || {});
   const ry = S.ry === undefined ? S.a + .14 : S.ry;
   const sc = indScale(r), U = UNIT * sc, rot = lot.rot || 0, c = Math.cos(rot), s = Math.sin(rot);
-  const baseY = indBaseY(r), lift = .032;
+  const baseY = indFloorY(r), lift = 0;
   const W = (xm, ym, zm) => new THREE.Vector3(
     X(lot.x) + (xm * U) * c + (zm * U) * s,
     baseY + lift + ym * U,
     Z(lot.y) - (xm * U) * s + (zm * U) * c
   );
-  /* 关掉舞台之前残留的舞台位姿 */
-  const mp = W(S.px, 0.004, S.pz);
-  mio.position.copy(mp); mio.rotation.y = rot + ry; mio.visible = true;
-  mioShadow.position.set(mp.x, mp.y + .003, mp.z); mioShadow.visible = true;
+  // 机位以米表示，lot.w/d 已是世界单位。保持相机和人物相对位置一起平移。
   const aspect = Math.max(.4, innerWidth / innerHeight);
-  const l = 4.06 * S.z * Math.max(1, .7 / aspect) * .86;
-  const dx = Math.sin(S.a) * Math.cos(S.p), dz = Math.cos(S.a) * Math.cos(S.p), dy = Math.sin(S.p);
-  const tx = S.px + S.ox * Math.cos(S.a), tz = S.pz - S.ox * Math.sin(S.a), ty = S.ty;
-  let cx = (tx + dx * l) * sc, cy = ty * sc + dy * l * sc, cz = (tz + dz * l) * sc;
-  const hw = lot.w * sc / 2 - .06, hd = lot.d * sc / 2 - .06;
-  cx = Math.max(-hw, Math.min(hw, cx)); cz = Math.max(-hd + .02, Math.min(hd - .04, cz));
-  cy = Math.max(.12, Math.min(2.75, cy));
-  camera.fov = 39; camera.updateProjectionMatrix();
-  camera.position.copy(W(cx, cy, cz));
-  camera.lookAt(W(tx, ty, tz));
+  const l = Math.max(2.12,4.35*S.z)/sc;
+  const dx = Math.sin(S.a)*Math.cos(S.p), dz = Math.cos(S.a)*Math.cos(S.p);
+  const ox = S.ox*Math.min(1,aspect)/sc, ty=(S.ty+.105)/sc;
+  const ax=ox*Math.cos(S.a), az=-ox*Math.sin(S.a);
+  const hw=(lot.w*.5-.07)/U, hd=(lot.d*.5-.07)/U;
+  const fit=(pos,offset,limit)=>Math.max(-limit-Math.min(0,offset),Math.min(limit-Math.max(0,offset),pos));
+  const x=fit(S.px,ax+dx*l,hw)*U,z=fit(S.pz,az+dz*l,hd)*U;
+  const spot=findRoomSpot(lot,x,z,(ax+dx*l)*U,(az+dz*l)*U)||findRoomSpot(lot,x,z);
+  if(!spot)return false;
+  const px=spot[0]/U,pz=spot[1]/U;
+  const mp=W(px,.004,pz);
+  mio.position.copy(mp); mio.rotation.y=rot+ry; mio.visible=true;
+  mioShadow.position.set(mp.x,mp.y+.003,mp.z); mioShadow.visible=true;
+  camera.fov = 43; camera.updateProjectionMatrix();
+  camera.position.copy(W(px+ax+dx*l,ty+Math.sin(S.p)*l,pz+az+dz*l));
+  camera.lookAt(W(px+ax,ty,pz+az));
   camera.updateMatrixWorld();
   return true;
 }

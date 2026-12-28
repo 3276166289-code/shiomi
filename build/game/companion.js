@@ -46,18 +46,12 @@
     // Start player slightly behind Mio's start so she is visible ahead-left
     S.on = true; S.resolve = null;
     S.px = from[0]; S.py = from[1];
-    S.mioX = Math.min(from[0] + (wps[0][0] - from[0]) * .12, from[0]) + .35;
-    S.mioY = from[1] + .12;
-    // place Mio slightly side-front of player, in open space
-    S.mioX = from[0] + .32; S.mioY = from[1] + .45;
-    if (typeof passable === 'function' && !passable(S.mioX, S.mioY)) {
-      outer: for (let r = .2; r <= 1.6; r += .2) for (let a = 0; a < 12; a++) {
-        const tx = from[0] + Math.cos(a * Math.PI / 6) * r, ty = from[1] + Math.sin(a * Math.PI / 6) * r;
-        if (passable(tx, ty)) { S.mioX = tx; S.mioY = ty; break outer; }
-      }
-    }
+    // 从已验过的折线上起步，避免固定偏移将角色放到街对面或柜台内。
+    const vx=wps[0][0]-from[0], vy=wps[0][1]-from[1];
+    const ahead=Math.min(.76,.48/(Math.hypot(vx,vy)||1));
+    S.mioX=from[0]+vx*ahead; S.mioY=from[1]+vy*ahead;
     S.wps = wps; S.wi = 0;
-    S.mioYaw = 0; S.pxYaw = 0; S.camPitch = -.04; S.camYaw = 0;
+    S.motion={};S.mioYaw = 0; S.pxYaw = 0; S.camPitch = -.04; S.camYaw = 0;
     // initial camera facing toward first waypoint
     const dx0 = wps[0][0] - S.px, dy0 = wps[0][1] - S.py;
     S.camYaw = Math.atan2(-dx0, dy0); // forward map (-sin(camYaw), cos(camYaw)) -> match (-dx, dy)?
@@ -128,8 +122,10 @@
     };
     S.onPM = e => {
       if (!S.drag) return;
-      S.camYaw = S.drag.y0 - (e.clientX - S.drag.x) * .005;
-      S.camPitch = Math.max(-.38, Math.min(.32, S.drag.p0 - (e.clientY - S.drag.y) * .0035));
+      const m=S.motion;
+      m.panX=(m.panX||0)-(e.clientX-S.drag.x)*.005;
+      m.panY=(m.panY||0)-(e.clientY-S.drag.y)*.0035;
+      S.drag.x=e.clientX; S.drag.y=e.clientY;
     };
     S.onPU = () => { S.drag = null; };
     window.addEventListener('keydown', S.onKeyD, true);
@@ -158,7 +154,7 @@
         const ang = a * Math.PI / 4;
         const cx = S.mioX - Math.cos(ang) * r, cy = S.mioY - Math.sin(ang) * r;
         if (passable(cx, cy) && Math.hypot(cx - S.mioX, cy - S.mioY) > .6) {
-          S.px = cx; S.py = cy;
+          S.px = cx; S.py = cy; S.motion={};
           S.camYaw = Math.atan2(-(S.mioX - S.px), S.mioY - S.py);
           sayCompanion('你快步跟上她的脚步，她又接着往前走。');
           return;
@@ -170,7 +166,7 @@
   function stepMio(dt) {
     const goal = S.wps[S.wi] || S.to;
     let dx = goal[0] - S.mioX, dy = goal[1] - S.mioY, d = Math.hypot(dx, dy);
-    if (d < .14 && S.wi < S.wps.length - 1) { S.wi++; dx = S.wps[S.wi][0] - S.mioX; dy = S.wps[S.wi][1] - S.mioY; d = Math.hypot(dx, dy); }
+    if (d < .001 && S.wi < S.wps.length - 1) { S.wi++; dx = S.wps[S.wi][0] - S.mioX; dy = S.wps[S.wi][1] - S.mioY; d = Math.hypot(dx, dy); }
 
     const dp = Math.hypot(S.px - S.mioX, S.py - S.mioY); // distance between player & Mio (map units; 1 unit = 5m? no: 1 map unit = 5m? Check: door threshold .54 -> world.js shows distance/UNIT = .54/.2 = 2.7m)
     // Mio pace in map units/s. world.js walk speed is .302 units/s.
@@ -184,7 +180,7 @@
     if (pdGoal < .7 && dp > 1.2) wantV = baseV * 1.45;
 
     S.mioSpeed += (wantV - S.mioSpeed) * Math.min(1, dt * 5);
-    if (d > .05 && S.mioSpeed > .01) {
+    if (d > .0001 && S.mioSpeed > .01) {
       const step = Math.min(d, S.mioSpeed * dt);
       const mx = S.mioX + dx / d * step, my = S.mioY + dy / d * step;
       S.mioX = mx; S.mioY = my;
@@ -202,7 +198,7 @@
       if (playing === 'Walk') play(dp > 2.2 ? 'LookAround' : 'Idle');
     }
     const wx = X(S.mioX), wz = Z(S.mioY);
-    const gy = (S.cfg.floor ? groundAt(wx, wz) : groundAt(wx, wz));
+    const gy = groundAt(wx,wz);
     mio.position.set(wx, gy + .003, wz);
     mio.rotation.y = S.mioYaw;
     mioShadow.position.set(wx, gy + .005, wz);
@@ -214,22 +210,23 @@
     const dt = Math.max(0, Math.min(.08, (t - S.last) / 1000)); S.last = t;
     const k = (c1, c2) => +(S.keys.has(c1) || (c2 && S.keys.has(c2))) ? 1 : 0;
     if (!walk.inside && !$('dialog[open]') && !document.getElementById('mgLayer')) {
-      S.camYaw += dt * 1.85 * (k('KeyQ', 'ArrowLeft') - k('KeyE', 'ArrowRight'));
+      const [yaw,pitch]=easeView(S.motion,dt,k('KeyQ','ArrowLeft')-k('KeyE','ArrowRight'));
+      S.camYaw+=yaw;S.camPitch=Math.max(-.38,Math.min(.32,S.camPitch+pitch));
       let f = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown');
       let r = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft');
       if (typeof joy !== 'undefined') { f += joy.y || 0; r += joy.x || 0; }
       const jm = Math.hypot(f, r); if (jm < .12) f = r = 0; else if (jm > 1) { f /= jm; r /= jm; }
-      const spd = (k('ShiftLeft', 'ShiftRight') ? .62 : .38) * dt; // map units/s (world.js uses .302)
+      const spd = k('ShiftLeft', 'ShiftRight') ? .65 : .38; // map units/s (world.js uses .302)
       // forward map = (-sin(camYaw), cos(camYaw)), right map = (cos(camYaw), sin(camYaw))? Check: right world for forward (-sin,0,-cos) with up (0,1,0): right = forward × up = (-cos? ) -> compute directly:
       // right world = (cos(camYaw)? no: cross((-sin,0,-cos),(0,1,0)) = (0*0 - (-cos)*1, (-cos)*0 - (-sin)*0, (-sin)*1 - 0) = (cos, 0, -sin)) -> map (wx, -wz) = (cos, sin)
-      const dx = (-Math.sin(S.camYaw) * f + Math.cos(S.camYaw) * r) * spd;
-      const dy = (Math.cos(S.camYaw) * f + Math.sin(S.camYaw) * r) * spd;
-      if (passable(S.px + dx, S.py)) S.px += dx;
-      if (passable(S.px, S.py + dy)) S.py += dy;
+      const [dx,dy]=stride(S.motion,dt,S.camYaw,f,r,spd);
+      [S.px,S.py]=slideMove(S.px,S.py,dx,dy);
       // Don't walk through Mio
       const dm = Math.hypot(S.px - S.mioX, S.py - S.mioY);
-      if (dm < .13 && dm > 1e-4) { S.px = S.mioX + (S.px - S.mioX) / dm * .13; S.py = S.mioY + (S.py - S.mioY) / dm * .13; }
+      if (dm < .13 && dm > 1e-4) { const nx=S.mioX+(S.px-S.mioX)/dm*.13, ny=S.mioY+(S.py-S.mioY)/dm*.13;
+        if(passable(nx,ny)){S.px=nx;S.py=ny;} }
     }
+    else S.motion={};
     stepMio(dt);
 
     // First-person eye camera

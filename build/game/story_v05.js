@@ -96,8 +96,8 @@
   Object.assign(SPOTS, {
     station_street: { x: 14.9, y: 21.5, theta: 2.2, dist: 1.12, phi: 1.38, up: .19, groundY: .22 },
     station_front: { x: 13.1, y: 21.1, theta: Math.PI - .12, dist: 1.2, phi: 1.29, up: .205 },
-    terrace: { x: 23.05, y: 22.6, theta: 1.45, dist: 1.06, phi: 1.33, up: .18, groundY: .933 },
-    harbour: { x: 24.8, y: 7.1, theta: 2, dist: .88, phi: 1.34, up: .19, groundY: .248 },
+    terrace: { x: 23.31, y: 22.6, theta: 1.45, dist: 1.06, phi: 1.33, up: .18, groundY: .86 },
+    harbour: { x: 28.95, y: 6.65, theta: 2, dist: .88, phi: 1.34, up: .19 },
     lighthouse_out: { x: 15.1, y: 2.4, theta: 3.5, dist: 1.05, phi: 1.36, up: .18, groundY: .54 },
     ferris: { x: -0.2, y: 12.5, theta: 1.0, dist: 1.12, phi: 1.36, up: .19, groundY: .228 },
     market: lotFrontSpot('market', { turn: .2 }),
@@ -152,15 +152,16 @@
   /* ---------------- 澪站位 / 贴地 / 相机 / 动画 / 舞台 ---------------- */
   const spotGCache = {};
   function spotGroundY(s) {
-    const wx = X(s.x + (s.pox || 0)), wz = Z(s.y);
+    const wx = X(s.x + poseX), wz = Z(s.y);
     if (s.groundY !== undefined) return s.groundY;
+    if(onPier(wx+18,13-wz))return .54;
     const ceil = s.ceil !== undefined ? s.ceil : .35;
     const ck = wx.toFixed(2) + '|' + wz.toFixed(2) + '|' + ceil.toFixed(2);
     if (spotGCache[ck] !== undefined) return spotGCache[ck];
     const ray = new THREE.Raycaster(new THREE.Vector3(wx, ceil + .6, wz), new THREE.Vector3(0, -1, 0), 0, 3);
     let y = UP + .07;
     for (const h of ray.intersectObjects(scene.children, true)) {
-      const o = h.object; if (!o.isMesh || !o.visible) continue;
+      const o = h.object; if (!o.isMesh || !o.visible || o.userData.noFooting) continue;
       let q = o, bad = false;
       while (q) { if (q === mio || q === fx.group || q === mioShadow) { bad = true; break; } q = q.parent; }
       if (bad || h.point.y > ceil) continue;
@@ -183,6 +184,7 @@
     else if (gradeCur === 'rain') { U.uTint.value.setRGB(.92, .96, 1.0); U.uSunCol.value.setRGB(.50, .58, .66); U.uSkyCol.value.setRGB(.30, .36, .42); }
   }
 
+  window.refreshRoamLight=mioLighting;
   applyMio = function () {
     if (!mio) return;
     mioLighting();
@@ -199,7 +201,7 @@
 
   applySpotCamera = function () {
     const s = SPOTS[room] || SPOTS.street;
-    const baseY = s.groundY !== undefined || s.ceil !== undefined ? spotGroundY(s) : UP;
+    const baseY = spotGroundY(s);
     const tv = new THREE.Vector3(X(s.x + poseX), baseY + (s.up || .205), Z(s.y));
     let th = s.theta + poseTurn, ph = s.phi || 1.33, di = s.dist || 1.1;
     if (inspecting) {
@@ -248,10 +250,14 @@
     play(name);
   };
 
+  const hanaShadows = ['shadow:ears','shadow:hat'].map(name => scene.getObjectByName(name));
   gameScene = function () {
     if (!mio) return;
     const n = nodes[key] || {}, newRoom = computeRoom();
     dress(); room = newRoom; inspecting = false;
+    const shadowChoice = historyLog?.find(h => h.key === 'shadow_q');
+    const posing = room === 'cake' && (key.startsWith('shadow_') || key === 'mg_d1_s');
+    for (const [i,mesh] of hanaShadows.entries()) mesh.visible = posing && shadowChoice?.i === i;
     poseX = 0; poseTurn = 0;
     if (room === 'street') {
       if (n.cafe || key.startsWith('glass')) { poseX = -.26; poseTurn = .22; }
@@ -261,7 +267,6 @@
       poseTurn = (Object.keys(nodes).indexOf(key) % 5 - 2) * .03;
     }
     setGrade(gradeKind(n));
-    $('#weather').className = gradeKind(n) === 'rain' && !n.stage ? 'rain' : '';
     applyMio(); applySpotCamera();
     stageSet();
     const STAGE_PLACE = { cafe: '喫茶 凪', cake: '洋菓子店 はな', books: '汐见书房', cinema: '潮见电影院', diner: '食堂 みなと', market: '海风商店 · 店内', aqua: '潮见水族馆', station: '汐见町站 · 站厅', light: '防波堤灯塔 · 值班室', shopH: '文具と手紙 ふみや', shopB: 'パン工房 しおさい', shopJ: '和菓子 つきの木', wh3: '港の直売所 しおさい市場' };
@@ -272,7 +277,9 @@
     sceneInit = true;
   };
 
+  const animateRoam=animateMio;
   animateMio = function (t) {
+    if(walk.on && walk.tread && playing==='Climb')return animateRoam(t);
     if (!mio) return;
     let elapsed = Math.max(0, t - begin) / 1000;
     let clip = clips[playing] || clips.Idle, f = elapsed * 12;
@@ -280,7 +287,6 @@
     if (SR.active && clips.Sit) { clip = clips.Sit; f = 0; }
     else if (window.__compWalking && wc) { clip = wc; f = (window.__compPhase || 0) % (clip.length - 1); }
     else if (playing === 'Walk' && clips.Walk && walk.on) { clip = wc; f = (walk.phase || 0) % (clip.length - 1); }
-    else if (playing === 'Climb' && clips.Climb && typeof walk !== 'undefined' && walk.climb) { clip = clips.Climb; f = (t / 1000 * 15.6) % (clip.length - 1); }
     else if (playing === 'Sit' && clips.Sit && ((typeof walk !== 'undefined' && walk.ride) || SR.active)) { clip = clips.Sit; f = 0; }
     else if (clip && f >= clip.length - 1) { f = (f - clip.length + 1) % (clips.Idle.length - 1); clip = clips.Idle; }
     if (!clip) return;
@@ -433,7 +439,7 @@
     hookTick(f) {
       if (SR.hooked) return;
       const orig = f.tick;
-      f.tick = function (t, dt) { orig(t, dt); if (SR.active) SR.step(t, dt); };
+      f.tick = function (t, dt) { if (SR.active && $('#albumPrompt').open) return; orig(t, dt); if (SR.active) SR.step(t, dt); };
       SR.hooked = true;
     },
     step(t, dt) {
@@ -637,7 +643,7 @@
     let cap = p.caption || '';
     if (p.captions && p.byMg) { const rk = mgRanks[p.byMg] || 'B'; cap = p.captions[rk] || p.captions.B || cap; }
     let src = '';
-    if (p.byMg && mgShots[p.byMg]) src = mgShots[p.byMg];
+    if (p.byMg && mgShots[p.byMg]) { src = mgShots[p.byMg]; pendingMgShotSrc = ''; }
     else if (pendingMgShotSrc) { src = pendingMgShotSrc; pendingMgShotSrc = ''; }
     album[p.n] = { n: p.n, title: p.title, caption: cap, key, place: b.place || (n.beat && n.beat.place) || '', time: b.time || '', src: src || (album[p.n] && album[p.n].src) || '' };
   };
@@ -724,7 +730,9 @@
     snap.i = i; snap.key = key;
     historyLog.push(snap);
     if (c.flag) Object.assign(flags, c.flag);
-    justChose = true; continuing = false; chooseNote = deltaText(c.delta || 0);
+    justChose = true; continuing = false;
+    const change = clamp(score + (c.delta || 0), 0, 100) - score;
+    chooseNote = !n.scored ? '' : change === 0 ? '好感不变' : '好感 ' + (change > 0 ? '+' : '') + change;
     visit(c.next, c.delta || 0);
   };
   rewind = function (j, i) {
@@ -860,7 +868,7 @@
     const box = $('#options'); box.replaceChildren();
     const nextNodeLabel = n.nextLabel || '继续  ▸';
     if (n.choices) {
-      n.choices.forEach((c, i) => button(box, c.label, () => select(i)));
+      choiceOrder(key).forEach(i => button(box, n.choices[i].label, () => select(i)));
     } else if (n.mg) {
       const b = button(box, mgBusy ? '小游戏进行中…' : nextNodeLabel, () => { runStoryMg(); });
       b.disabled = mgBusy;
@@ -879,9 +887,10 @@
     if (stampEl) stampEl.textContent = '　' + (end ? '终章 / ' + endNames()[tierOf(score)] : n.beat ? (n.photo ? '第 ' + n.photo.n + ' 张' : n.beat.time || '') : (n.day ? ('DAY 0' + n.day + ' · ' + ({ dusk: '傍晚', night: '夜', fest: '夏祭', rain: '雨' }[n.grade] || '午后')) : '汐见町'));
 
     if (chose && chooseNote) {
-      $('#hint').textContent = chooseNote;
+      const feedback = chooseNote;
+      $('#hint').textContent = feedback;
       clearTimeout(show.note);
-      show.note = setTimeout(() => { if ($('#hint').textContent === chooseNote) $('#hint').textContent = ''; }, 1900);
+      show.note = setTimeout(() => { if ($('#hint').textContent === feedback) $('#hint').textContent = ''; }, 1900);
       chooseNote = '';
     } else if (n.mg) {
       $('#hint').textContent = '小游戏可求助也可跳过，不扣好感；Esc 可快进。';
@@ -940,13 +949,6 @@
   /* ---------------- 小游戏编排 ---------------- */
   function mgPoints(rank, isMg2) { return isMg2 ? ({ S: 2, A: 1, B: 0 }[rank] || 0) : ({ S: 3, A: 2, B: 1 }[rank] || 0); }
 
-  function projectWithCam(camObj, pos, tgt, worldPt) {
-    const c = camera.clone();
-    c.position.copy(pos); c.lookAt(tgt); c.updateMatrixWorld(true); c.updateProjectionMatrix();
-    const p = worldPt.clone().project(c);
-    return { u: p.x * .5 + .5, v: -p.y * .5 + .5, ok: p.z < 1 && p.z > -1 };
-  }
-
   function buildMg1Opts(n, mg) {
     const variant = mg.variant || 'street';
     if (variant === 'ferris') {
@@ -991,54 +993,48 @@
     townPause(false);
     renderer.render(scene, camera);
 
-    let landmarkPos = new THREE.Vector3(), label = '橱窗';
-    if (variant === 'lighthouse') {
-      label = '灯塔灯室';
-      const g = scene.getObjectByName('lot:light');
-      const bb = g ? new THREE.Box3().setFromObject(g) : null;
-      if (bb && isFinite(bb.max.y) && bb.max.y - bb.min.y > .2) {
-        const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
-        landmarkPos.set(cx, bb.max.y - .08, cz);
-      } else landmarkPos.set(X(14.7), UP + .95, Z(1.35));
+    const tower = variant === 'lighthouse';
+    const cake = mg.landmarkKind === 'cakeWall' || room === 'cake';
+    const label = tower ? '灯塔灯室' : cake ? '兔子墙绘' : '橱窗木框';
+    const feature = scene.getObjectByName(tower ? 'photo:light' : cake ? 'photo:rabbit' : 'photo:cafe');
+    if (!feature) throw new Error('缺少实景拍摄目标 ' + label);
+    const landmarkWorld = () => feature.getWorldPosition(new THREE.Vector3());
+    const mark = landmarkWorld();
+    const head = mio.position.clone(); head.y += .275;
+    // Keep the lens outside the awning and frame both subjects before applying user pan.
+    const eye = head.clone();
+    if (tower) {
+      eye.z -= 3.85; eye.x -= 1.08; eye.y -= .08;
     } else {
-      const lotKey = mg.landmarkKind === 'cakeWall' || room === 'cake' ? 'cake' : 'cafe';
-      label = lotKey === 'cake' ? '兔子墙绘' : '橱窗木框';
-      const l = lots.find(o => o.key === lotKey);
-      if (l) {
-        const vx = l.door[0] - l.x, vy = l.door[1] - l.y, vl = Math.hypot(vx, vy) || 1;
-        const tx = -vy / vl, ty = vx / vl; // 立面切向
-        const lx = l.door[0] - (vx / vl) * .04 + tx * .36, ly = l.door[1] - (vy / vl) * .04 + ty * .36;
-        landmarkPos.set(X(lx), mio.position.y + .25, Z(ly));
-      } else landmarkPos.set(X(12.2), mio.position.y + .25, Z(14.8));
+      eye.x += (cake ? -1 : 1) * .85;
+      eye.z = (head.z + mark.z) / 2;
+      eye.y += .012;
     }
-
-    // 基准相机：在 SPOTS 基础视角上微旋偏航，让地标落在左/右三分线附近且通透可见
-    const basePos0 = camera.position.clone(), baseTgt0 = target.clone();
-    const off0 = basePos0.clone().sub(baseTgt0);
-    const mHead = new THREE.Vector3(mio.position.x, mio.position.y + .275, mio.position.z);
-    let bestSeed = 0, bestCost = 1e9;
-    for (let sd = -1.1; sd <= 1.1; sd += .025) {
-      const off = off0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), sd);
-      const pos = mHead.clone().add(off);
-      const pr = projectWithCam(null, pos, new THREE.Vector3(mHead.x, mHead.y + .02, mHead.z), landmarkPos);
-      if (!pr.ok || pr.u < .14 || pr.u > .88 || pr.v < .15 || pr.v > .78) continue;
-      const wantU = mHead ? .66 : .66;
-      const cost = Math.abs(pr.u - .64) + Math.abs(pr.v - .38) * .6;
-      if (cost < bestCost) { bestCost = cost; bestSeed = sd; }
+    const aim = head.clone().sub(eye).normalize().add(mark.clone().sub(eye).normalize()).normalize();
+    const right = aim.clone().cross(new THREE.Vector3(0,1,0)).normalize();
+    const up = right.clone().cross(aim);
+    function customCam(yo,po) {
+      camera.position.copy(eye);
+      camera.lookAt(eye.clone().add(aim).addScaledVector(right,yo*.55).addScaledVector(up,po*.6));
+      camera.updateMatrixWorld(true);
     }
-    const offB = off0.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), bestSeed);
-    const basePos = mHead.clone().add(offB);
-    const baseTgt = new THREE.Vector3(mHead.x, mHead.y + .02, mHead.z);
-    const mp0 = projectWithCam(null, basePos, baseTgt, mHead);
-    const lp0 = projectWithCam(null, basePos, baseTgt, landmarkPos);
-    const idealM = [+clamp(mp0.u, .35, .65).toFixed(3), +clamp(mp0.v, .35, .65).toFixed(3)];
-    let idealL = [+clamp(lp0.u + .10, .2, .84).toFixed(3), +clamp(lp0.v - .06, .24, .72).toFixed(3)];
-    if (Math.hypot(idealL[0] - idealM[0], idealL[1] - idealM[1]) < .12) idealL[0] = idealL[0] < .5 ? Math.max(.16, idealL[0] - .1) : Math.min(.86, idealL[0] + .1);
-
+    // Derive the two rings from a reachable pose, including narrow viewports.
+    const idealM = [], idealL = [], originalFov = camera.fov;
+    function setRings() {
+      camera.fov = tower ? 45 : Math.max(43, Math.min(101, 360/Math.PI*Math.atan(.48/camera.aspect)));
+      camera.updateProjectionMatrix();
+      customCam(cake ? -.15 : .10,tower ? .015 : -.04);
+      for (const [point,ring] of [[head,idealM],[mark,idealL]]) {
+        const q=point.clone().project(camera);
+        ring[0]=.5+.5*q.x; ring[1]=.5-.5*q.y;
+      }
+      customCam(0,0);
+    }
+    setRings();
     return {
       title: mg.title || '把你也装进画面', variant, timeSec: 40, attempts: 3,
-      landmarkLabel: label, landmarkWorld: () => landmarkPos,
-      getBaseCam: () => ({ pos: basePos.clone(), tgt: baseTgt.clone() }),
+      landmarkLabel: label, landmarkWorld, customCam, setRings,
+      restoreLens() { camera.fov = originalFov; camera.updateProjectionMatrix(); },
       idealMio: idealM, idealMark: idealL,
       rule: '拖动画面（或方向键）调整角度，把澪和' + label + '分别放进两个金色圆环；可让澪帮忙，也可跳过。'
     };
@@ -1067,9 +1063,9 @@
       try { window.mgCleanup && mgCleanup(); } catch (_) {}
       res = { rank: 'B', skipped: true, data: {}, err: String(e) };
     }
+    if (myRun !== runSerial) return;
     mgBusy = false;
     if ($('#hint')) $('#hint').textContent = '';
-    if (myRun !== runSerial) return; // 已被重开/回退取消
     recordMgOutcome(mg, kind, res || { rank: 'B', skipped: true });
     if (escRideFast) {
       escRideFast = false;
@@ -1095,6 +1091,10 @@
     const pts = mgPoints(rank, kind === 'mg2');
     points += pts;
     pendingMgNote = '上一插曲「' + (mg.title || (kind === 'mg2' ? '补给采买' : kind === 'mg3' ? '港口配单' : kind === 'mg4' ? '夏祭捞水球' : '取景快门')) + '」成绩 ' + rank + (res.skipped ? '（已跳过）' : '') + ' · 底片 +' + pts;
+    if (kind === 'mg1') {
+      delete mgShots[mg.id];
+      pendingMgShotSrc = '';
+    }
     if (kind === 'mg1' && res.data && res.data.src) {
       mgShots[mg.id] = res.data.src; lastMgShotSrc = res.data.src; pendingMgShotSrc = res.data.src;
     }
@@ -1161,14 +1161,6 @@
     if (!$('#pack').open) $('#pack').showModal();
   };
   $('#bag').onclick = bag;
-  openMap = function () {
-    if (!unlocked && !confirm('花 1 枚底片翻回相册，重看这个夏天走过的路？解锁后可免费翻看。')) return;
-    if (!unlock()) return;
-    $('#pack').close(); draw(); $('dialog').showModal();
-  };
-  $('#map').onclick = openMap;
-  $('#restart').onclick = () => { if (confirm('清空这个夏天的进度和礼物，重新开始？')) start(); };
-
   function albumCardV5(n, title, cap, empty, onClick) {
     const d = document.createElement('div'); d.className = 'acard' + (empty ? ' empty' : '');
     const no = document.createElement('b'); no.textContent = n === 31 ? '第 31 张' : n === 0 ? '明信片' : '第 ' + String(n).padStart(2, '0') + ' 张';
@@ -1218,30 +1210,24 @@
         const b = button(body, '现在直接过去（跳过这段路）▸', () => { $('#mobile').close(); companionSkip(); });
         b.style.background = '#ffcf5c'; b.style.fontWeight = '800';
       }
-      const venue = names[room] || '汐见町';
+      const venue = walk.inside ? visitRooms.find(x=>x[0]===walk.inside)[1] : names[room] || '汐见町';
       note(body, '当前位置 · ' + venue + '\n点「✦ 探索」看进店进度；自由漫游（G）时可走近店门按 R 进店。');
       const list = document.createElement('div'); list.className = 'maplist';
-      const spotsList = [
-        ['喫茶 凪', 'cafe', 'cafe'], ['洋菓子店 はな', 'cake', 'cake'], ['汐见书房', 'books', 'books'],
-        ['潮见电影院', 'cinema', 'cinema'], ['食堂 みなと', 'rain', 'diner'], ['文具と手紙 ふみや', 'shopH', 'shopH'],
-        ['パン工房 しおさい', 'shopB', 'shopB'], ['和菓子 つきの木', 'shopJ', 'shopJ'], ['海风商店', 'market', 'market'],
-        ['汐见町站', 'station', 'station'], ['潮见水族馆', 'aqua', 'aqua'], ['防波堤灯塔', 'light', 'light'],
-        ['南港沙埕', 'harbour', 'harbour'], ['港の直売所', 'wh3', 'wh3'], ['防波堤', 'sea', 'sea'],
-        ['夏日祭摊位', 'fest', 'fest'], ['汐见湾摩天轮广场', 'ferris', 'ferris']
-      ];
+      const spotsList = visitRooms.map(([k,title])=>[title,k==='diner'?'rain':k,k]);
+      spotsList.push(['南港沙埕','harbour','harbour'],['防波堤','sea','sea'],['夏日祭摊位','fest','fest'],['汐见湾摩天轮广场','ferris','ferris']);
       for (const [label, sk, vk] of spotsList) {
         const p = document.createElement('p');
-        const isHere = (n.spot && n.spot === sk) || (n.stage && (n.stage === vk || (n.stage === 'diner' && sk === 'rain')));
+        const isHere = walk.on ? walk.inside===vk : (n.spot && n.spot === sk) || (n.stage && (n.stage === vk || (n.stage === 'diner' && sk === 'rain')));
         const visited = ex.visits[vk] || ex.visits[sk];
         p.textContent = (visited || isHere ? '✓ ' : '○ ') + label + (isHere ? '　· 这里' : '');
         list.append(p);
       }
       body.append(list);
-      note(body, '已到访室内 ' + Object.keys(ex.visits || {}).length + ' / 25 间。');
+      note(body, '已到访室内 ' + Object.keys(ex.visits || {}).length + ' / '+visitRooms.length+' 间。');
     } else if (app === '相机') {
       try {
         const rf = (typeof __render0 === 'function' && renderer.render !== __render0) ? __render0 : renderer.render;
-        rf.call(renderer, scene, camera);
+        rf.call(renderer, scene, window.shiomiRideCamera?.(camera) || camera);
         const pic = document.createElement('img'); pic.src = canvas.toDataURL('image/jpeg', .88); pic.style.width = '100%'; pic.style.borderRadius = '10px'; body.append(pic);
         button(body, '收藏当前取景', () => {
           if (!photos.some(p => p.src === pic.src)) photos.push({ src: pic.src, name: '取景 · ' + (names[room] || '汐见町') });
@@ -1312,7 +1298,12 @@
       const curT = EXPLORE_TASKS.find(q => !ex.claims[q.id]);
       note(body, '当前目标 · ' + (curT ? curT.name + '（' + Math.min(visited.length, curT.need) + '/' + curT.need + '）' : '探索任务已全部完成'));
       for (const q of EXPLORE_TASKS) note(body, (ex.claims[q.id] ? '✓ ' : '○ ') + q.name + '　底片 +' + q.pts);
-      note(body, '到访记录 · ' + (visited.length ? visited.map(k => names[k] || k).join(' · ') : '还没有在自由漫游中进店。'));
+      note(body, '到访记录 · ' + (visited.length ? visited.map(k => visitRooms.find(r=>r[0]===k)?.[1] || k).join(' · ') : '还没有在自由漫游中进店。'));
+      note(body,'纪念票 · '+Object.keys(ex.cards||{}).length+' / '+visitRooms.length+'　进店按 F 体验');
+      for(const [k,title] of visitRooms){
+        const i=ex.cards?.[k],d=shopActivities[k];
+        if(i!==undefined&&d)note(body,title+' · '+d[2+i*2]+'\n'+d[3+i*2]);
+      }
     } else if (app === '天气') {
       const g = gradeKind(n);
       const w = g === 'rain' ? '阵雨　23℃　出门带伞。' : g === 'night' || g === 'fest' ? '晴夜　22℃　海风微凉，适合看灯。' : g === 'dusk' ? '傍晚　25℃　晚霞把海面染成了橘子色。' : '晴　28℃　适合街拍。';

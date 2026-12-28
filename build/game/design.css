@@ -46,7 +46,7 @@ nav button,.night nav button{background:rgba(7,30,43,.72);color:#fff7e8;border:1
 nav button:hover,nav button:focus-visible{background:#fff8ea;color:#143441;border-color:#fff}
 
 video{position:fixed;inset:0;z-index:10;width:100vw;height:100dvh;max-height:none;background:#000;object-fit:cover;margin:0;border-radius:0;pointer-events:auto}
-section:has(video:not([hidden])){backdrop-filter:none;transform:none}#skip{position:fixed;right:3vw;bottom:4vh;z-index:14;color:white;background:#102535aa;border-radius:22px}#weather{pointer-events:none}.rain{background:repeating-linear-gradient(105deg,transparent 0 32px,#d8efff39 32px 33px,transparent 33px 72px);animation:shower 2s linear infinite}@keyframes shower{to{background-position:-150px 230px}}
+section:has(video:not([hidden])){backdrop-filter:none;transform:none}#skip{position:fixed;right:3vw;bottom:4vh;z-index:14;color:white;background:#102535aa;border-radius:22px}#weather{pointer-events:none}
 
 #moveList{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0}#motionMenu{width:min(520px,95vw)}#closeMoves{background:#203f4f;color:white}
 canvas{cursor:move}#tools small{line-height:1.7}
@@ -192,9 +192,6 @@ body.staged :is(#react,#focus,#motions,#enterShop,#lookHelp){display:none!import
 body[data-grade=dusk] #storyStage iframe{filter:sepia(.10) saturate(1.06) brightness(.97) contrast(1.02)}
 body[data-grade=rain] #storyStage iframe{filter:saturate(.86) brightness(.94) contrast(1.02) hue-rotate(-6deg)}
 /* 心形好感（5 颗，不冒数字） */
-.hud-hearts{display:inline-flex;gap:3px;align-items:center}
-.hud-hearts i{width:17px;height:17px;display:block;background:linear-gradient(90deg,#ef5a70 calc(var(--f,0)*100%),#e9c4b9 calc(var(--f,0)*100%));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21 10.4 19.5C5.1 14.8 1.6 11.6 1.6 7.6 1.6 4.4 4.1 2 7.2 2c1.8 0 3.5.8 4.8 2.3C13.3 2.8 15 2 16.8 2 19.9 2 22.4 4.4 22.4 7.6c0 4-3.5 7.2-8.8 11.9L12 21Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21 10.4 19.5C5.1 14.8 1.6 11.6 1.6 7.6 1.6 4.4 4.1 2 7.2 2c1.8 0 3.5.8 4.8 2.3C13.3 2.8 15 2 16.8 2 19.9 2 22.4 4.4 22.4 7.6c0 4-3.5 7.2-8.8 11.9L12 21Z'/%3E%3C/svg%3E") center/contain no-repeat}
-.hud-hearts i.on{filter:drop-shadow(0 0 3px #f0566d66)}
 /* 漫游探索指引 */
 #roamGoal{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;padding:7px 16px;border-radius:999px;background:#0f3046e3;color:#fff3d9;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:0 6px 16px #00000038;backdrop-filter:blur(8px);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #roamGoal[hidden]{display:none}
@@ -212,7 +209,7 @@ body[data-grade=rain] #storyStage iframe{filter:saturate(.86) brightness(.94) co
 .maplist p{margin:2px 0}
 .mm-act{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 #snap{background:#e0563f;color:#fff;border:1px solid #ffffff55}
-@media(max-width:600px){.hud-hearts i{width:13px;height:13px}#photoCard{width:min(300px,88vw)}#roamGoal{font-size:11.5px;padding:6px 12px}}
+@media(max-width:600px){#photoCard{width:min(300px,88vw)}#roamGoal{font-size:11.5px;padding:6px 12px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
 
 /* 光照预设调色（与 5 套灯光配合） */
@@ -232,3 +229,91 @@ body[data-grade=night] #world{filter:saturate(1.02) contrast(1.05) brightness(.9
  #photoCard .pc-cap{font-size:11px}
  #motionMenu #moveList,#motionMenu #faces{grid-template-columns:repeat(2,1fr)}
 }
+
+/* V1.1 */
+body.game dialog{box-sizing:border-box;overflow:auto;max-height:90dvh;overscroll-behavior:contain;padding-top:12px;pointer-events:auto}
+body.game dialog .panel-exit{display:block;position:sticky;top:0;margin:0 0 0 auto;z-index:9;padding:10px 18px;border:0;border-radius:24px;background:#163b4c;color:#fff;box-shadow:0 3px 10px #1235}
+body.game dialog .panel-exit:hover{background:#275b70}
+body.game #leaveShop:not([hidden]){position:fixed;display:block;top:max(16px,env(safe-area-inset-top));z-index:15;box-shadow:0 3px 12px #142d3c55}
+body.game.in-room #roamGoal,body.game.in-room #lookHelp{display:none!important}
+body.game.in-room #world{touch-action:none}
+body.game.roaming #tools #motions{display:block}
+@media(max-width:860px){
+ body.game #leaveShop:not([hidden]){top:auto;bottom:max(18px,env(safe-area-inset-bottom));left:auto;right:14px;transform:none}
+ body.game.in-room #walkHelp{display:none}
+}
+@media(hover:hover) and (pointer:fine){body.game #joy{display:none!important}}
+/* 夏日相册 · 海滨明信片 */
+body.game dialog{background:#fffaf0;color:#183e51;border:1px solid #fff5db;border-radius:22px;box-shadow:0 18px 58px #07253652}
+body.game dialog::backdrop{background:rgba(6,30,47,.58);backdrop-filter:blur(5px)}
+body.game dialog[open]{animation:album-in .22s ease-out both}
+@keyframes album-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+body.game dialog h2{color:#16394c;font-weight:700;letter-spacing:.035em}
+body.game dialog button:focus-visible{outline:3px solid #347f9a;outline-offset:3px}
+body.game dialog#albumPrompt{width:min(448px,92vw);padding:0;margin:auto;max-height:92dvh;border:0;overflow:auto;line-height:1.6}
+#albumPrompt .ap-sky{position:relative;height:clamp(78px,15vh,112px);overflow:hidden}
+#albumPrompt .ap-sky svg{display:block;width:100%;height:100%}
+#albumPrompt .ap-sky span{position:absolute;top:15px;left:20px;font-size:12px;letter-spacing:.14em;font-weight:700;color:#164760}
+#albumPrompt button{margin:0;padding:0;border:0;cursor:pointer;box-shadow:none;font:600 15px/1.3 "Microsoft YaHei",sans-serif;transition:background .16s,color .16s}
+#albumPrompt #apClose{position:absolute;top:12px;right:14px;display:grid;place-items:center;background:#fffaf0e6;color:#224b61;width:34px;height:34px;border-radius:50%;font:24px/1 Arial}
+#albumPrompt #apClose:hover{background:white}
+#albumPrompt .ap-copy{padding:23px 30px 22px}
+#albumPrompt #apTag{font-size:12px;letter-spacing:.12em;color:#286878;font-weight:700}
+#albumPrompt[data-kind=restart] #apTag{color:#b34532}
+#albumPrompt #apTitle{margin:6px 0 10px;font:700 clamp(21px,5.5vw,26px)/1.45 "SimSun",serif}
+#albumPrompt #apText,#albumPrompt #apChoice{font-size:15px;color:#38576a;line-height:1.8;overflow-wrap:anywhere}
+#albumPrompt #apChoice:not([hidden]){margin-top:12px;padding:8px 12px;background:#f6efd9;border-left:3px solid #e5b24d;border-radius:2px 8px 8px 2px}
+#albumPrompt .ap-actions{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.2fr;gap:12px;border-top:1px dashed #c2b99e;background:#fffaf0;padding:18px 28px 23px}
+#albumPrompt .ap-actions button{min-height:46px;padding:8px;border-radius:14px}
+#albumPrompt #apCancel{background:#e8efed;color:#21495c}
+#albumPrompt #apCancel:hover{background:#d5e5e4}
+#albumPrompt #apAccept{background:#19576b;color:#fff}
+#albumPrompt #apAccept:hover{background:#113c51}
+#albumPrompt[data-kind=restart] #apAccept{background:#bb4938}
+#albumPrompt[data-kind=restart] #apAccept:hover{background:#9f372a}
+@media(max-height:480px){#albumPrompt .ap-sky{height:54px}#albumPrompt .ap-copy{padding:12px 22px}#albumPrompt .ap-actions{padding:10px 20px 14px}}
+@media(max-width:400px){#albumPrompt .ap-copy{padding:18px 20px}#albumPrompt .ap-actions{padding:15px 18px 18px}}
+@media(prefers-reduced-motion:reduce){body.game dialog[open]{animation:none}}
+body.game #upperLook:not([hidden]){display:block;position:fixed;z-index:16;left:50%;bottom:7%;transform:translateX(-50%);padding:11px 20px;background:#174953eb;color:#fff4d5;border:1px solid #fff4d58a;box-shadow:0 4px 18px #173b4640;border-radius:24px;white-space:nowrap;cursor:pointer}
+@media(max-width:860px){body.game #upperLook:not([hidden]){bottom:84px}}
+body.game #shopAction:not([hidden]){position:fixed;bottom:7%;left:50%;transform:translateX(-50%);z-index:14;display:block;border:none;background:#ffdf98;color:#14364b;box-shadow:0 6px 20px #12263855;font-weight:700;padding:14px 24px;border-radius:32px}
+body.game dialog#shopActivity{width:min(440px,92vw);border-top:8px solid var(--shop);padding:14px 26px 24px}
+#shopLocation{color:var(--shop);font-size:13px;font-weight:bold}
+#shopActivity h2{margin:10px 0 6px}
+#shopChoices{display:flex;gap:12px;margin:20px 0}
+#shopChoices button{background:#f0e8d8;color:#253f51;flex:1;margin:0;padding:12px 6px;border:0;border-radius:14px}
+#shopChoices button[aria-pressed=true],#shopChoices button:hover{background:var(--shop);color:#fff}
+#shopResult{border-top:1px dashed #beae90;padding-top:14px;min-height:56px;color:#425869;font-size:14px}
+@media(max-width:860px){body.game #shopAction:not([hidden]){bottom:84px;font-size:13px;padding:10px 14px;white-space:nowrap}}
+
+body.ride-looking #roamGoal{display:none!important}
+#rideLook{position:fixed;z-index:26;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border:1px solid #fff6d991;background:#133e4bec;color:#fff7df;box-shadow:0 4px 16px #13293733;border-radius:28px;padding:11px 19px;font:700 14px system-ui;cursor:pointer;white-space:nowrap;pointer-events:auto}
+#rideLook[hidden]{display:none}
+#rideLook:hover,#rideLook[aria-pressed=true]{background:#ffe3a6;color:#173e49}
+@media(max-width:760px){#rideLook{top:74px;padding:9px 14px}}
+#roomDetails{display:flex;gap:10px;margin:0 0 16px}
+#roomDetails button{flex:1;margin:0;font-size:14px;border-radius:12px;padding:11px 4px;background:var(--shop);color:#fff9e9}
+#roomDetails button:hover{filter:brightness(1.15)}
+#townAtlas{display:none}
+body.roaming{--atlas:clamp(155px,min(21vw,32vh),250px)}
+.roaming header>div:first-child{visibility:hidden}
+body.game.roaming #townAtlas{display:block;position:fixed;inset:3vh auto auto 3vw;width:var(--atlas);height:auto;box-sizing:border-box;border:4px solid #fff1cf;border-radius:16px;box-shadow:0 0 0 2px #16374d,0 6px 16px #09223852;pointer-events:none}
+body.game.roaming #tools{top:calc(3vh + var(--atlas)*.605 + 15px)}
+@media(max-width:680px){body.game.roaming{--atlas:138px}body.game.roaming #townAtlas{top:68px}body.game.roaming #tools{top:164px}}
+@media(max-height:510px){body.game.roaming{--atlas:126px}body.game.roaming #townAtlas{top:10px}body.game.roaming #tools{top:98px}body.game.roaming #walkHelp{display:none}}
+#skySwitch,#toBeach{display:none}
+body.game.roaming #tools #skySwitch{display:flex;border:1px solid #fff2d67a;border-radius:18px;padding:3px;background:#12334bec;box-shadow:0 4px 12px #06233940;gap:2px;pointer-events:auto}
+body.game.roaming #skySwitch button{background:none;color:#fff1dc;border:0;font-size:12px;padding:7px 9px;flex:1;white-space:nowrap}
+body.game.roaming #skySwitch button[aria-pressed=true]{background:#ffedc9;color:#16354e;font-weight:bold}
+body.game.roaming:not(.in-room) #tools #toBeach{display:block;color:#fff8d9;background:#166b79e6}
+@media(max-height:710px){body.game.roaming #walkHelp{display:none}}
+@media(max-height:520px),(max-width:680px){
+ body.game.roaming #tools #skySwitch button{font-size:11px;padding:5px}
+ body.game.roaming #tools{gap:4px}
+}
+body.game.roaming.on-shore main{background:linear-gradient(#09233b14,transparent 22%,transparent 87%,#0a273729)!important}
+body.game.roaming.watch-surf main{background:none!important}
+body.game.roaming.watch-surf :is(header,#townAtlas,#place,#roamGoal,#tools #motions,#tools #walkHelp,#tools #roam,#tools #toBeach,#tools button:not(#enterShop):not(#skySwitch button)){display:none!important}
+body.game.roaming.watch-surf #tools{top:auto;bottom:4vh}
+@media(min-width:681px) and (max-width:950px){body.roaming #roamGoal{left:calc(50% - 50px);max-width:34vw;font-size:11px}}
+@media(max-width:680px){body.roaming #roamGoal{top:69px;left:auto;right:3vw;transform:none;max-width:calc(94vw - 149px);white-space:normal}}

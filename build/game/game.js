@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), nodes=story.nodes;
 const SAVE_KEY='shiomi_save_v2', OLD_KEY='shiomi_save_v1';
-const GOOD_END=56;
+const GOOD_END=story.endThresholds.good;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ALBUM_PAST=['卖花的阿姨','送冰的小哥','巷口的橘猫','邮筒和绣球花','雨棚下的自行车','早点铺的蒸笼','旧书店的窗','晾在阳台的床单','车站前的长椅','海边的小螃蟹','风铃和屋檐','冰淇淋车','放学的小学生','渔船进港','面包店的纸袋','电影院的旧海报','绣球花盆栽','邻家的柴犬','黄昏的电线杆','水族馆的企鹅','夏祭的灯笼','最后一班电车'];
 const ACT_NAMES=['旧书店','电影院','雨天餐厅','水族馆','防波堤','夏日祭'];
@@ -91,6 +91,20 @@ function ending(x){
  return good?['结局 · 第二个夏天','第二年，澪把相机架在同一扇窗前。她牵起你的手，笑着说：“第三十一张，换咱们俩一起拍。”','《汐见町的夏天》三十张，满页。第三十一张放不下，却也拍成了。 · 这个夏天的好感 '+x]
  :['结局 · 孤独终老','后来，你们偶尔互寄明信片，渐渐只剩新年问候。你终身未婚。白发苍苍那天，你在旧相册里翻到她发来的第一张照片，想起那个两个人都在让路的下午。','《汐见町的夏天》停在第三十张，第三十一页一直空着。 · 这个夏天的好感 '+x];
 }
+// 只调换显示位置，存档、回看与分支选择仍使用原始索引。
+function choiceOrder(k){
+ const n=nodes[k],ids=n.choices.map((_,i)=>i);
+ if(n.scored){
+  let seed=17;
+  for(const ch of k)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+  for(let i=ids.length-1;i>0;i--){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   const j=Math.floor(seed/4294967296*(i+1));
+   [ids[i],ids[j]]=[ids[j],ids[i]];
+  }
+ }
+ return ids;
+}
 function button(box,text,fn){
  if(box&&box.id==='options')return ticket(box,text,fn)
  const b=document.createElement('button');b.textContent=text;b.onclick=fn;box.append(b);return b
@@ -105,8 +119,6 @@ function ticket(box,text,fn){
 }
 function hud(){
  const b=$('#scoreVal')||$('main b');if(b)b.textContent=score;
- const hs=$('#hearts');
- if(hs)[...hs.children].forEach((h,i)=>{const f=Math.max(0,Math.min(1,(score-i*20)/20));h.style.setProperty('--f',f.toFixed(2));h.classList.toggle('on',f>0)});
  const aff=$('.hud-aff');if(aff)aff.dataset.score=score;
  $('#balance').textContent='底片 '+points+'　重拍 '+tickets;
  $('#map').textContent=unlocked?'翻回相册':'翻回相册 · 解锁需 1 底片';
@@ -236,9 +248,48 @@ document.addEventListener('keydown',e=>{
  if(typeof walk!=='undefined'&&walk.on)return;
  e.preventDefault();advance();
 });
+// 与相册共用的确认卡。仅确认按钮可以执行操作，关闭始终视为取消。
+const albumAsk=(()=>{
+ const panel=$('#albumPrompt'),cancel=$('#apCancel'),accept=$('#apAccept');
+ let action=null;
+ function settle(ok){
+  if(!panel.open)return;
+  const run=action;
+  action=null;
+  panel.close();
+  if(ok&&run)run();
+ }
+ cancel.onclick=$('#apClose').onclick=()=>settle(false);
+ accept.onclick=()=>settle(true);
+ panel.oncancel=e=>{e.preventDefault();settle(false)};
+ panel.onclick=e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)settle(false);
+ };
+ return (kind,run,choice='')=>{
+  if(panel.open)return;
+  const data={
+   restart:['新的一页','重新开始这个夏天？','当前存档会被覆盖，剧情进度、相册照片和收到的礼物都会清空。此操作无法撤销。','继续游戏','重新开始'],
+   unlock:['底片 × 1','翻开走过的那几页？','使用 1 枚底片解锁剧情回顾。本轮游戏中，你可以随时免费翻看已走过的分支。','返回背包','解锁相册'],
+   rewind:['重拍 × 1','换一个回答？','将使用 1 次重拍，回到这次选择。之后的剧情、好感和相册记录将按新路线重新计算。','保留原选项','重拍这一幕']
+  }[kind];
+  panel.dataset.kind=kind;
+  [$('#apTag').textContent,$('#apTitle').textContent,$('#apText').textContent,cancel.textContent,accept.textContent]=data;
+  $('#apChoice').hidden=!choice;
+  $('#apChoice').textContent=choice;
+  action=run;
+  panel.showModal();panel.scrollTop=0;
+  cancel.focus({preventScroll:true});
+ };
+})();
 function openMap(){
- if(!unlocked&&!confirm('花 1 枚底片翻回相册，重看这个夏天走过的路？解锁后可免费翻看。'))return;
- if(!unlock())return;$('#pack').close();draw();$('dialog').showModal()
+ const showMap=()=>{
+  if(!unlock())return;
+  $('#pack').close();draw();$('dialog').showModal();
+ };
+ if(unlocked)showMap();
+ else if(points>=1)albumAsk('unlock',showMap);
 }
 function draw(){
  hud();const wallet=$('#wallet'),tree=$('#tree');tree.replaceChildren();
@@ -247,14 +298,16 @@ function draw(){
  const info=document.createElement('p');info.textContent='已收礼物　'+Object.values(ledger).map(x=>x[0]).join(' · ')+'。相册已入册 '+Object.keys(album).length+' 张。深色是这次走过的路；点其他分支花 1 次重拍，之后的剧情将重走。';wallet.append(info);
  historyLog.forEach(({key:k,i},j)=>{
   const row=document.createElement('div');row.textContent='◆ '+(j+1)+'　'+nodes[k].text;row.append(document.createElement('br'));
-  nodes[k].choices.forEach((c,index)=>{
-   const b=button(row,c.label,()=>{if(confirm('消耗 1 次重拍，改选这条分支？之后的好感变化和相册入册将撤销，已收礼物保留。')){$('dialog').close();rewind(j,index)}});
+  choiceOrder(k).forEach(index=>{const c=nodes[k].choices[index];
+   const b=button(row,c.label,()=>albumAsk('rewind',()=>{
+    $('dialog').close();rewind(j,index);
+   },c.label));
    if(i===index)b.className='chosen';b.disabled=i===index||!tickets
   });tree.append(row)
  })
 }
 $('#close').onclick=()=>$('dialog').close();$('#map').onclick=openMap;
-$('#restart').onclick=()=>{if(confirm('清空这个夏天的进度和礼物，重新开始？'))start()};
+$('#restart').onclick=()=>albumAsk('restart',()=>start());
 function note(box,text){const row=document.createElement('p');row.textContent=text;box.append(row)}
 function bag(){
  hud();const gifts=$('#collection'),slot=$('#surprise');gifts.replaceChildren();slot.replaceChildren();
@@ -326,7 +379,7 @@ function mobile(app=''){
    list.append(row);
   }
   body.append(list);
-  note(body,'室内已到访 '+Object.keys(ex.visits).length+' 间（自由漫游时走近店门按 E 进入）。');
+  note(body,'室内已到访 '+Object.keys(ex.visits).length+' 间（自由漫游时走近店门按 R 进入）。');
   note(body,'西端地标 · 汐见湾摩天轮 & 登乘广场（自由漫游出西街，沿星见横丁穿过拱门即到；北侧可按汐见湾通り去落客环岛）。');
  }else if(app==='相机'){
   if(!canvas.width)note(body,'正在准备相机。');

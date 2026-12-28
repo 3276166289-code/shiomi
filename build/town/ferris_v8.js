@@ -180,29 +180,31 @@ const V8_FERRIS = (() => {
 
   /* ======================= 2. 摩天轮（南北向轮面） ======================= */
   const rotor = makeBatch(), rotorGlow = makeBatch(1.75);
-  // 双轮缘（在局部 XY 平面内；整组绕 Y 转 90° 后立到 Y-Z 平面）
-  for (const zz of [-.09, .09]) rotor.add(new THREE.TorusGeometry(R, .078, 6, 48), P.cream, new THREE.Matrix4().makeTranslation(0, 0, zz));
-  // 内环加强圈
-  rotor.add(new THREE.TorusGeometry(R * .56, .03, 4, 32), P.mustard, new THREE.Matrix4().makeTranslation(0, 0, .03));
-  // 32 根辐条（16 粗 + 16 细）
-  for (let i = 0; i < 32; i++) {
-    const a = i * Math.PI / 16;
-    const main = i % 2 === 0;
-    const len = R - .14, cy = (R + .14) / 2;
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -a));
-    rotor.add(new THREE.BoxGeometry(main ? .05 : .026, len, main ? .05 : .03), main ? P.steel : P.steelDark,
-      new THREE.Matrix4().compose(new THREE.Vector3(0, 0, 0), q, new THREE.Vector3(1, 1, 1)).multiply(new THREE.Matrix4().makeTranslation(0, cy, 0)));
+  // 两侧轮架之间只留顶部悬挂轴，座舱始终竖直，最大半深 .33。
+  const RAIL=.414, LEG=.61;
+  const axial=(radius,len,color,x,y,z)=>rotor.addCyl(radius,radius,len,color,x,y,z,12,Math.PI/2);
+  for(const side of [-1,1]){
+    const zz=side*RAIL;
+    rotor.add(new THREE.TorusGeometry(R,.038,8,96),P.cream,new THREE.Matrix4().makeTranslation(0,0,zz));
+    rotor.add(new THREE.TorusGeometry(R*.56,.019,6,64),P.mustard,new THREE.Matrix4().makeTranslation(0,0,zz));
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16, main=i%2===0;
+      const middle=(R+.18)/2;
+      rotor.addBox(main ? .037 : .017,R-.18,main ? .036 : .016,main?P.steel:P.steelDark,
+        Math.sin(a)*middle,Math.cos(a)*middle,zz,0,0,-a);
+    }
+    axial(.30,.092,P.brass,0,0,zz);
+    axial(.216,.115,P.steelDark,0,0,zz);
+    rotorGlow.add(new THREE.TorusGeometry(R,.014,5,96),'#ffbe62',new THREE.Matrix4().makeTranslation(0,0,zz+side*.037));
   }
-  // 轮毂
-  rotor.addCyl(.34, .34, .36, P.brass, 0, 0, 0, 18, Math.PI / 2);
-  rotor.addCyl(.21, .21, .46, P.steelDark, 0, 0, 0, 16, Math.PI / 2);
-  rotor.addCyl(.11, .11, .52, P.coral, 0, 0, 0, 12, Math.PI / 2);
-  // 轮缘灯带（细发光环）+ 东西两面各 16 颗灯珠
-  for (const zz of [-.15, .15]) rotorGlow.add(new THREE.TorusGeometry(R, .028, 4, 48), '#ffbe62', new THREE.Matrix4().makeTranslation(0, 0, zz));
-  for (let i = 0; i < 16; i++) {
-    const a = i * Math.PI / 8;
-    const col = i % 2 ? '#ffb050' : '#ffe2a0';
-    for (const zz of [-.15, .15]) rotorGlow.addSphere(.068, col, Math.sin(a) * (R + .02), Math.cos(a) * (R + .02), zz, 1, 1, .62);
+  axial(.115,2*LEG,P.coral,0,0,0);
+  for(let i=0;i<CAB;i++){
+    const a=i*Math.PI*2/CAB, x=Math.sin(a)*R, y=Math.cos(a)*R;
+    axial(.022,2*RAIL,P.steelDark,x,y,0);
+    for(const side of [-1,1]){
+      axial(.067,.073,P.brass,x,y,side*RAIL);
+      rotorGlow.addSphere(.052,i%2?'#ffb050':'#ffe2a0',x,y,side*(RAIL+.039),1,1,.49);
+    }
   }
   const rotorGroup = new THREE.Group();
   rotorGroup.name = 'v8:rotor';
@@ -312,9 +314,9 @@ const V8_FERRIS = (() => {
   gondBody.instanceColor.needsUpdate = true;
   root.add(gondBody, gondTrim);
 
-  /* ---------- 双 A 字支腿（东西两片支撑面 x=±.32，腿脚沿南北张开 ±1.65） ---------- */
+  /* ---------- 双 A 字支腿（东西两片支撑面 x=±LEG，腿脚沿南北张开 ±1.65） ---------- */
   for (const xs of [-1, 1]) {
-    const xx = xs * .32;
+    const xx = xs * LEG;
     for (const zs of [-1, 1]) {
       const footZ = zs * 1.65;
       struct.addBox(.30, .18, .30, '#b3ab9c', xx, .09, footZ);
@@ -428,22 +430,22 @@ const V8_FERRIS = (() => {
   // 栏杆（南北两长边，西侧登乘边留空）
   for (const zs of [-1, 1]) {
     const zz = zs * 1.415;
-    struct.addBox(3.34, .04, .045, P.cream, 2.16, .655, zz);
-    struct.addBox(3.34, .028, .035, P.teal, 2.16, .50, zz);
-    for (let k = 0; k < 7; k++) struct.addBox(.04, .36, .04, P.teal, .63 + k * .51, .48, zz);
+    struct.addBox(3.06, .04, .045, P.cream, 2.30, .655, zz);
+    struct.addBox(3.06, .028, .035, P.teal, 2.30, .50, zz);
+    for (let k = 0; k < 7; k++) struct.addBox(.04, .36, .04, P.teal, .80 + k * .49, .48, zz);
   }
-  // 雨棚：四柱 + 人字条纹棚顶（脊线南北向 x=2.18，檐口 x=.50 / 3.86，z ±1.72）
-  for (const px of [.76, 3.56]) for (const pz of [-1.28, 1.28]) {
+  // 雨棚：四柱 + 人字条纹棚顶（脊线南北向 x=2.18，檐口 x=.78 / 3.86，z ±1.72）
+  for (const px of [.94, 3.56]) for (const pz of [-1.28, 1.28]) {
     struct.addBox(.05, 1.10, .05, P.teal, px, .30 + .55, pz);
     struct.addBox(.085, .045, .085, P.brass, px, .30 + 1.10, pz);
   }
   {
     const RA = Math.atan2(.20, 1.68);         // 屋面坡角 6.79°
-    for (const [cx, rz] of [[1.34, RA], [3.02, -RA]])
+    for (const [cx, rz, len] of [[1.48, Math.atan2(.20,1.40),1.42], [3.02, -RA,1.697]])
       for (let k = 0; k < 6; k++)
-        struct.addBox(1.697, .05, .580, k % 2 ? P.cream : P.teal, cx, 1.52, -1.4333 + k * .5733, 0, 0, rz);
+        struct.addBox(len, .05, .580, k % 2 ? P.cream : P.teal, cx, 1.52, -1.4333 + k * .5733, 0, 0, rz);
     struct.addBox(.09, .055, 3.48, P.cream, 2.18, 1.628, 0);           // 屋脊压条
-    for (const ex of [.505, 3.855]) struct.addBox(.065, .05, 3.50, P.cream, ex, 1.398, 0); // 檐口收边
+    for (const ex of [.785, 3.855]) struct.addBox(.065, .05, 3.50, P.cream, ex, 1.398, 0); // 檐口收边
   }
   struct.addBox(1.72, .045, .78, P.teal, 5.0, 1.20, 0);                 // 站房两侧门廊檐
   // 雨棚下灯串（两列 × 10）

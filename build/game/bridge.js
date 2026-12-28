@@ -45,6 +45,21 @@ void main(){
  mat4 M=mat4(0.0);
  for(int k=0;k<20;k++){ if(k==ia) M+=joints[k]*bl; if(k==ib) M+=joints[k]*(1.0-bl); }
  vec3 lp=(M*vec4(p,1.0)).xyz; vec3 ln=normalize(mat3(M)*nrm);
+ // Carry all skirt layers with the same front/back leg envelope.
+ if(abs(tg-5.0)<0.5){
+   float h=1.0-smoothstep(.36,.85,p.z);
+   vec4 probe=vec4(0.,0.,p.z,1.);
+   float knee=smoothstep(.37,.51,p.z);
+   float left=mix((joints[11]*probe).y,(joints[10]*probe).y,knee)-(joints[1]*probe).y;
+   float right=mix((joints[18]*probe).y,(joints[17]*probe).y,knee)-(joints[1]*probe).y;
+   lp.y+=h*mix(min(0.,min(left,right)),max(0.,max(left,right)),smoothstep(-.14,.14,p.y))*.78;
+   // Only bend over the lap when both thighs lift together.
+   float seated=smoothstep(.48,.96,min(joints[10][2].y,joints[17][2].y));
+   float fold=max(0.,.48-p.z);
+   vec3 lap=(joints[10]*vec4(p.x,p.y*.72,max(p.z,.48),1.)).xyz;
+   lap.y-=fold*.75;lap.z-=fold*.72;
+   lp=mix(lp,lap,seated*(1.-smoothstep(.715,.91,p.z)));
+ }
  vec4 wp=modelMatrix*vec4(lp,1.0);
  vW=wp.xyz; vN=normalize(mat3(modelMatrix)*ln); vC=aCol.rgb; vTag=tg;
  gl_Position=projectionMatrix*viewMatrix*wp;
@@ -112,7 +127,12 @@ async function unpackOutfit(encoded){
  return geo;
 }
 async function initMio(){
- for(const data of __WARDROBE__)wardrobe.push(await unpackOutfit(data));
+ const outfits=__WARDROBE__;
+ for(const [i,data] of outfits.entries()){
+  window.__shiomiLaunch.set(53+12*i,'正在整理服装　'+(i+1)+' / '+outfits.length);
+  await window.__shiomiLaunch.paint();
+  wardrobe.push(await unpackOutfit(data));
+ }
  const geo=wardrobe[0];
  mioUniforms={joints:{value:Array.from({length:20},()=>new THREE.Matrix4())},uTime:{value:0},uFace:{value:new THREE.Vector3(.2,.05,.2)},uTint:{value:new THREE.Color(1,1,1)},uSunDir:{value:new THREE.Vector3(.35,.80,.55).normalize()},uSunCol:{value:new THREE.Color(1.0,1.0,1.06)},uSkyCol:{value:new THREE.Color(.40,.50,.66)},uGroundCol:{value:new THREE.Color(.28,.25,.21)},uFillDir:{value:new THREE.Vector3(-.6,.3,-.5).normalize()},uFillCol:{value:new THREE.Color(.22,.28,.40)},uRimCol:{value:new THREE.Color(.55,.52,.46)},uSpec:{value:.34},uExp:{value:1.14}};
  const mat=new THREE.ShaderMaterial({uniforms:mioUniforms,vertexShader:MIO_VS,fragmentShader:MIO_FS,side:THREE.DoubleSide});
@@ -155,12 +175,21 @@ function gradeKind(n){
  if(r==='aqua'||actIdx())return 'dusk';
  return 'afternoon';
 }
+const stormSky=canvasTex(16,256,(g,w,h)=>{
+ const a=g.createLinearGradient(0,0,0,h);
+ a.addColorStop(0,'#425566');a.addColorStop(.43,'#738796');a.addColorStop(.52,'#bacbd2');a.addColorStop(1,'#92aeb6');
+ g.fillStyle=a;g.fillRect(0,0,w,h);
+});
 function setGrade(kind){
  kind=GRADES[kind]?kind:'afternoon';
  const g=GRADES[kind],wantNight=!!g.night;
  if(gradeCur===kind)return;
  gradeCur=kind;gameNight=wantNight;
  setNight(wantNight);
+ const wet=kind==='rain';
+ seaMat.uniforms.uStorm.value=+wet;
+ scene.fog.near=wet?3.8:38;scene.fog.far=wet?23:92;
+ if(wet){skyMat.map=stormSky;skyMat.needsUpdate=true;fill.intensity=.14}
  renderer.toneMappingExposure=g.expo||1.18;
  if(kind==='dusk'){sun.intensity=g.sun;sun.color.set(g.sunCol);hemi.intensity=g.hemi;scene.fog.color.set(g.fog);scene.background.set(g.bg)}
  else if(kind==='rain'){sun.intensity=g.sun;sun.color.set(g.sunCol);hemi.intensity=g.hemi;hemi.color.set('#e6eef2');hemi.groundColor.set('#7f8c8a');scene.fog.color.set(g.fog);scene.background.set(g.bg)}
@@ -181,13 +210,13 @@ function applySpotCamera(){
 /* 近景镜头防穿墙：只对游戏近景（dist<6）从人物向镜头打射线，先撞到建筑就收近；总图/俯视不受影响 */
 const camRay=new THREE.Raycaster();let camWalls=null,camCache={k:'',d:0};
 function camHit(){
- const k=[target.x,target.y,target.z,theta,phi,dist].map(v=>v.toFixed(2)).join('|');
+ const k=[target.x,target.y,target.z,theta,phi,dist].map(v=>v.toFixed(4)).join('|');
  if(camCache.k===k)return camCache.d;
  if(!camWalls)camWalls=scene.children.filter(g=>typeof g.name==='string'&&g.name.startsWith('lot:'));
  camRay.set(target,new THREE.Vector3(Math.sin(phi)*Math.sin(theta),Math.cos(phi),Math.sin(phi)*Math.cos(theta)));
  camRay.near=0;camRay.far=dist;
  const h=camRay.intersectObjects(camWalls,true).find(r=>r.object.isMesh&&r.object.visible);
- camCache={k,d:h?Math.max(.3,h.distance-.12):dist};
+ camCache={k,d:h?Math.max(.025,h.distance-.065):dist};
  return camCache.d;
 }
 updateCamera=function(){
@@ -202,6 +231,7 @@ updateCamera=function(){
 const gRay=new THREE.Raycaster();gRay.far=3;const gCache={};
 function groundAt(wx,wz){
  /* V9 二层：walk.floor=1 时把射线起点/允许高度抬到二层，命中露台面 */
+ if(onPier(wx+18,13-wz))return .54;
  const fl=(typeof walk!=='undefined'&&walk.floor)?1:0;
  const ceil=Math.max(.35+fl*1.0,(typeof walk!=='undefined'&&walk.groundCeil)||0);
  const k=wx.toFixed(2)+'|'+wz.toFixed(2)+'|'+ceil.toFixed(2);let y=gCache[k];
@@ -209,7 +239,7 @@ function groundAt(wx,wz){
   gRay.set(new THREE.Vector3(wx,ceil+.65,wz),new THREE.Vector3(0,-1,0));
   y=null;
   for(const h of gRay.intersectObjects(scene.children,true)){
-   const o=h.object;if(!o.isMesh||!o.visible)continue;
+   const o=h.object;if(!o.isMesh||!o.visible||o.userData.noFooting)continue;
    let q=o,bad=false;while(q){if(q===mio||q===fx.group){bad=true;break}q=q.parent}
    if(bad||o===mioShadow)continue;
    if(h.point.y>ceil)continue;
@@ -292,7 +322,6 @@ function gameScene(){
   const j=(Object.keys(nodes).indexOf(key)%5-2);poseTurn=j*.04;
  }
  setGrade(gradeKind(n));
- $('#weather').className=room==='rain'&&!n.stage?'rain':'';
  applyMio(); applySpotCamera();
  stageSet();
  if(gameScene.lastKey!==key){
@@ -324,18 +353,54 @@ function storyMotion(){
  const name=actionByNode[key]||(key.endsWith('_bye')?'Wave':key.endsWith('_name')?'Bow':key.endsWith('_night')?'Shy':key==='finish'?(score>=GOOD_END?'Laugh':'Listen'):delta>10?'Laugh':delta>=7?'Nod':delta===4?'Listen':'Nod');
  play(name);
 }
+// Two-link legs in character metres. A planted ankle stays on its tread while
+// the other swings two risers, clearing the nosing before moving forward.
+function stairPose(data,s){
+ const {phase,dir,run,rise,count,level}=s;
+ const n=Math.floor(phase),u=phase-n,feet=[];
+ const clamp=i=>Math.max(0,Math.min(count,i));
+ const ease=(a,b)=>THREE.MathUtils.smoothstep(u,a,b);
+ const swing=dir>0?ease(.18,.94):ease(.06,.82);
+ const height=ease(0,.63);
+ for(let j=0;j<2;j++){
+   const stance=(n%2)===j;
+   const tread=stance?n+.5:n-.5+2*swing;
+   const floor=stance?n+1:clamp(n)+(clamp(n+2)-clamp(n))*height;
+   const lift=stance?0:.078*Math.sin(Math.PI*u);
+   feet.push({y:-(tread-phase)*run*dir/UNIT+.018,z:(floor-level)*rise/UNIT+lift});
+ }
+ // Settle the pelvis just enough to keep each shin within reach.
+ const drop=Math.min(0,...feet.map(f=>f.z+Math.sqrt(Math.max(.01,.739**2-f.y*f.y))-.74));
+ for(let j=0;j<20;j++)data[16*j+14]+=drop;
+ function joint(id,angle,py,pz,y,z){
+   const k=16*id,c=Math.cos(angle),s=Math.sin(angle);
+   data.fill(0,k,k+16);data[k]=data[k+15]=1;
+   data[k+5]=data[k+10]=c;data[k+6]=s;data[k+9]=-s;
+   data[k+13]=y-c*py+s*pz;data[k+14]=z-s*py-c*pz;
+ }
+ feet.forEach((foot,j)=>{
+   const id=10+7*j,hip=.83+drop,ankle=.09+foot.z,down=hip-ankle;
+   const mid=Math.atan2(foot.y,down);
+   const bend=Math.acos(Math.min(1,Math.hypot(foot.y,down)/.74));
+   const thigh=mid-bend;
+   joint(id,thigh,0,.83,0,hip);
+   joint(id+1,mid+bend,0,.46,.37*Math.sin(thigh),hip-.37*Math.cos(thigh));
+   joint(id+2,0,0,.09,foot.y,ankle);
+ });
+}
 function animateMio(t){
  if(!mio)return;
  let elapsed=Math.max(0,t-begin)/1000;
  let clip=clips[playing]||clips.Idle,f=elapsed*12;
  const wc=(wardrobe[2]===mioInner.geometry&&clips.WalkC3)?clips.WalkC3:clips.Walk;
  if(playing==='Walk'&&clips.Walk&&(walk.on||(typeof companionActive==='function'&&companionActive()))){clip=wc;f=(walk.phase||0)%(clip.length-1)}
- else if(playing==='Climb'&&clips.Climb&&typeof walk!=='undefined'&&walk.climb){clip=clips.Climb;f=(t/1000*15.6)%(clip.length-1)}
+ else if(playing==='Climb'&&clips.Climb&&typeof walk!=='undefined'&&walk.tread){clip=clips.Climb;f=(walk.tread.phase*.5%1)*(clip.length-1)}
  else if(playing==='Sit'&&clips.Sit&&typeof walk!=='undefined'&&(walk.ride||window.__storyRideOn)){clip=clips.Sit;f=0}
  else if(clip&&f>=clip.length-1){f=(f-clip.length+1)%(clips.Idle.length-1);clip=clips.Idle}
  if(!clip)return;
  let i=Math.floor(f),a=clip[i],b=clip[i+1]||a,u=f-i,mix=previous?Math.min(1,elapsed/.16):1;
  for(let k=0;k<323;k++)skinData[k]=(a[k]+(b[k]-a[k])*u)*mix+(previous?previous[k]*(1-mix):0);
+ if(playing==='Climb'&&walk.tread)stairPose(skinData,walk.tread);
  for(let j=0;j<20;j++)mioUniforms.joints.value[j].fromArray(skinData,j*16);
  mioUniforms.uTime.value=t/1000;
  const rest=clip===clips.Idle?Math.min(1,Math.max(0,elapsed*12-clips[playing].length+1)/4):0;
@@ -343,7 +408,7 @@ function animateMio(t){
  mioUniforms.uFace.value.set(...(expression||[skinData[320]+rest*(mood-.2),skinData[321],skinData[322]+rest*.12]));
 }
 let lastLoop=0;
-function gameLoop(t){requestAnimationFrame(gameLoop);if(mio){const dt=Math.min(.05,Math.max(0,(t-lastLoop)/1000));lastLoop=t;stepWalk(t);animateMio(t);updateFx(t);updateDoor(dt)}}
+function gameLoop(t){requestAnimationFrame(gameLoop);if(mio){const dt=Math.min(.05,Math.max(0,(t-lastLoop)/1000));lastLoop=t;stepWalk(t);townAtlas(t);animateMio(t);updateFx(t);townRain.update(dt);updateDoor(dt)}}
 
 /* 交互绑定（沿用 v06 的交互口径） */
 $('#focus').onclick=toggleInspect;
@@ -467,55 +532,49 @@ $('#snap').onclick=()=>{
  const h=$('#hint');
  if(!(walk.on||inspecting)){$('#motionMenu').close();h.textContent='先按 G 自由漫游（或 F 观察），再回来和她合影。';clearTimeout($('#snap').t);$('#snap').t=setTimeout(()=>{if(h.textContent.startsWith('先按 G'))h.textContent=''},2200);return}
  try{
-  renderer.render(scene,camera);
+  renderer.render(scene,window.shiomiRideCamera?.(camera) || camera);
   const src=canvas.toDataURL('image/jpeg',.9);
   photos.push({src,name:'和澪的合影 · '+(clipNames[playing]||'自然呼吸'),pose:playing});
   $('#motionMenu').close();
   h.textContent='已收进「我的街拍」 · 手机 → 相册查看。';clearTimeout($('#snap').t);$('#snap').t=setTimeout(()=>{if(h.textContent.startsWith('已收进'))h.textContent=''},2400);
  }catch(e){h.textContent='这次没拍成，再按一次试试。'}
 };
-/* 真开门：在咖啡店立面上放一扇可绕铰链转动的门（原门视频已删除） */
-let cafeDoor=null,doorAngle=0;
-function makeCafeDoor(){
- if(cafeDoor)return;
- const b=buildings.find(o=>o.key==='cafe');if(!b)return;
- const w=b.gate,h=.42,g=new THREE.Group();
- g.position.set(X(b.door[0])+.008,UP+.004,Z(b.door[1]));
- g.rotation.y=Math.PI/2;
- const hinge=new THREE.Group();hinge.position.x=w/2;g.add(hinge);
- const panel=new THREE.Mesh(new THREE.BoxGeometry(w,h,.014),fmat('#5d4738',{roughness:.78}));
- panel.position.set(-w/2,h/2,0);hinge.add(panel);
- const glass=new THREE.Mesh(new THREE.BoxGeometry(w*.62,h*.40,.004),fmat('#bfe0ea',{roughness:.25}));
- glass.position.set(-w/2,h*.70,.010);hinge.add(glass);
- const knob=new THREE.Mesh(new THREE.SphereGeometry(.011,10,8),fmat('#e2c675',{roughness:.35}));
- knob.position.set(-w*.14,h*.48,.014);hinge.add(knob);
- scene.add(g);cafeDoor={hinge,w,h};
+/* 门扇共用地块的铰链，保留咖啡店剧情开门。 */
+const shopDoors=[];
+function initShopDoors(){
+ for(const b of buildings){
+  const g=scene.getObjectByName('entrance:'+b.key);
+  if(g)shopDoors.push({key:b.key,leaves:g.children.filter(o=>o.isGroup),angle:0});
+ }
 }
 function updateDoor(dt){
- if(!cafeDoor)return;
- const target=nodes[key]&&nodes[key].door?1:0;
- doorAngle+=(target-doorAngle)*Math.min(1,dt*3.6);
- cafeDoor.hinge.rotation.y=doorAngle*1.75;
+ for(const d of shopDoors){
+  const open=walk.on?walk.inside===d.key&&performance.now()<walk.in?.doorUntil:d.key==='cafe'&&nodes[key]?.door;
+  d.angle+=((open?1:0)-d.angle)*(1-Math.exp(-8*dt));
+  for(const leaf of d.leaves)leaf.rotation.y=(leaf.name==='right'?1:-1)*1.43*d.angle;
+ }
 }
 canvas.id='world';document.body.classList.add('game');
-
-
-
 async function bootGame(){
  try{
-  const ld=$('#loading');if(ld)ld.textContent='正在载入澪…';
-  await new Promise(r=>requestAnimationFrame(()=>r()));
+  const intro=window.__shiomiLaunch;
+  await intro.paint();
   await initMio();
-  if(ld)ld.textContent='正在布置相册…';
-  makeCafeDoor();
+  intro.set(89,'正在读取相册与进度');
+  await intro.paint();
+  initShopDoors();
   begin=performance.now();
   resume();
-  $('#loading').hidden=true;
-  document.title='汐见町 · 夏日相册 V1';
+  intro.set(96,'正在绘制第一帧');
+  await intro.paint();
+  animateMio(performance.now());
+  renderer.render(scene,camera);
+  if(!await intro.finish())return;
+  document.title='汐见町 · 夏日相册 V1.1.8';
   window.__gameReady=true;
   requestAnimationFrame(gameLoop);
   window.__walk=()=>{const keys=Object.keys(nodes);let errs=0;for(const k of keys){try{visit(k)}catch(e){errs++;console.error(e)}}start();let steps=0;while(steps<80){const n=nodes[key];if(n.choices)select(0);else if(n.next)visit(n.next);else break;steps++}return {nodes:keys.length,errs,end:key,score,room}};
   window.__snapPlaces=()=>Object.keys(SPOTS).map(r=>({r,x:X(SPOTS[r].x),z:Z(SPOTS[r].y)}));
- }catch(e){$('#loading').textContent='载入失败：'+e.message;document.title='ERR '+e.message;console.error(e)}
+ }catch(e){window.__shiomiLaunch.fail(e)}
 }
 bootGame();
