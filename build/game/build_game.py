@@ -33,7 +33,7 @@ for k, n in nodes.items():
 
 # 样式：v06 基础样式 + design.css + 覆盖（去掉照片背景，露出 3D 地图）
 style = read(here / 'game_base.css').replace('STREET_URI', '').replace('CAFE_URI', '')
-style += '\n' + read(here / 'design.css')
+style += '\n' + read(here / 'design.css') + '\n' + read(here / 'pocket.css')
 style += '''
 body{background:#cfe8f2}
 main,main.cafe,main.night,main.brief{background:linear-gradient(#071b3055,transparent 24%,transparent 54%,#061a2bcc 86%,#061a2bf0)!important;pointer-events:none}
@@ -41,7 +41,8 @@ body.game #hud,body.game #bar,body.game #viewname,body.game #v4rooms{display:non
 #loading{z-index:40}
 /* V10 室内合并：剧情舞台不再是 iframe 背景，主场景 canvas 保持可见（相机直接摆进房间） */
 body.staged #world{visibility:visible!important}
-#storyStage{background:transparent!important;pointer-events:none;z-index:1}
+#storyStage{background:transparent!important;pointer-events:none;z-index:0}
+#weather{z-index:0}
 #storyStage iframe{display:none!important}
 #storyStage #stageShade{z-index:1}
 '''
@@ -84,7 +85,7 @@ bridge = patch(bridge, '__PORTRAITS__', json.dumps(['data:image/png;base64,'+b64
 script = ('<script type="text/plain" id="sh-game">\nconst story=' + json.dumps(s, ensure_ascii=False) + ';\n'
           + read(here / 'game.js') + '\n' + read(here / 'rain.js') + '\n' + read(here / 'ride_view.js') + '\n' + bridge + '\n' + read(here / 'audio.js') + '\n'
           + read(here / 'minigames.js') + '\n' + read(here / 'companion.js') + '\n'
-          + read(here / 'activities.js') + '\n' + read(here / 'story_v05.js') + '\n' + read(here / 'interior.js') + '\n' + read(here / 'minimap.js') + '\n</script>\n')
+          + read(here / 'activities.js') + '\n' + read(here / 'pocket.js') + '\n' + read(here / 'story_v05.js') + '\n' + read(here / 'interior.js') + '\n' + read(here / 'minimap.js') + '\n</script>\n')
 assert '</body>' in page
 page = page.replace('</body>', script + '</body>', 1)
 

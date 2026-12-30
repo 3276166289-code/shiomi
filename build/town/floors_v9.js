@@ -104,8 +104,10 @@
     }
     const inner=stair.x+stair.width/2,run=stair.start-stair.end;
     const slab=(l,r,a,b)=>B((l+r)/2,-.017,(a+b)/2,r-l,.034,b-a,oak);
-    slab(inner,w,-d,d);
-    slab(-w,inner,-d,stair.end);slab(-w,inner,stair.start,d);
+    // Recess the slab behind the exterior and the inner window lining.
+    const edgeW=w-.014,edgeD=d-.014;
+    slab(inner,edgeW,-edgeD,edgeD);
+    slab(-edgeW,inner,-edgeD,stair.end);slab(-edgeW,inner,stair.start,edgeD);
     const pitch=run/stair.count,rise=(H-stair.base)/stair.count;
     for(let i=0;i<stair.count;i++){
       const z=stair.start-(i+.5)*pitch,y=(i+1-stair.count)*rise;

@@ -16,6 +16,7 @@ function mainDecor(h,o,detailAction){
  }
  function toggle(name,on,off,draw){
    const set=new THREE.Group();g.add(set);target=set;draw();target=g;set.visible=false;
+   set.name="detail:"+name;
    detailAction(name,()=>{set.visible=!set.visible;return set.visible?on:off});
  }
  if(key==='cafe'){
@@ -26,8 +27,9 @@ function mainDecor(h,o,detailAction){
    pot(ink,-.423,.378,z,.061,.01);
    block(brass,-.423,.268,z+.05,.05,.009,.009);
    for(const [x,a] of [[-.25,.06],[.22,.04]]){
+     const service=new THREE.Group();service.name=x>0?'cafe:windowCup':'cafe:counterCup';g.add(service);target=service;
      pot(milk,x,.165,a,.058,.01);pot(teal,x,.196,a,.038,.052,.03);
-     oval(teal,x+.038,.199,a,.015,.014,.007);
+     oval(teal,x+.038,.199,a,.015,.014,.007);target=g;
    }
    toggle('冲泡双人咖啡','两杯手冲放上圆桌，奶泡浮成一颗心。','杯子洗净了。',()=>{
      for(const [x,a] of [[-.25,.06],[.22,.04]]){
@@ -126,7 +128,7 @@ function mainDecor(h,o,detailAction){
      oval(milk,-.448,.399,.749,.036,.026,.035);
    });
    toggle('开关放映厅壁灯','两侧的金色壁灯亮了。','壁灯熄灭，准备放映。',()=>{
-     for(const s of [-1,1])for(let i=0;i<4;i++)block(milk,s*1.128,.49,-.85+i*.274,.018,.124,.046).material=mat(milk,{emissive:'#ffb454',emissiveIntensity:1.2});
+     for(const s of [-1,1])for(let i=0;i<6;i++)block(milk,s*1.128,.49,-o.d/2+.282+i*.274,.018,.124,.046).material=mat(milk,{emissive:'#ffb454',emissiveIntensity:1.2});
    });
  }
  if(key==='aqua'){

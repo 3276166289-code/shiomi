@@ -55,7 +55,7 @@ const plots={
   "cafe": [11.48, 14.8, 5.5, 4.3, 0.325, 1.05],
   "cake": [14.72, 14.8, 5.75, 4.3, 0.335, 1],
   "books": [11.48, 12.6, 5.5, 4.3, 0.31, 1],
-  "cinema": [14.72+2.95*Math.SQRT2*UNIT/2, 12.6, 8.55, 8.20, 0, 1.6],
+  "cinema": [14.99+2.95*Math.SQRT2*UNIT/2, 12.6, 8.55, 10.60, 0, 1.6],
   "market": [14.72, 10.4, 5.5, 4.1, 0.32, 1.1],
   "diner": [11.48, 10.4, 5.5, 4.3, 0, 1.25],
   "aqua": [31.6, 10.8, 16, 9.5, 0, 2.4],
@@ -1317,7 +1317,7 @@ function interiorCafe(g, o) {
   }
   /* 圆桌 + 椅子 */
   tableRound(g, -.25, .06, .11, .15); tableRound(g, .22, .04, .11, .15);
-  chair(g, -.37, .18, .7); chair(g, -.32, -.08, 3.1); chair(g, .34, .15, -.7); chair(g, .14, -.10, 2.8);
+  chair(g, -.37, .18, .7); chair(g, -.32, -.08, 3.1); chair(g, .34, .15, -.7); chair(g, .14, -.10, .5);
   pendant(g, -.25, .06, ih - .14); pendant(g, .22, .04, ih - .14);
 }
 function interiorSweets(g, o) {
@@ -1338,7 +1338,7 @@ function interiorSweets(g, o) {
   box(g, iw * .76, .025, .05, '#a85a62', 0, .30, -o.d / 2 + .075);
   for (let i = 0; i < 8; i++) box(g, .06, .07, .05, ['#ffe1a8', '#f6c1cf', '#c8e6c9', '#f7a072'][i % 4], -.29 + i * .085, .50, -o.d / 2 + .075);
   for (let i = 0; i < 8; i++) box(g, .055, .055, .05, cols[i % 6], -.29 + i * .085, .335, -o.d / 2 + .075);
-  tableRound(g, .16, .12, .09, .15, '#fff0ea'); chair(g, .31, .20, 1.0); chair(g, .02, .20, -1.4);
+  tableRound(g, .16, .12, .09, .15, '#fff0ea'); chair(g, .31, .20, 1.0); chair(g, .02, .20, 2.06);
   pendant(g, -.08, .04, ih - .14); pendant(g, .20, .13, ih - .14);
 }
 function interiorBooks(g, o) {
@@ -1355,7 +1355,7 @@ function interiorBooks(g, o) {
     const bk = box(g, .14, .025, .10, ['#b23b3b', '#3b6ab2', '#3b8a62', '#d19a3b'][i], .10, .168 + i * .027, .08);
     bk.rotation.y = (i % 2 ? .3 : -.2);
   }
-  chair(g, -.06, .16, -.6);
+  chair(g, -.105, .16, 1.76);
   pendant(g, -.10, .06, ih - .14); pendant(g, .18, .06, ih - .14);
 }
 function interiorDiner(g, o) {
@@ -1373,7 +1373,7 @@ function interiorDiner(g, o) {
   for (let i = 0; i < 4; i++) box(g, .04, .01, .005, '#e8b87a', -.17 + i * .11, .51, -o.d / 2 + .048);
   /* 小桌 + 红灯笼 */
   tableRound(g, -.22, .08, .09, .15, '#7a5a42'); tableRound(g, .20, .10, .09, .15, '#7a5a42');
-  chair(g, -.35, .18, .9); chair(g, .32, .18, -.8);
+  chair(g, -.35, .18, 2.02); chair(g, .32, .18, -.8);
   for (const lx of [-.28, .28]) {
     const lan = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), new THREE.MeshStandardMaterial({ color: '#d94a35', emissive: '#b02a1e', emissiveIntensity: .55, roughness: .5 }));
     lan.scale.y = 1.25; lan.position.set(lx, ih - .14, .10); g.add(lan);
@@ -1414,7 +1414,8 @@ function interiorCinema(g,o){
   }
   const light=(x,y,z,w,h,d)=>{const m=B(x,y,z,w,h,d,milk);m.material=mat(milk,{emissive:'#ffc478',emissiveIntensity:1.5});m.castShadow=false};
   // Foyer, ticket counter, concession and the lit entrance to the side aisle.
-  B(0,.031,.78,iw,.006,.746,'#bb8b70');
+  const front=id/2,back=-o.d/2;
+  B(0,.029,(front+.41)/2,iw,.002,front-.41,'#bb8b70');
   B(-.21,.435,.41,1.94,.817,.05,'#613348');
   B(1.145,.435,.41,.088,.817,.05,'#613348');
   B(.93,.683,.41,.344,.318,.05,'#613348');
@@ -1440,20 +1441,20 @@ function interiorCinema(g,o){
     B(.2+j*.104,.36,.45,.092,.29,.018,[red,'#336272','#bb7454'][j]);
     plaque(['汐','见','町'][j],.2+j*.104,.36,.464,.086,.09);
   }
-  for(const x of [-.77,0,.77])light(x,ih-.022,.784,.39,.02,.056);
+  for(const x of [-.77,0,.77])light(x,ih-.022,.95,.39,.02,.056);
   // Blackout panels and a recessed screen facing the seats.
-  B(0,.418,-1.099,1.64,.73,.037,dark);
+  B(0,.418,back+.061,1.64,.73,.037,dark);
   for(const side of [-1,1]){
-    for(let i=0;i<7;i++)B(side*(.795+i*.049),.427,-1.052+(i%2)*.02,.049,.794,.066,i%2?'#75213a':red);
-    for(let i=0;i<5;i++){
-      const z=-.885+i*.274;
+    for(let i=0;i<7;i++)B(side*(.795+i*.049),.427,back+.108+(i%2)*.02,.049,.794,.066,i%2?'#75213a':red);
+    for(let i=0;i<6;i++){
+      const z=back+.282+i*.274;
       B(side*1.151,.41,z,.032,.65,.247,i%2?'#382539':'#503244');
       light(side*1.131,.14,z,.009,.019,.074);
     }
   }
   const film=canvasTex(960,405,()=>{});
   const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.52,.642),new THREE.MeshBasicMaterial({map:film,toneMapped:false}));
-  screen.name='cinema:screen';screen.position.set(0,.433,-1.074);g.add(screen);
+  screen.name='cinema:screen';screen.position.set(0,.433,back+.086);g.add(screen);
   const ctx=film.image.getContext('2d');
   let last='';
   function project(reel,t){
@@ -1494,7 +1495,7 @@ function interiorCinema(g,o){
   g.userData.project=project;project(0,4);
   // Three rows with side aisles. Keep the rear crossover clear for the entrance.
   for(let row=0;row<3;row++)for(let j=0;j<8;j++){
-    const x=(j-3.5)*.174,z=-.505+row*.273;
+    const x=(j-3.5)*.174,z=-.72+row*.325;
     B(x,.081,z,.117,.10,.096,dark);
     B(x,.134,z,.147,.046,.126,red);
     B(x,.185,z+.063,.147,.211,.041,'#80243e');
@@ -1761,7 +1762,7 @@ function installFront(g,o,tex){
   if(tex.lining){
     const inner=new THREE.Mesh(new THREE.PlaneGeometry(o.w,o.h),
       new THREE.MeshStandardMaterial({map:tex.lining,side:THREE.BackSide,alphaTest:.5,alphaToCoverage:true,roughness:.95}));
-    inner.name='innerFront:'+o.key;inner.position.set(0,o.h/2,o.d/2-.005);
+    inner.name='innerFront:'+o.key;inner.position.set(0,o.h/2,o.d/2-.0115);
     inner.receiveShadow=true;g.add(inner);
     for(const side of [-1,1])box(g,.017,.435,.031,o.trim,o.w*o.offset+side*(o.gate/2+.009),.246,o.d/2-.012);
     box(g,o.gate+.04,.022,.032,o.trim,o.w*o.offset,.466,o.d/2-.012);
@@ -2046,12 +2047,12 @@ for (const o of buildingSpecs) {
   };
   block(w+.09,.055,d+.08,teal,0,h+.0275,0);
   window.__v9.buildUpper(g,o);
-  block(w,.028,d,stone,0,.014,0);
+  block(w-.012,.028,d-.012,stone,0,.014,0);
   for(const side of [-1,1]){
     for(const base of [0,.68]){
       const x=side*(w/2-.023);
-      for(const y of [.095,.585])block(.045,.19,d,cream,x,base+y,0);
-      for(const dz of [-.55,0,.55])block(.045,.30,dz?z-.49:.22,cream,x,base+.34,dz?Math.sign(dz)*(z+.49)/2:0);
+      for(const y of [.095,.585])block(.045,.19,d-.008,cream,x,base+y,0);
+      for(const dz of [-.55,0,.55])block(.045,.30,dz?z-.494:.22,cream,x,base+.34,dz?Math.sign(dz)*(z+.486)/2:0);
       for(const dz of [-.3,.3]){
         block(.009,.30,.38,teal,x,base+.34,dz).material=glassSideMat;
         block(.046,.30,.012,teal,x,base+.34,dz);
@@ -2220,7 +2221,7 @@ for (const o of buildingSpecs) {
   box(g,w,.59,d-.016,'#287488',0,1.325,.012);
   box(g,w+.038,.045,d+.04,rim,0,1.59,0);
   for(const side of [-1,1]){
-    const span=(w-o.gate)/2, mid=side*(o.gate/2+span/2);
+    const jamb=o.gate/2+.004,span=w/2-jamb,mid=side*(jamb+span/2);
     box(g,span,.185,.046,blue,mid,.0925,zf);
     const pane=box(g,span,.85,.012,'#63cbd6',mid,.61,zf);
     pane.material=new THREE.MeshStandardMaterial({color:'#67bed2',transparent:true,opacity:.17,depthWrite:false});
@@ -2279,6 +2280,8 @@ for (const o of buildingSpecs) {
   box(g, 1.65, .05, .46, '#e9e2d2', 0, o.h * .74, o.d / 2 + .24);
   for(const sx of [-.74,.74])cyl(g,.024,.028,o.h*.74+deck,'#5c6670',sx,o.h*.37-deck/2,o.d/2+.44,8);
   const nameBoard=textPanel('汐見町駅   •   SHIOMI',1.18,.165,{bg:'#164f44',fg:'#fff6dc',border:'#e7c988',fs:.55})
+  const entranceSign=nameBoard.clone();
+  entranceSign.name='station:sign';entranceSign.position.set(0,.79,o.d/2+.485);g.add(entranceSign);
   nameBoard.position.set(0,.758,-o.d/2-.014);nameBoard.rotation.y=Math.PI;g.add(nameBoard)
   for(let s of [-1,1]){
     for(let j=0;j<3;j++){
@@ -2663,11 +2666,13 @@ const fireworks = [];
   for(const [x,y] of [[28.9,21.6],[34.4,21.6],[30.9,8.95],[32.3,8.95]])trees.push([x,y,rr(.42,.52)]);
   for(let i=0;i<14;i++)trees.push([rr(30.2,34.8),rr(21.4,22.6),rr(.5,.7)]);   // 东侧坡地（疏林）
   for(let i=0;i<8;i++)trees.push([rr(20.2,26.6),rr(11.4,12.4),rr(.42,.55)]);  // 公园北带
-  for(const [x,y,s] of [[17.05,11.35,.5],[18.55,11.15,.46],[21.0,11.2,.5],[22.25,11.4,.48],
+  for(const [x,y,s] of [[17.31,11.35,.5],[18.55,11.15,.46],[21.0,11.2,.5],[22.25,11.4,.48],
     [17.05,15.85,.48],[18.6,16.05,.5],[21.1,16.0,.46],[22.25,15.75,.5],
-    [17.0,12.6,.44],[17.0,14.4,.46],[22.35,12.6,.46],[22.35,14.5,.44],
+    [17.37,12.68,.44],[17.0,14.4,.46],[22.35,12.6,.46],[22.35,14.5,.44],
     [18.35,11.6,.42],[20.9,11.65,.42],[18.35,15.65,.42],[20.9,15.6,.42]])trees.push([x,y,s]); // 公园环池外圈树（中心喷泉留空）
 
+  // The cinema faces west. Reserve its actual footprint and the strip by the ticket doors.
+  const theatre=site('cinema');
   for(let i=trees.length-1;i>=0;i--){
     const [x,y]=trees[i];
     const hit=Object.entries(plots).some(([k,p])=>Math.abs(x-p[0])<p[2]*.1414+.34&&Math.abs(y-p[1])<p[3]*.1414+.34)||(x>-10.8&&x<3.4&&y>10.8&&y<21.8);
@@ -2675,7 +2680,8 @@ const fireworks = [];
     const alleyHit=x>2.2&&x<8.55&&((y>11.95&&y<12.95)||(y>15.75&&y<17.05)||(y>17.95&&y<18.82)||(y>20.0&&y<20.6));
     const railHit=Math.abs(y-RAIL_Y)<.62||((x<3.95||x>32.05)&&Math.abs(y-RAIL_Y)<2.0);
     const inSchool=x>28.2&&x<34.7&&y>13.5&&y<21.45;   // 校舍 + 校庭球场内不许有树
-    if(hit||nearFlight(x,y)||alleyHit||railHit||inSchool||y<coastY(x)+.62)trees.splice(i,1);
+    const byCinema=Math.abs(x-theatre.x)<theatre.d/2+.17&&Math.abs(y-theatre.y)<theatre.w/2+.14;
+    if(hit||byCinema||nearFlight(x,y)||alleyHit||railHit||inSchool||y<coastY(x)+.62)trees.splice(i,1);
   }
   const N = trees.length;
   const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.028, .042, .24, 6), mat('#7a5a42'), N);
@@ -3002,7 +3008,7 @@ addEventListener('resize', () => {
 // displacement so opposing faces cannot cancel. Never mutate shared geometry.
 function coplanarFix(){
   let moved=0;
-  const axes=['x','y','z'],gap=.0012,eps=.00045;
+  const axes=['x','y','z'],gap=.0018,eps=.00105;
   const groups=new Map();
   scene.traverse(o=>{if(o.name.startsWith('lot:'))groups.set(o.name,o)});
   for(const g of groups.values()){

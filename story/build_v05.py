@@ -1006,6 +1006,26 @@ normalize_meta(nodes)
 for k in list(nodes.keys()):
     nodes[k] = {a: b for a, b in nodes[k].items() if b is not None}
 
+# 在站前留一张独立拍立得。室内动作不改变好感或分支。
+nodes['tr_station']['next']=nodes['tr_station']['travelNext']='mg_station'
+nodes['mg_station']=dict(speaker='夏川澪',text='“等一下，站名也要拍进去。以后翻到这里，一眼就知道在哪儿等车了。”',
+    next='station_print',spot='station_front',grade='dusk',day=1,outfit=1,nextLabel='举起相机 ▸',
+    mg=dict(kind='mg1',id='mg1_station',variant='station',next='station_print',title='站前留影 · 汐见町站'))
+nodes['station_print']=dict(speaker='站前 · 拍立得',text='报站声响了。澪把相纸夹进车票里，留出一截白边。',spot='station_front',
+    next='station_in',grade='dusk',day=1,outfit=1,polaroid=dict(title='下一站，汐见町',caption='站牌下，刚好赶上傍晚那班车。'))
+def seated_beat(src,key,label,line):
+    n=nodes[src]
+    nodes[key]=dict(speaker='夏川澪',text=line,next=n['next'],**{f:n[f] for f in ['stage','day','outfit','grade']})
+    n.update(next=key,nextLabel=label+' ▸')
+seated_beat('t3_cover','book_turn','替她压住书页','你压住翘起的纸角，她慢慢翻过第一页。“这一面留给今天。你挑张照片，我来写日期。”')
+seated_beat('t4_in','cinema_share','坐到她旁边','她把爆米花往中间挪了挪。灯暗下来，你们同时摸到最后一颗。“嘘，先放在这里，等片尾再分。”')
+seated_beat('cake_start__pad','cake_turn','把蛋糕转到她面前','你把盘子转了半圈。澪拿叉子在奶油上画出两只长耳朵，把有草莓的那边又转给你。')
+seated_beat('cafe_clink','cafe_pause','等冰块安静下来','你们都没说话。杯沿还在轻轻响，澪贴近桌面听了听。“像不像车站的风铃？”')
+seated_beat('cafe_heart','cafe_still','帮她扶稳杯子','澪退后一点，眯起一只眼。“别动，刚好！”你扶着杯柄，等窗外的光落进那颗心里。')
+seated_beat('t5_in','diner_soup','把热汤推过去','她双手拢住碗沿，等指尖暖了才开口。“你也喝一口吧，雨一时半会儿停不了。”')
+nodes['glass_night']['text']='手机亮了。澪发来消息：“今天拍的那几张，我在回家的电车上又看了一遍。”'
+nodes['d2_night']['text']='洗完澡，手机震了一下。澪发来消息：“今天谢谢你。明天……我有件事想当面告诉你。”'
+
 # 图校验
 for k in nodes:
     for t in out_edges_pre(k):
@@ -1111,7 +1131,7 @@ for l1 in range(40, 78):
 l1, l2, pg, pm, pl = best_th
 
 assert 248 <= len(nodes) <= 280, f'总节点数越界: {len(nodes)}'
-assert all(135 <= x[0] <= 150 for x in (p_high, p_mid, p_low)), f'路径节点数越界: high={p_high[0]}, mid={p_mid[0]}, low={p_low[0]}'
+assert all(135 <= x[0] <= 158 for x in (p_high, p_mid, p_low)), f'路径节点数越界: high={p_high[0]}, mid={p_mid[0]}, low={p_low[0]}'
 assert all(6000 <= x[1] <= 6500 for x in (p_high, p_mid, p_low)), f'正文字数偏离: high={p_high[1]}, mid={p_mid[1]}'
 
 scored_nodes = [n for n in nodes.values() if n.get('scored')]

@@ -317,3 +317,13 @@ body.game.roaming.watch-surf :is(header,#townAtlas,#place,#roamGoal,#tools #moti
 body.game.roaming.watch-surf #tools{top:auto;bottom:4vh}
 @media(min-width:681px) and (max-width:950px){body.roaming #roamGoal{left:calc(50% - 50px);max-width:34vw;font-size:11px}}
 @media(max-width:680px){body.roaming #roamGoal{top:69px;left:auto;right:3vw;transform:none;max-width:calc(94vw - 149px);white-space:normal}}
+
+/* Keep the exit and stand-up controls accessible during projection. */
+body.game.roaming.in-cinema #townAtlas,
+body.game.roaming.watching-film :is(.hud,#hint,#joy,#tools){display:none!important}
+@media(min-width:681px) and (min-height:511px){
+ body.game.roaming.in-cinema #tools{top:auto;bottom:4vh;transform:scale(.82);transform-origin:left bottom}
+}
+
+/* Leave the live viewfinder clear of the story card, toolbar and hints. */
+body.game:has(#mgLayer .mg-hud-pill) :is(main,#tools,#hint,#autoBtn,#rideLook){visibility:hidden!important}

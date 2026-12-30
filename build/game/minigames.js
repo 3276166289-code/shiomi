@@ -228,7 +228,7 @@
       const idealM = opts.idealMio || [0.35, 0.56];
       const idealL = opts.idealMark || [0.69, 0.40];
       const shots = [];
-      let used = 0, done = false, best = null, yawOff = 0, pitchOff = 0, helpUsed = false, skipped = false;
+      let automatic = false, used = 0, done = false, best = null, yawOff = 0, pitchOff = 0, helpUsed = false, skipped = false;
       let baseCam = opts.getBaseCam ? opts.getBaseCam() : null;
       if (!baseCam) baseCam = { pos: camera.position.clone(), tgt: target.clone() };
 
@@ -444,7 +444,7 @@
         showStamp(root, rank, async () => {
           myClean(); cur = null;
           const src = b.raw ? await downsizeDataUrl(b.raw, 640, .72) : '';
-          resolve({ rank, done: true, skipped, data: { score: b.score, src, helpUsed, shots: shots.map(s => s.score) } });
+          resolve({ rank, done: true, skipped, data: { score: b.score, src, helpUsed, automatic, shots: shots.map(s => s.score) } });
         });
       }
 
@@ -483,7 +483,7 @@
         const left=Math.max(0,reviewStart===null?timeLimit-t:12-(t-reviewStart));
         if(reviewStart!==null)rl.textContent='点缩略图选片 · '+Math.ceil(left)+' 秒后保存当前选择';
         barI.style.width = (left / (reviewStart===null?timeLimit:12) * 100).toFixed(1) + '%';
-        if (left <= 0) { if (!best) shoot(); finish(); return; }
+        if (left <= 0) { if (!best) {automatic=true;shoot()} finish(); return; }
         raf = requestAnimationFrame(loop);
       }
       applyFrameCam(0, 0);

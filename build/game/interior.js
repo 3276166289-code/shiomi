@@ -43,7 +43,7 @@ function roomSolids(lot){
   boxes.push([(x-w)*u,(x+w)*u,(z-d)*u,(z+d)*u,0,.14]);
  }
  h.traverse(o=>{
-  if(!o.isMesh||!o.visible)return;
+  if(!o.isMesh||!o.visible||o.parent.name.startsWith('seated:')||o.parent.parent?.name.startsWith('seated:'))return;
   if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
   const {min:l,max:r}=o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld));
   if(r.y-floor<.018||l.y-floor>.53||((r.x-l.x)>lot.w*.9&&(r.z-l.z)>lot.d*.9))return;
@@ -107,7 +107,7 @@ function enterRoom(key, door) {
   lz = Math.max(hzB + .22, Math.min(hzF - .22, mid + .04));   // 站到房间中部，身后留出取景空间
   lx = Math.max(-hw + .14, Math.min(hw - .14, lx));
   const stair=scene.getObjectByName('lot:'+key)?.userData.upper;
-  if(key==='cinema'){lx=.065;lz=.86}
+  if(key==='cinema'){lx=.09;lz=.92}
   // Spawn beside the entrance with a clear lateral path to the first tread.
   const spawn=stair?findRoomSpot(lot,stair.balcony||key==='school'?stair.x+.34:0,hzF-.008):findRoomSpot(lot,lx,lz);
   if(!spawn)return false;
@@ -120,13 +120,14 @@ function enterRoom(key, door) {
     stair,level:0,
     key, lot, sc, hw, hzB, hzF, lx, lz,
     floorY: indFloorY(key), baseY: indBaseY(key),
-    theta: lot.rot || 0, phi: 1.17,
+    theta: lot.rot || 0, phi: key==='cinema'?1.25:1.17,
     dist: Math.max(.42, Math.min(.85, lot.d * .42)), near:camera.near, fov:camera.fov,
     out: { x: walk.x, y: walk.y }
   };
   /* 注意：不改 walk.x / walk.y —— 出门后仍站在进门前的位置（与旧版一致） */
   walk.motion={};walk.speed = 0; walk.target = null;
-  camera.near=.012; camera.fov=54; camera.updateProjectionMatrix();
+  document.body.classList.toggle('in-cinema',key==='cinema');
+  camera.near=.012; camera.fov=key==='cinema'?70:54; camera.updateProjectionMatrix();
   camGoal=null; drag=null;
   mio.rotation.y = Math.PI+(lot.rot || 0);           // 面朝室内（lot 局部 -z）
   mioShadow.visible = true;
@@ -136,6 +137,7 @@ function leaveRoom() {
   const r = walk.in;
   if (!r) return;
   if(r.stair){$('#upperLook').hidden=true;walk.tread=null;if(playing==='Climb')play('Idle')}
+  document.body.classList.remove('watching-film','in-cinema');
   walk.in = null;
   walk.x=r.out.x; walk.y=r.out.y;
   camera.near=r.near; camera.fov=r.fov; camera.updateProjectionMatrix();
@@ -241,15 +243,16 @@ function stepIndoor(t) {
     }
     if(r.watching){
       mio.visible=mioShadow.visible=false;
-      const fov=Math.max(43,Math.min(112,360/Math.PI*Math.atan(.66/camera.aspect)));
+      const screenZ=-r.lot.d/2+.086;
+      const fov=360/Math.PI*Math.atan(Math.max(.51,.85/camera.aspect)/(.206-screenZ));
       if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix()}
       camera.position.copy(indWorld(r.lot,0,.529,.206));
-      camera.lookAt(indWorld(r.lot,0,.433,-1.074));
+      camera.lookAt(indWorld(r.lot,0,.433,screenZ));
       camera.updateMatrixWorld();return;
     }
   }
   const down = (...c) => +c.some(k => walk.keys.has(k));
-  const [yaw,pitch,zoom]=easeView(r,dt,down('KeyQ','ArrowLeft')-down('KeyE','ArrowRight'));
+  const [yaw,pitch,zoom]=easeView(r,dt,down('KeyQ')-down('KeyE'));
   r.theta+=yaw;r.phi=Math.max(r.look?.39:.82,Math.min(r.look?2.25:1.65,r.phi+pitch));r.dist=Math.max(.27,Math.min(1.1,r.dist*zoom));
   let f = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown') + (typeof joy !== 'undefined' ? joy.y : 0);
   let rr = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft') + (typeof joy !== 'undefined' ? joy.x : 0);
@@ -308,7 +311,7 @@ function stepIndoor(t) {
   let tt = 1;
   const lim = (o, lo, hi, v) => { if (o > 1e-6) tt = Math.min(tt, (hi - v) / o); else if (o < -1e-6) tt = Math.min(tt, (lo - v) / o); };
   lim(offx, -r.hw + .06, r.hw - .06, r.lx);
-  lim(offz, r.hzB + .06, frontLimit - .04, r.lz);
+  lim(offz, r.hzB + .06, r.project ? lot.d/2-.046 : frontLimit-.04, r.lz);
   lim(offy, (r.floorY - r.baseY) + .11, ceilLy, y0);
   tt = Math.max(0, tt);
   // Keep the boom in the flight opening, away from the slab and upper balustrade.
@@ -378,14 +381,23 @@ canvas.addEventListener('wheel',e=>{
 },{capture:true,passive:false});
 
 stepWalk = function (t) {
-  if (walk.inside && walk.in) { stepIndoor(t); return; }
-  __stepWalk0(t);
+  // Keep collision steps small even when rendering at 3–10 fps.
+  if (!walk.on && !walk.inside) return;
+  const elapsed=Math.max(0,Math.min(350,t-walk.last));
+  const count=Math.max(1,Math.ceil(elapsed/50));
+  for(let i=1;i<=count;i++){
+    const now=t-elapsed*(1-i/count);
+    if(walk.inside && walk.in) stepIndoor(now);
+    else __stepWalk0(now);
+  }
 };
 
 /* ---------------- 剧情室内舞台：同一场景内取景 ---------------- */
 function stageScenePlace(r) {
   const lot = lots.find(l => l.key === r);
   if (!lot || !mio) return false;
+  clearSeat();
+  if(placeSeat(r,lot))return true;
   if(r==='cinema')scene.getObjectByName('interior:cinema').userData.project(key==='t4_in'?-1:-2,0);
   const S = Object.assign({ m: 1, a: .2, p: .04, z: .48, px: 0, pz: 0, ty: 1.04, ox: .36 }, STAGE_SCENE_SHOT[r] || {});
   const ry = S.ry === undefined ? S.a + .14 : S.ry;
@@ -444,6 +456,7 @@ stageSet = function () {
   townPause(false);
 };
 stageHide = function () {
+  clearSeat();
   __stageHide0();
   camera.fov = 45; camera.updateProjectionMatrix();
   if (typeof stage !== 'undefined') { stage.cam = null; }
@@ -464,3 +477,123 @@ window.__interiorV10 = {
   enterRoom, leaveRoom, stepIndoor, stageScenePlace,
   get in() { return walk.in || null; }
 };
+
+// Seat anchors use the same local axes as the chairs. The camera is the other seat.
+const seatSet={
+ cafe:[.14,-.10,.50,.52,.305,.31],
+ cake:[.02,.20,1.98,.505,.341,.21],
+ books:[-.105,.16,1.52,.28,.345,.445],
+ diner:[-.35,.18,1.91,.115,.305,.31],
+ cinema:[-.087,-.72,Math.PI,-.215,.295,-1.19]
+};
+const seatProps=new Map();
+function clearSeat(){
+ const a=stage.seated;if(!a)return;
+ a.group.visible=false;
+ for(const [m,visible] of a.hidden)m.visible=visible;
+ stage.seated=null;
+}
+function placeSeat(r,lot){
+ const cfg=seatSet[r];
+ if(!cfg||['t3_in','t3_a','cake_start','cake_start__pad','t4_lob_q_r0','t4_lob_q_r1','t4_lob_q_r2'].includes(key)||key.startsWith('test3'))return false;
+ const [x,z,yaw,ex,ey,ez]=cfg,room=scene.getObjectByName('interior:'+r);
+ const W=(x,y,z)=>indWorld(lot,x,y,z);
+ const cinema=r==='cinema';
+ const group=seatProps.get(r)||new THREE.Group();
+ const a=stage.seated={group,r,start:performance.now(),key,hidden:[]};
+ const hide=m=>{if(m){a.hidden.push([m,m.visible]);m.visible=false}};
+ if(r==='cafe'){hide(room.getObjectByName('cafe:windowCup'));hide(room.getObjectByName('detail:冲泡双人咖啡'))}
+ if(r==='cake')hide(room.getObjectByName('detail:装饰草莓蛋糕'));
+ if(r==='books'){
+  // Lower the stack for the open album. The original display returns after the scene.
+  for(const m of room.children)if(m.isMesh&&m.geometry.type==='BoxGeometry'&&Math.abs(m.position.x-.1)<.001&&m.position.y>.15&&m.position.y<.27)hide(m);
+  for(const m of room.getObjectByName('details:books').children)if(m.isMesh&&Math.abs(m.position.y-.276)<.001)hide(m);
+ }
+ if(!seatProps.has(r)){
+  group.name='seated:'+r;room.add(group);seatProps.set(r,group);
+  const ivory='#fff0c9';
+  if(r==='cake'){
+   for(let i=0;i<3;i++)cyl(group,.047,.047,.012,i===1?'#e89c71':ivory,0,.203+.012*i,0,32);
+   for(let i=0;i<5;i++)cyl(group,.005,.01,.018,'#cf3549',.031*Math.sin(i*1.257),.242,.031*Math.cos(i*1.257),10);
+  }else if(r==='books'){
+   const leaf=new THREE.Group();group.add(leaf);leaf.position.set(.094,.17,.08);
+   box(group,.212,.011,.123,'#8c5942',.094,.161,.08);
+   box(group,.204,.002,.115,ivory,.094,.168,.08);
+   box(leaf,.099,.002,.108,ivory,.05,0,0);
+   box(leaf,.075,.001,.064,'#78a2ac',.056,.0016,0);
+   box(leaf,.027,.001,.064,'#f3be88',.08,.0024,0);
+  }else if(r==='diner'){
+   cyl(group,.045,.026,.041,'#943d35',0,.201,0,28);
+   cyl(group,.041,.041,.003,'#d48939',0,.222,0,28);
+   for(let i=-1;i<=1;i++)box(group,.014,.006,.012,ivory,i*.019,.224,i*.008);
+  }else if(r==='cafe'){
+   for(const color of ['#21665e',ivory]){
+    const cup=new THREE.Group();group.add(cup);
+    cyl(cup,.017,.013,.024,color,0,.012,0,28);
+    cyl(cup,.015,.015,.0015,'#633420',0,.024,0,28);
+    const handle=new THREE.Mesh(new THREE.TorusGeometry(.008,.002,8,22),mat(color));
+    handle.position.set(.018,.013,0);cup.add(handle);
+   }
+  }else{
+   cyl(group,.038,.028,.067,'#d34c42',0,0,0,24);
+   cyl(group,.036,.035,.013,ivory,0,.016,0,24);
+   for(let i=0;i<18;i++){
+    const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.01,1),mat(i%2?ivory:'#ffc66c'));
+    m.position.set(Math.sin(i*2.4)*.026,.034+.008*Math.sin(i*1.8),Math.cos(i*2.4)*.026);group.add(m);
+   }
+  }
+ }
+ group.visible=true;
+
+ if(cinema)room.userData.project(key==='t4_in'?-1:-2,0);
+ mio.position.copy(W(x,cinema?.067:.016,z));mio.rotation.y=lot.rot+yaw;mio.visible=true;mioShadow.visible=false;
+ camera.position.copy(W(ex,ey,ez));
+ camera.fov=Math.max(39,Math.min(74,360/Math.PI*Math.atan(.32/camera.aspect)));
+ camera.updateProjectionMatrix();
+ camera.lookAt(W(x+(cinema?.054:.012),cinema?.237:r==='cafe'?.15:.194,z));camera.updateMatrixWorld(true);
+ return true;
+}
+const seatTurn=new THREE.Matrix4(),seatTilt=new THREE.Matrix4();
+// Rotate the forearm and hand together around the posed elbow, preserving skin weights.
+function reachSeated(bone,angle,lift){
+ const joints=mioUniforms.joints.value;
+ const pivot=new THREE.Vector3(bone===8?-.215:.215,-.03,1.04).applyMatrix4(joints[bone]);
+ seatTurn.makeRotationZ(angle).multiply(seatTilt.makeRotationX(-lift));
+ seatTurn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(seatTurn)));
+ for(const i of [bone,bone+1])joints[i].premultiply(seatTurn);
+}
+function seatMotion(t){
+ const {group:g,r,start,key:k}=stage.seated;
+ const sec=Math.max(0,(t-start)/1000),f=THREE.MathUtils.smootherstep(sec,0,1.65),arc=Math.sin(f*Math.PI);
+ const nod=(r==='cake'||r==='cafe'?-.20:-.405)+.045*Math.sin(sec*1.7)+.13*arc;
+ const head=mioUniforms.joints.value[5];
+ seatTurn.makeRotationZ(({cinema:.21,books:-.52,cake:-.31,diner:-.47,cafe:.17}[r])+.09*Math.sin(sec*.94));
+ seatTilt.makeRotationX(nod);
+ seatTurn.multiply(seatTilt);
+ const pivot=new THREE.Vector3(0,0,1.38).applyMatrix4(head);
+ head.premultiply(seatTurn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(seatTurn))));
+ if(r==='books')g.children[0].rotation.z=k==='t3_cover'?.04:k==='book_turn'?Math.PI*f:Math.PI-.04;
+ if(r==='cake'){g.scale.setScalar(.74);g.position.set(.16,.051,.12);g.rotation.y=k==='cake_turn'?Math.PI*f:Math.PI}
+ if(r==='cafe'){
+  const clink=k==='cafe_clink',heart=k==='cafe_heart'||k==='cafe_still';
+  const u=clink?arc:heart?(k==='cafe_still'?1:f):0;
+  const [a,b]=g.children;
+  a.position.set(.25-.018*u,.161+.017*arc*Number(clink),.007+.020*u);
+  b.position.set(.19+.018*u,.161+.017*arc*Number(clink),.073-.020*u);
+  a.rotation.y=heart?-.35-1.72*u:.78;b.rotation.y=a.rotation.y+Math.PI;
+  reachSeated(8,.28*u,.19*u);
+ }
+ if(r==='diner'){
+  g.scale.setScalar(.64);
+  g.position.set(-.22+(k==='t5_in'?.034:k==='diner_soup'?.034*(1-f):0),.064,.08);
+  reachSeated(8,.16*arc,.16*arc);
+ }
+ if(r==='books')reachSeated(8,.18*arc,.16*arc);
+ if(r==='cake')reachSeated(8,.26*arc,.23*arc);
+ if(r==='cinema'){
+  const share=k==='t4_in'?0:k==='cinema_share'?f:1;
+  g.scale.setScalar(.54);
+  g.position.set(-.017+.017*share,.208+.012*arc,-.795);
+  reachSeated(8,-.24*share,.18*arc);
+ }
+}

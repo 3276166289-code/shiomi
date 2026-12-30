@@ -50,6 +50,8 @@ for i in (2,3):
   if i==3 and name=='Leg':
    indices[-1]=indices[-1].reshape(-1,3)[p[idx,2].reshape(-1,3).min(1)<.112].ravel()
   a[:,19]=2 if name=='Smile' else 4 if name=='Brow' else 3 if name in ('Iris • lagoon','Sclera','Light catch','Ink','Lid','Liner','Lower rim','Lower lash','Flick') else 1
+  # Ink also names long hair strokes. Only facial curves follow the blink.
+  if a[0,19]==3 and (p[:,2].min()<1.45 or p[:,2].max()>1.52):a[:,19]=1
   x,y,z=p.T
   # Same two-influence palette as C1. Bind continuous pieces independently of adjacent sleeves.
   side=(x>0).astype(int)*7

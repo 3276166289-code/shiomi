@@ -277,6 +277,10 @@
     sceneInit = true;
   };
 
+  function carryingUmbrella(){
+    return !walk.on && !SR.active && !inspecting && !nodes[key]?.stage &&
+      (playing==='ShieldRain' || key==='market_pol' || (hasComp() && nodes[key]?.rainUmbrella));
+  }
   const animateRoam=animateMio;
   animateMio = function (t) {
     if(walk.on && walk.tread && playing==='Climb')return animateRoam(t);
@@ -284,7 +288,8 @@
     let elapsed = Math.max(0, t - begin) / 1000;
     let clip = clips[playing] || clips.Idle, f = elapsed * 12;
     const wc = (wardrobe[2] === mioInner.geometry && clips.WalkC3) ? clips.WalkC3 : clips.Walk;
-    if (SR.active && clips.Sit) { clip = clips.Sit; f = 0; }
+    const seated=stage.seated&&!walk.on&&!inspecting&&!SR.active;
+    if ((SR.active||seated) && clips.Sit) { clip = clips.Sit; f = 0; }
     else if (window.__compWalking && wc) { clip = wc; f = (window.__compPhase || 0) % (clip.length - 1); }
     else if (playing === 'Walk' && clips.Walk && walk.on) { clip = wc; f = (walk.phase || 0) % (clip.length - 1); }
     else if (playing === 'Sit' && clips.Sit && ((typeof walk !== 'undefined' && walk.ride) || SR.active)) { clip = clips.Sit; f = 0; }
@@ -293,21 +298,28 @@
     let i = Math.floor(f), a = clip[i], b = clip[i + 1] || a, u = f - i, mix = previous ? Math.min(1, elapsed / .16) : 1;
     for (let k = 0; k < 323; k++) skinData[k] = (a[k] + (b[k] - a[k]) * u) * mix + (previous ? previous[k] * (1 - mix) : 0);
     for (let j = 0; j < 20; j++) mioUniforms.joints.value[j].fromArray(skinData, j * 16);
+    if(seated)seatMotion(t);
+    else if(carryingUmbrella()){
+      // Maintain a bent arm independently of walking, blinks and one-shot gestures.
+      const grip=clips.Surprise[Math.floor(clips.Surprise.length/2)];
+      for(let j=7;j<=9;j++)mioUniforms.joints.value[j].fromArray(grip,j*16);
+      reachSeated(8,.1,.44+.018*Math.sin(t*.004));
+    }
     mioUniforms.uTime.value = t / 1000;
     const rest = clip === clips.Idle ? Math.min(1, Math.max(0, elapsed * 12 - clips[playing].length + 1) / 4) : 0;
     mioUniforms.uFace.value.set(...(expression || [skinData[320] + rest * (.14 - .2), skinData[321], skinData[322] + rest * .12]));
   };
 
   updateFx = function (t) {
-    fx.group.visible = !inspecting && !walk.on && !SR.active;
+    fx.group.visible = !inspecting && !walk.on && !SR.active && !stage.seated;
     fx.cup.visible = playing === 'Sip' && !SR.active && !hasComp();
-    fx.umb.visible = (playing === 'ShieldRain' && !SR.active && !hasComp()) || (hasComp() && typeof gradeCur !== 'undefined' && gradeCur === 'rain');
+    fx.umb.visible = carryingUmbrella();
     fx.book.visible = playing === 'PointShelf' && !SR.active && !hasComp();
     fx.jell.visible = room === 'aqua' && !SR.active && !hasComp();
     fx.fire.visible = room === 'fest' && !SR.active && !hasComp();
     mio.updateMatrixWorld();
     if (fx.cup.visible) { jointW(9); fx.cup.position.set(_fv.x, _fv.y + .01, _fv.z); }
-    if (fx.umb.visible) { if (hasComp()) { fx.umb.position.set(mio.position.x, mio.position.y + .355, mio.position.z); } else { jointW(9); fx.umb.position.set(_fv.x, Math.max(_fv.y, mio.position.y + .355 + .10 - .72 * UNIT), _fv.z); } }
+    if (fx.umb.visible) attachUmbrella();
     if (fx.book.visible) { jointW(9); fx.book.position.set(_fv.x, _fv.y, _fv.z); }
     if (fx.jell.visible) { const p = mio.position, s = SPOTS[room]; fx.jell.position.set(p.x + Math.cos(s.theta) * .19, p.y + .22 + Math.sin(t / 700) * .014, p.z - Math.sin(s.theta) * .19); fx.jell.rotation.y = t / 3000; }
     if (fx.fire.visible) { const s = SPOTS[room], ph = (t / 1200) % 1; fx.fire.position.set(X(s.x - .38), UP + .58 + ph * .08, Z(s.y + .42)); fx.fire.children.forEach((m, i) => { const a = i * Math.PI * 2 / 18 + (i % 2) * .17, rr = (.014 + ph * .04) * (.45 + .55 * ((i * 7) % 5) / 4); m.position.set(Math.cos(a) * rr, Math.sin(a) * rr, 0); m.scale.setScalar(Math.max(.25, .7 - ph * .4)); }); }
@@ -479,7 +491,7 @@
 
       if (mio) {
         mio.visible = true;
-        mio.position.set(s.x + .01, s.y + .002, s.z + .09);
+        mio.position.set(s.x + .01, s.y + .002, s.z + .125);
         mioShadow.visible = false;
         mioLighting();
         if (playing !== 'Sit') play('Sit');
@@ -539,6 +551,9 @@
   }
   function snapForHistory() {
     const s = Object.assign({}, allFields(), { photos: photos.slice() });
+    // Rewinding must not expose pictures or read receipts from a later choice.
+    for(const field of ['flags','album','ledger','applied','mgRanks','mg2Results','pastSeen'])s[field]={...s[field]};
+    s.polaroids=polaroids.map(p=>({...p}));s.keepsakes=keepsakes.slice();
     delete s.historyLog;
     return s;
   }
@@ -573,12 +588,22 @@
       if (!key || !nodes[key]) return;
       const sk = safeSaveKeyFor(key);
       const payload = Object.assign(allFields(), { realKey: key, key: sk });
-      localStorage.setItem(SKEY, JSON.stringify(payload));
+      // History shares the same JPEGs with the album. Store each image once.
+      const pictures=[],index=new Map();
+      const history=JSON.stringify(payload.historyLog,(k,v)=>{
+        if(k!=='src'||typeof v!=='string'||!v.startsWith('data:image/'))return v;
+        if(!index.has(v)){index.set(v,pictures.length);pictures.push(v)}
+        return index.get(v);
+      });
+      localStorage.setItem(SKEY,JSON.stringify({...payload,historyLog:JSON.parse(history),pictures}));
     } catch (e) {}
   };
   load = function () {
     try {
       let s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+      if(s?.pictures){
+        s.historyLog=JSON.parse(JSON.stringify(s.historyLog),(k,v)=>k==='src'&&Number.isInteger(v)?s.pictures[v]||'':v);
+      }
       if (!s) {
         const o2 = JSON.parse(localStorage.getItem(V2_KEY) || 'null') || JSON.parse(localStorage.getItem(V1_KEY) || 'null');
         if (o2) {
@@ -602,6 +627,7 @@
     album = {}; beat = {}; justChose = false; continuing = false; cardLog = []; pendingShutter = false; chooseNote = '';
     keepsakes = []; flags = {}; pastSeen = {}; mgRanks = {}; mg2Results = {}; polaroids = [];
     applied = {}; lastSafeKey = story.start || 'open'; curChapter = ''; nodeNote = ''; giftExtra = '';
+    for(const id of Object.keys(mgShots))delete mgShots[id];
     lastMgShotSrc = pendingMgShotSrc = pendingMgNote = lastPolaroidSrc = '';
     show.last = null; show.ctx = '';
     if (typeof explore !== 'undefined') explore = { visits: {}, claims: {}, maxDate: 0 };
@@ -666,6 +692,7 @@
     if (n.setFlag) Object.assign(flags, n.setFlag);
     const notes = [];
     if (pendingMgNote) { notes.push(pendingMgNote); pendingMgNote = ''; }
+    if (k==='d2_night') flags.d2Message=true;
     if (n.giveItem && !keepsakes.includes(n.giveItem)) {
       keepsakes.push(n.giveItem);
       notes.push('收进纪念物 · 「' + n.giveItem + '」');
@@ -702,7 +729,7 @@
       if (fresh.length) notes.push('旧片点亮：第 ' + fresh.join('、') + ' 张（手机 → 相册）');
     }
     if (n.photo) { albumAdd(n.photo); if (!fast) pendingShutter = true; }
-    if (n.polaroid) {
+    if (n.polaroid && (k!=='station_print'||flags.captured?.mg1_station)) {
       const src = pendingMgShotSrc || ''; pendingMgShotSrc = '';
       const p = addPolaroid(n.polaroid.title, n.polaroid.caption, src);
       lastPolaroidSrc = p && p.src || '';
@@ -843,7 +870,7 @@
       if (key === 'date_end' && sent) parts.push('已送出 · ' + sent);
       $('#gift').textContent = parts.join('\n');
     }
-    const news = !!(n.night && !end), phone = $('#phone');
+    const news = ['glass_night','glass_msg','d2_night'].includes(key) && flags.phoneRead!==key, phone = $('#phone');
     phone.classList.toggle('has-news', news);
     phone.setAttribute('aria-label', news ? '打开手机（有新消息）' : '打开手机');
     gameScene();
@@ -951,39 +978,47 @@
 
   function buildMg1Opts(n, mg) {
     const variant = mg.variant || 'street';
-    if (variant === 'ferris') {
-      const f = window.__ferris, car = SR.car;
-      const headOffY = .26;
-      const customCam = (yo, po) => {
-        const c = f.cabinWorld(car);
-        const mx = mio.position.x, my = mio.position.y, mz = mio.position.z;
-        const ang = -.05 + yo * .6;
-        const px = Math.min(c.x + .24, mx + Math.cos(ang) * .39);
-        const pz = Math.max(c.z + .05, Math.min(c.z + .23, mz + Math.sin(ang) * .39));
-        const py = Math.max(c.y - .29, Math.min(c.y - .14, my + .27 + Math.sin(po * 1.4) * .12));
-        camera.fov = 45; camera.updateProjectionMatrix();
-        camera.position.set(px, py, pz);
-        camera.lookAt(mx, my + headOffY, mz);
-        camera.updateMatrixWorld(true);
-      };
-      customCam(0, 0);
-      // 海湾海面（y=0 海平面）上的真实点：从初始视角朝右下舷窗方向射线与海平面求交，随视角转动产生真实视差
-      const ndc = new THREE.Vector3(2 * .66 - 1, 1 - 2 * .46, .5).unproject(camera);
-      const dir = ndc.sub(camera.position).normalize();
-      let landmarkPos;
-      if (dir.y < -.002) {
-        const t = Math.min(120, -camera.position.y / dir.y);
-        landmarkPos = camera.position.clone().add(dir.multiplyScalar(t));
-      } else {
-        landmarkPos = camera.position.clone().add(dir.multiplyScalar(40));
+    if (variant==='ferris'||variant==='station') {
+      const wheel=variant==='ferris', f=window.__ferris;
+      const original=camera.fov,idealMio=[],idealMark=[];
+      // The two targets are projected from the same reachable shot, also on portrait screens.
+      if(wheel){
+        f.setAngle(-SR.car*2*Math.PI/f.cars); f.setSpeed(0);
+        SR.step(performance.now(),0);
+      }else{
+        mio.position.x=X(12.79);mioShadow.position.x=mio.position.x;
       }
-      landmarkPos.y = 0;
-      return {
-        title: mg.title || '离天空最近的快门', variant: 'ferris', timeSec: 40, attempts: 3,
-        headOffsetY: headOffY, landmarkLabel: '海湾天际线', landmarkWorld: () => landmarkPos,
-        customCam, idealMio: [.5, .5], idealMark: [.68, .43],
-        rule: '拖动画面（或方向键）转动舷窗视角，把澪和海湾天际线放进金色圆环，按下快门！'
-      };
+      const c=wheel?f.cabinWorld(SR.car):null;
+      const headOffsetY=wheel?.229:.292;
+      const head=mio.position.clone();head.y+=headOffsetY;
+      const eye=wheel?new THREE.Vector3(c.x+.207,c.y-.24,c.z+.176):
+        new THREE.Vector3(X(13.02),head.y-.231,Z(20.65));
+      const landmark=wheel?new THREE.Vector3(c.x-57,0,c.z+5.9):
+        scene.getObjectByName('station:sign').getWorldPosition(new THREE.Vector3());
+      const aim=head.clone().lerp(eye.clone().add(landmark.clone().sub(eye).setLength(head.distanceTo(eye))),.47);
+      const right=aim.clone().sub(eye).cross(camera.up).normalize();
+      mio.rotation.y=Math.atan2(eye.x-head.x,eye.z-head.z);
+      function customCam(yaw,pitch){
+        camera.position.copy(eye);
+        const d=head.distanceTo(eye);
+        camera.lookAt(aim.clone().addScaledVector(right,yaw*d*.62).addScaledVector(camera.up,pitch*d*.84));
+        camera.updateMatrixWorld(true);
+      }
+      function setRings(){
+        camera.fov=Math.max(wheel?38:51,Math.min(94,360/Math.PI*Math.atan(.34/camera.aspect)));
+        camera.updateProjectionMatrix();
+        customCam(.09,.035);
+        for(const [point,ring] of [[head,idealMio],[landmark,idealMark]]){
+          const q=point.clone().project(camera);ring[0]=.5+.5*q.x;ring[1]=.5-.5*q.y;
+        }
+        customCam(0,0);
+      }
+      setRings();
+      const label=wheel?'海湾天际线':'汐见町站牌';
+      return {title:mg.title,variant,timeSec:40,attempts:3,headOffsetY,idealMio,idealMark,
+        landmarkLabel:label,landmarkWorld:()=>landmark,customCam,setRings,
+        restoreLens(){camera.fov=original;camera.updateProjectionMatrix()},
+        rule:'拖动或用方向键，让澪和'+label+'分别落进两个金圈，再按快门。'};
     }
 
     // street / lighthouse：Mio 站在外景锚点，地标用建筑立面或灯塔塔顶真实坐标
@@ -1004,26 +1039,29 @@
     // Keep the lens outside the awning and frame both subjects before applying user pan.
     const eye = head.clone();
     if (tower) {
-      eye.z -= 3.85; eye.x -= 1.08; eye.y -= .08;
+      // Foreground portrait with the lantern above the far shoulder.
+      eye.z -= .315; eye.x -= .185; eye.y -= .268;
+      mio.rotation.y=Math.atan2(eye.x-head.x,eye.z-head.z);
     } else {
-      eye.x += (cake ? -1 : 1) * .85;
+      eye.x += (cake ? -1 : 1) * (cake ? .69 : .57);
       eye.z = (head.z + mark.z) / 2;
-      eye.y += .012;
+      eye.y -= .045;
+      mio.rotation.y=Math.atan2(eye.x-head.x,eye.z-head.z);
     }
     const aim = head.clone().sub(eye).normalize().add(mark.clone().sub(eye).normalize()).normalize();
     const right = aim.clone().cross(new THREE.Vector3(0,1,0)).normalize();
     const up = right.clone().cross(aim);
     function customCam(yo,po) {
       camera.position.copy(eye);
-      camera.lookAt(eye.clone().add(aim).addScaledVector(right,yo*.55).addScaledVector(up,po*.6));
+      camera.lookAt(eye.clone().add(aim).addScaledVector(right,yo*.55).addScaledVector(up,po*.6-(tower?.06:.085)));
       camera.updateMatrixWorld(true);
     }
     // Derive the two rings from a reachable pose, including narrow viewports.
     const idealM = [], idealL = [], originalFov = camera.fov;
     function setRings() {
-      camera.fov = tower ? 45 : Math.max(43, Math.min(101, 360/Math.PI*Math.atan(.48/camera.aspect)));
+      camera.fov = tower ? Math.max(60,Math.min(95,360/Math.PI*Math.atan(.43/camera.aspect))) : Math.max(43, Math.min(101, 360/Math.PI*Math.atan(.48/camera.aspect)));
       camera.updateProjectionMatrix();
-      customCam(cake ? -.15 : .10,tower ? .015 : -.04);
+      customCam(cake ? -.065 : .075,tower ? -.025 : .035);
       for (const [point,ring] of [[head,idealM],[mark,idealL]]) {
         const q=point.clone().project(camera);
         ring[0]=.5+.5*q.x; ring[1]=.5-.5*q.y;
@@ -1036,7 +1074,7 @@
       landmarkLabel: label, landmarkWorld, customCam, setRings,
       restoreLens() { camera.fov = originalFov; camera.updateProjectionMatrix(); },
       idealMio: idealM, idealMark: idealL,
-      rule: '拖动画面（或方向键）调整角度，把澪和' + label + '分别放进两个金色圆环；可让澪帮忙，也可跳过。'
+      rule: '拖动或用方向键，让澪和' + label + '分别落进两个金圈，再按快门。'
     };
   }
 
@@ -1075,7 +1113,7 @@
       return;
     }
     continuing = true;
-    visit(mg.next || n.next);
+    visit(mg.variant==='station'&&!flags.captured?.mg1_station?'station_in':mg.next || n.next);
   }
 
   function recordMgOutcome(mg, kind, res) {
@@ -1092,10 +1130,11 @@
     points += pts;
     pendingMgNote = '上一插曲「' + (mg.title || (kind === 'mg2' ? '补给采买' : kind === 'mg3' ? '港口配单' : kind === 'mg4' ? '夏祭捞水球' : '取景快门')) + '」成绩 ' + rank + (res.skipped ? '（已跳过）' : '') + ' · 底片 +' + pts;
     if (kind === 'mg1') {
+      flags.captured={...flags.captured,[mg.id]:!!(!res.skipped&&!res.data?.automatic&&res.data?.src&&res.data?.shots?.length)};
       delete mgShots[mg.id];
       pendingMgShotSrc = '';
     }
-    if (kind === 'mg1' && res.data && res.data.src) {
+    if (kind === 'mg1' && res.data?.src && !(mg.variant==='station' && (res.skipped||res.data.automatic))) {
       mgShots[mg.id] = res.data.src; lastMgShotSrc = res.data.src; pendingMgShotSrc = res.data.src;
     }
     if (kind === 'mg4' && res.data && res.data.keep) flags.mg4Keep = res.data.keep;
@@ -1134,26 +1173,26 @@
   /* ---------------- 背包 / 翻回相册 / 手机 ---------------- */
   bag = function () {
     hud(); const gifts = $('#collection'), slot = $('#surprise'); gifts.replaceChildren(); slot.replaceChildren();
-    for (const [name, quality, value] of Object.values(ledger || {})) note(gifts, name + '　·　' + quality + '　+' + value + ' 点');
+    pocket.gifts(gifts,ledger);
     if (keepsakes.length) {
       const h = document.createElement('h3'); h.textContent = '纪念物'; gifts.append(h);
       for (const nm of keepsakes) { const p = document.createElement('p'); p.className = 'keep'; p.textContent = '✦ ' + nm; gifts.append(p); }
     }
-    if (!Object.keys(ledger || {}).length && !keepsakes.length) note(gifts, '还没有收到礼物。故事才刚开始呢。');
+    if (!Object.keys(ledger || {}).length) note(gifts, '还没有收到礼物。故事才刚开始呢。');
     const n = nodes[key] || {};
     if (sent) note(slot, '已送出 · ' + surprise + '　' + sent);
     else if (n.giftWindow) {
       note(slot, surprise ? '已选好 · ' + surprise + '（点「送给澪」送出）' : '在分别前准备一件小惊喜，澪会记得它：');
       for (const name of ['手绘兔子卡片', '折纸相机']) {
         const b = button(slot, (surprise === name ? '✓ ' : '') + name, () => { surprise = name; bag(); });
-        b.disabled = false;
+        b.setAttribute('aria-pressed',String(surprise===name));
       }
       if (surprise) button(slot, '送给澪', () => {
         sent = surprise === '折纸相机' ? '澪举起纸相机。“看这里！咔嚓，我也拍到你啦！”' : '澪晃了晃卡片。“太好啦，它可以住进我的相机包里！”';
         flags.giftGiven = surprise;
         $('#pack').close(); show();
       });
-    } else note(slot, '送礼时机在分别前的小窗口（第二幕结束分别前）。' + (surprise ? '已准备 · ' + surprise : ''));
+    } else note(slot, '第二幕分别前，可以挑一份回礼送给澪。' + (surprise ? '已准备 · ' + surprise : ''));
     if (polaroids.length) {
       const h = document.createElement('h3'); h.textContent = '拍立得夹（不占 30 格相册）'; gifts.append(h);
       for (const p of polaroids) { const q = document.createElement('p'); q.className = 'keep'; q.textContent = '▢ 《' + p.title + '》' + (p.caption ? ' — ' + p.caption : ''); gifts.append(q); }
@@ -1191,20 +1230,21 @@
     $('#app').textContent = app || ('汐见町 · ' + (names[room] || '夏日相册'));
     const ex = (typeof explore !== 'undefined' ? explore : { visits: {}, claims: {}, maxDate: 0 });
     const t = tierOf(score), en = endNames();
+    pocket.page(app);
     if (!app) {
-      for (const [icon, name] of [['✉', '聊天'], ['⌖', '地图'], ['◉', '相机'], ['▧', '相册'], ['▦', '日历'], ['✦', '探索'], ['☀', '天气'], ['✎', '备忘录']]) button(apps, icon + '　' + name, () => mobile(name));
+      for (const name of ['聊天','地图','相机','相册','日历','探索','天气','备忘录']) pocket.appIcon(apps,name);
     } else if (app === '聊天') {
-      note(body, '六月 · 与夏川澪');
-      if (Object.keys(historyLog).length || key !== 'open') note(body, '澪　20:16\n' + nodes.glass_night.text);
-      const hasG = !!pastSeen['all'] || key === 'glass_msg' || key.indexOf('cafe_') === 0 || key.indexOf('cake_') === 0 || dateIndex() >= 1 || key === 'glass_msg';
-      if (key === 'glass_msg' || (dateIndex() >= 1 && (n.brief || n.day >= 2 || historyLog.some(h => h.key === 'glass_msg')))) {
-        note(body, '澪\n' + nodes.glass_msg.text);
-        if (reply) note(body, '我　' + reply);
-      }
-      if (key.indexOf('glass_night') >= 0 || (dateIndex() === 0 && n.night)) note(body, '（点下方按钮回到剧情回复她的消息。）');
-      if (dateIndex() >= 2 || n.day >= 2) note(body, '澪　21:40\n今天谢谢你。明天……我有件事想当面告诉你。');
-      if (key === 'finish') note(body, '澪　' + (t === 'good' ? '第二年 08:02\n第三十一张，不许迟到。' : t === 'mid' ? '九月 · 明信片已寄出\n记得查收！' : '夏末\n谢谢你这个夏天陪我拍照。'));
-      if (!dateIndex() && n.night && n.next) button(body, '回到剧情回复', () => $('#mobile').close());
+      flags.phoneRead=key;
+      $('#phone').classList.remove('has-news');
+      $('#phone').setAttribute('aria-label','打开手机');
+      save();
+      const shots=flags.captured||{};
+      const photo=(id,src)=>shots[id]&&src;
+      const print=k=>polaroids.find(p=>p.key===k)?.src;
+      pocket.chat(body,flags,n,t,{
+        first:photo('mg1_station',print('station_print'))||photo('mg1_street',album[23]?.src),
+        second:photo('mg1_lighthouse',print('light_pol'))||photo('mg1_ferris',album[24]?.src)
+      });
     } else if (app === '地图') {
       if (hasComp()) {
         const b = button(body, '现在直接过去（跳过这段路）▸', () => { $('#mobile').close(); companionSkip(); });
@@ -1324,7 +1364,7 @@
 
   /* 纯键盘快捷键补充：Esc 快进剧情乘坐；拦截会顶掉事件的游戏键 */
   window.addEventListener('keydown', (e) => {
-    if (e.code !== 'Escape' || e.repeat) return;
+    if (e.code !== 'Escape' || e.repeat || $('dialog[open]')) return;
     if (typeof walk !== 'undefined' && walk.on) return; // 自由漫游 Esc 交给 world.js
     if (SR.active) {
       e.preventDefault(); e.stopPropagation();

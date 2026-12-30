@@ -730,7 +730,7 @@
     "tr_station": {
       "speaker": "同行 · 去汐见町站",
       "text": "你们顺着站前通往北走。远处车站钟声敲了一下，海风从两栋房子中间的缝里穿过来。",
-      "next": "station_in",
+      "next": "mg_station",
       "spot": "station_front",
       "grade": "dusk",
       "nextLabel": "陪她走去车站 ▸",
@@ -762,7 +762,7 @@
         ],
         "arriveLine": "「到站厅门口啦，进去坐坐，吹会儿站台的风。」"
       },
-      "travelNext": "station_in",
+      "travelNext": "mg_station",
       "day": 1,
       "outfit": 1
     },
@@ -1003,7 +1003,7 @@
     },
     "glass_night": {
       "speaker": "手机 · 20:16",
-      "text": "手机亮了。夏川澪发来傍晚拍的照片——一半是港口和晚霞，另一半玻璃反光里，正好照见并肩站着的你们。",
+      "text": "手机亮了。澪发来消息：“今天拍的那几张，我在回家的电车上又看了一遍。”",
       "next": "glass_msg",
       "night": true,
       "spot": "night",
@@ -1072,22 +1072,24 @@
     "cafe_clink": {
       "speaker": "夏川澪",
       "text": "干杯！哎，等一下，你再碰一次。我刚按成录像了……咦，冰块响那一下还挺好听的！",
-      "next": "cafe_sound",
+      "next": "cafe_pause",
       "cafe": true,
       "stage": "cafe",
       "day": 2,
       "outfit": 2,
-      "grade": "afternoon"
+      "grade": "afternoon",
+      "nextLabel": "等冰块安静下来 ▸"
     },
     "cafe_heart": {
       "speaker": "夏川澪",
       "text": "哇，你比我会摆！往左一点……好，拍到了。给这张取个名，叫《两杯一见钟情的冰咖啡》！",
-      "next": "cafe_sound",
+      "next": "cafe_still",
       "cafe": true,
       "stage": "cafe",
       "day": 2,
       "outfit": 2,
-      "grade": "afternoon"
+      "grade": "afternoon",
+      "nextLabel": "帮她扶稳杯子 ▸"
     },
     "cafe_sound": {
       "speaker": "夏川澪",
@@ -2104,7 +2106,7 @@
     },
     "d2_night": {
       "speaker": "夜里 21:40 · 她的消息",
-      "text": "洗完澡，手机震了一下。澪发来一张黑漆漆的海面，远处灯塔一闪一闪：“今天谢谢你。明天……我有件事想当面告诉你。”",
+      "text": "洗完澡，手机震了一下。澪发来消息：“今天谢谢你。明天……我有件事想当面告诉你。”",
       "next": "t3_in",
       "night": true,
       "spot": "night",
@@ -2132,11 +2134,12 @@
     "t3_cover": {
       "speaker": "夏川澪",
       "text": "她拆开牛皮纸包，是一册封面只印着「30」的空相册。翻内页时她手指快了一下，扯皱一角；包里的手机震了一声，她没看。",
-      "next": "t3_cover_q",
+      "next": "book_turn",
       "stage": "books",
       "day": 3,
       "outfit": 3,
-      "grade": "afternoon"
+      "grade": "afternoon",
+      "nextLabel": "替她压住书页 ▸"
     },
     "t3_cover_q": {
       "speaker": "夏川澪",
@@ -2281,14 +2284,15 @@
       },
       "speaker": "潮见电影院 · 15:20",
       "text": "影厅里冷气很足，屏幕还黑着。澪拍了拍旁边的椅背，把两个人的外套并排放好。",
-      "next": "test4",
+      "next": "cinema_share",
       "grade": "afternoon",
       "unlockPast": [
         16
       ],
       "chapter": "第三次约会 · 字幕与阵雨",
       "day": 3,
-      "outfit": 3
+      "outfit": 3,
+      "nextLabel": "坐到她旁边 ▸"
     },
     "test4": {
       "speaker": "第三幕 · 电影院",
@@ -2429,7 +2433,7 @@
     },
     "tr_market": {
       "speaker": "同行 · 共伞跑向海风商店",
-      "text": "雨又急又密。澪把帆布包顶在头上冲进雨里，跑了两步回头冲你喊：“别愣着，跟我跑到街对面商店躲雨！”",
+      "text": "雨又急又密。澪撑开随身的小折伞，一阵风就把雨吹进了伞底。她回头喊你：“快过来！这把伞太小了，先去街对面的商店躲一躲！”",
       "next": "market_in",
       "spot": "market",
       "grade": "rain",
@@ -2553,7 +2557,7 @@
     "t5_in": {
       "speaker": "食堂 みなと · 16:50",
       "text": "食堂里炖着萝卜汤，玻璃上全是水汽。澪挑了靠窗的位子，把湿伞靠在最远侧，背包抱在膝头暖了一会才放下。",
-      "next": "t5_a",
+      "next": "diner_soup",
       "stage": "diner",
       "grade": "rain",
       "beat": {
@@ -2561,7 +2565,8 @@
         "place": "雨天餐厅 食堂 みなと"
       },
       "day": 3,
-      "outfit": 3
+      "outfit": 3,
+      "nextLabel": "把热汤推过去 ▸"
     },
     "t5_a": {
       "speaker": "夏川澪",
@@ -3862,13 +3867,14 @@
     "cake_start__pad": {
       "speaker": "夏川澪",
       "text": "玻璃柜里的草莓蛋糕在暖灯下亮晶晶的，她先拿手机拍了一张橱窗。",
-      "next": "cake_plate",
+      "next": "cake_turn",
       "day": 2,
       "outfit": 2,
       "stage": "cake",
       "spot": "cake",
       "grade": "afternoon",
-      "chapter": "第二次约会 · 甜品与兔子"
+      "chapter": "第二次约会 · 甜品与兔子",
+      "nextLabel": "把蛋糕转到她面前 ▸"
     },
     "cake_clue__pad": {
       "speaker": "夏川澪",
@@ -3984,6 +3990,90 @@
       "outfit": 2,
       "stage": "cake",
       "grade": "afternoon"
+    },
+    "mg_station": {
+      "speaker": "夏川澪",
+      "text": "“等一下，站名也要拍进去。以后翻到这里，一眼就知道在哪儿等车了。”",
+      "next": "station_print",
+      "spot": "station_front",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1,
+      "nextLabel": "举起相机 ▸",
+      "mg": {
+        "kind": "mg1",
+        "id": "mg1_station",
+        "variant": "station",
+        "next": "station_print",
+        "title": "站前留影 · 汐见町站"
+      }
+    },
+    "station_print": {
+      "speaker": "站前 · 拍立得",
+      "text": "报站声响了。澪把相纸夹进车票里，留出一截白边。",
+      "spot": "station_front",
+      "next": "station_in",
+      "grade": "dusk",
+      "day": 1,
+      "outfit": 1,
+      "polaroid": {
+        "title": "下一站，汐见町",
+        "caption": "站牌下，刚好赶上傍晚那班车。"
+      }
+    },
+    "book_turn": {
+      "speaker": "夏川澪",
+      "text": "你压住翘起的纸角，她慢慢翻过第一页。“这一面留给今天。你挑张照片，我来写日期。”",
+      "next": "t3_cover_q",
+      "stage": "books",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "cinema_share": {
+      "speaker": "夏川澪",
+      "text": "她把爆米花往中间挪了挪。灯暗下来，你们同时摸到最后一颗。“嘘，先放在这里，等片尾再分。”",
+      "next": "test4",
+      "stage": "cinema",
+      "day": 3,
+      "outfit": 3,
+      "grade": "afternoon"
+    },
+    "cake_turn": {
+      "speaker": "夏川澪",
+      "text": "你把盘子转了半圈。澪拿叉子在奶油上画出两只长耳朵，把有草莓的那边又转给你。",
+      "next": "cake_plate",
+      "stage": "cake",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_pause": {
+      "speaker": "夏川澪",
+      "text": "你们都没说话。杯沿还在轻轻响，澪贴近桌面听了听。“像不像车站的风铃？”",
+      "next": "cafe_sound",
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "cafe_still": {
+      "speaker": "夏川澪",
+      "text": "澪退后一点，眯起一只眼。“别动，刚好！”你扶着杯柄，等窗外的光落进那颗心里。",
+      "next": "cafe_sound",
+      "stage": "cafe",
+      "day": 2,
+      "outfit": 2,
+      "grade": "afternoon"
+    },
+    "diner_soup": {
+      "speaker": "夏川澪",
+      "text": "她双手拢住碗沿，等指尖暖了才开口。“你也喝一口吧，雨一时半会儿停不了。”",
+      "next": "t5_a",
+      "stage": "diner",
+      "day": 3,
+      "outfit": 3,
+      "grade": "rain"
     }
   }
 }

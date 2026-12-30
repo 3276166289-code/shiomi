@@ -261,9 +261,21 @@ function fxInit(){
  g.add(new THREE.Mesh(new THREE.CylinderGeometry(.042,.048,.008,16),fmat('#f2e7d2')));
  g.children[0].position.y=.03; g.visible=false; fx.group.add(g); fx.cup=g;
  g=new THREE.Group();
- const can=new THREE.Mesh(new THREE.ConeGeometry(.56,.24,20,1,true),fmat('#3f7f9a',{side:THREE.DoubleSide}));can.position.y=.72;
- const st=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.72,8),fmat('#8a6a4a'));st.position.y=.36;
- g.add(can,st); g.visible=false; fx.group.add(g); fx.umb=g;
+ // Origin at the palm. The shaft runs through the grip to the crown.
+ const cloth=fmat('#203044',{side:THREE.DoubleSide}),metal=fmat('#a1a8af'),wood=fmat('#79482d');
+ const profile=[[0,.86],[.18,.843],[.36,.796],[.49,.725],[.57,.625]];
+ const can=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),12),cloth);
+ g.add(can);
+ function pole(r,h,y,m){
+  const part=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),m);
+  part.position.y=y;g.add(part);
+ }
+ pole(.007,.88,.445,metal);pole(.016,.162,-.012,wood);pole(.012,.042,.879,wood);
+ for(let i=0;i<12;i++){
+  const rib=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(profile.map(([x,y])=>new THREE.Vector3(0,y-.005,x))),12,.003,5,false),metal);
+  rib.rotation.y=i*Math.PI/6;g.add(rib);
+ }
+ g.visible=false; fx.group.add(g); fx.umb=g;
  fx.book=new THREE.Mesh(new THREE.BoxGeometry(.15,.2,.03),fmat('#775737'));fx.book.visible=false;fx.group.add(fx.book);
  g=new THREE.Group();
  for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.11,14,10),new THREE.MeshStandardMaterial({color:'#8fd4e0',transparent:true,opacity:.55,emissive:'#2a7f96',emissiveIntensity:.4,roughness:.4}));
@@ -279,6 +291,12 @@ function jointW(j){
  _fv.set(j===9?-.215:.215,-.065,.721).applyMatrix4(mioUniforms.joints.value[j]);
  return _fv.applyMatrix4(mioInner.matrixWorld);
 }
+function attachUmbrella(){
+ mio.updateMatrixWorld(true);
+ fx.umb.position.copy(jointW(9));
+ fx.umb.quaternion.copy(mio.quaternion).multiply(umbrellaTilt);
+}
+const umbrellaTilt=new THREE.Quaternion().setFromEuler(new THREE.Euler(-.22,0,-.13));
 function updateFx(t){
  fx.group.visible=!inspecting&&!walk.on;
  fx.cup.visible=playing==='Sip';
@@ -288,7 +306,7 @@ function updateFx(t){
  fx.fire.visible=room==='fest';
  mio.updateMatrixWorld();
  if(fx.cup.visible){jointW(9);fx.cup.position.set(_fv.x,_fv.y+.01,_fv.z)}
- if(fx.umb.visible){jointW(9);fx.umb.position.set(_fv.x,Math.max(_fv.y,mio.position.y+.355+.10-.72*UNIT),_fv.z)}
+ if(fx.umb.visible)attachUmbrella();
  if(fx.book.visible){jointW(9);fx.book.position.set(_fv.x,_fv.y,_fv.z)}
  if(fx.jell.visible){const p=mio.position,s=SPOTS[room];fx.jell.position.set(p.x+Math.cos(s.theta)*.19,p.y+.22+Math.sin(t/700)*.014,p.z-Math.sin(s.theta)*.19);fx.jell.rotation.y=t/3000}
  if(fx.fire.visible){const s=SPOTS[room],ph=(t/1200)%1;fx.fire.position.set(X(s.x-.38),UP+.58+ph*.08,Z(s.y+.42));
@@ -408,7 +426,19 @@ function animateMio(t){
  mioUniforms.uFace.value.set(...(expression||[skinData[320]+rest*(mood-.2),skinData[321],skinData[322]+rest*.12]));
 }
 let lastLoop=0;
-function gameLoop(t){requestAnimationFrame(gameLoop);if(mio){const dt=Math.min(.05,Math.max(0,(t-lastLoop)/1000));lastLoop=t;stepWalk(t);townAtlas(t);animateMio(t);updateFx(t);townRain.update(dt);updateDoor(dt)}}
+// Reduce only the 3D drawing buffer on sustained slow frames. Keep HUD text at native resolution.
+let frameSamples=0, frameTotal=0;
+function fitWorldResolution(ms){
+ if(document.hidden || ms<=0 || ms>600 || $('#mgLayer'))return;
+ frameTotal+=ms;
+ if(++frameSamples<24)return;
+ const avg=frameTotal/frameSamples;
+ frameTotal=frameSamples=0;
+ const ratio=renderer.getPixelRatio();
+ const floor=Math.min(devicePixelRatio,Math.max(.45,Math.min(1,900/innerWidth)));
+ if(avg>56 && ratio>floor+.01)renderer.setPixelRatio(Math.max(floor,ratio*.76));
+}
+function gameLoop(t){requestAnimationFrame(gameLoop);if(mio){fitWorldResolution(t-lastLoop);const dt=Math.min(.05,Math.max(0,(t-lastLoop)/1000));lastLoop=t;stepWalk(t);townAtlas(t);animateMio(t);updateFx(t);townRain.update(dt);updateDoor(dt)}}
 
 /* 交互绑定（沿用 v06 的交互口径） */
 $('#focus').onclick=toggleInspect;

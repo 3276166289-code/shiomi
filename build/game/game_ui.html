@@ -11,8 +11,10 @@
 <div id="roamGoal" hidden></div>
 <dialog><h2>翻回相册 · 走过的路</h2><div id="wallet"></div><div id="tree"></div><button id="close">返回剧情</button></dialog>
 
-<dialog id="pack"><h2>背包</h2><p id="balance"></p><h3>澪送的礼物</h3><div id="collection"></div><h3>准备的惊喜</h3><div id="surprise"></div><hr><button id="map"></button><button id="exitbag">收起背包</button></dialog>
-<dialog id="mobile"><small>SHIOMI　 /　 夏日通信</small><h2 id="app"></h2><div id="apps"></div><div id="screen"></div><button id="home">手机首页</button><button id="exitphone">收起手机</button></dialog>
+<dialog id="pack" aria-label="背包"><div class="packHead"><div><small>SHIOMI　 /　 KEEPSAKES</small><h2>我的背包</h2></div><div id="balance"></div></div>
+<div class="packBody"><div id="displayCase"></div><div class="packList"><h3>澪送的礼物</h3><div id="collection"></div><h3>准备的惊喜</h3><div id="surprise"></div></div></div>
+<div class="packFoot"><button id="map"></button><button id="exitbag">收起背包</button></div></dialog>
+<dialog id="mobile" aria-label="手机"><div class="phoneBar"><button id="home" aria-label="手机首页">‹</button><h2 id="app"></h2><button id="exitphone" aria-label="收起手机">×</button></div><div id="apps"></div><div id="screen"></div><div id="composer"></div></dialog>
 <dialog id="motionMenu"><small>汐见町　/　相册</small><h2>和澪的合影</h2><p>选一个姿势，按下快门，收进「我的街拍」。自由漫游或观察模式下才能拍；不消耗底片。</p><div id="moveList"></div><h3>表情</h3><small>进入下一段剧情时恢复自动表情。</small><div id="faces"></div><div class="mm-act"><button id="snap" type="button">按下快门</button><button id="closeMoves">返回</button></div></dialog><div hidden id="indoors"><iframe id="interior" title="室内探索"></iframe></div><button id="leaveShop" type="button" hidden>返回街道　R / Esc</button>
 <div id="storyStage" hidden><iframe id="stageFrame" title="室内场景"></iframe><div id="stageShade" aria-hidden="true"></div></div>
 <dialog id="albumPrompt" aria-labelledby="apTitle" aria-describedby="apText apChoice">

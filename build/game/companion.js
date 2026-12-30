@@ -99,7 +99,7 @@
       if (!S.on) return;
       if ($('dialog[open]') || document.getElementById('mgLayer')) return;
       if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight', 'KeyR', 'KeyG', 'KeyE'].includes(e.code)) {
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         if (e.code === 'KeyG') { e.preventDefault(); sayCompanion('澪回头看你：「先跟我去那边嘛，逛店等一会儿再来～」'); return; }
       }
       if (e.code === 'KeyR' && !e.repeat) {
@@ -204,13 +204,10 @@
     mioShadow.position.set(wx, gy + .005, wz);
   }
 
-  function loop(t) {
-    if (!S.on) return;
-    S.raf = requestAnimationFrame(loop);
-    const dt = Math.max(0, Math.min(.08, (t - S.last) / 1000)); S.last = t;
+  function stepPair(dt){
     const k = (c1, c2) => +(S.keys.has(c1) || (c2 && S.keys.has(c2))) ? 1 : 0;
     if (!walk.inside && !$('dialog[open]') && !document.getElementById('mgLayer')) {
-      const [yaw,pitch]=easeView(S.motion,dt,k('KeyQ','ArrowLeft')-k('KeyE','ArrowRight'));
+      const [yaw,pitch]=easeView(S.motion,dt,k('KeyQ')-k('KeyE'));
       S.camYaw+=yaw;S.camPitch=Math.max(-.38,Math.min(.32,S.camPitch+pitch));
       let f = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown');
       let r = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft');
@@ -228,7 +225,14 @@
     }
     else S.motion={};
     stepMio(dt);
+  }
 
+  function loop(t) {
+    if (!S.on) return;
+    S.raf = requestAnimationFrame(loop);
+    const elapsed = Math.max(0, Math.min(.35, (t - S.last) / 1000)); S.last = t;
+    const count=Math.max(1,Math.ceil(elapsed/.05));
+    for(let i=0;i<count;i++) stepPair(elapsed/count);
     // First-person eye camera
     const gy = groundAt(X(S.px), Z(S.py));
     const eyeY = gy + .305; // 1.52m * UNIT(.2)
@@ -242,8 +246,8 @@
     const mLeft = Math.round(gd / UNIT);
     const dx = S.to[0] - S.px, dzMap = -(S.to[1] - S.py);
     // screen-relative angle
-    const fx = -Math.sin(S.camYaw), fz = -Math.cos(S.camYaw);
-    const diff = Math.atan2(fx * dzMap - fz * dx, fx * dx + fz * dzMap);
+    const forwardX = -Math.sin(S.camYaw), fz = -Math.cos(S.camYaw);
+    const diff = Math.atan2(forwardX * dzMap - fz * dx, forwardX * dx + fz * dzMap);
     const idx = ((Math.round(diff / (Math.PI / 4)) % 8) + 8) % 8;
     const dirArrow = ARROWS[idx];
     S.barGoal.textContent = `陪澪去：${S.cfg.goalLabel || '下一处'} · 约 ${mLeft} m ${dirArrow}`;
@@ -261,10 +265,7 @@
         sayCompanion(S.cfg.ambient[S.lineIdx % S.cfg.ambient.length]); S.lineIdx++;
       }
     }
-    if (typeof fx !== 'undefined' && fx.umb && gradeCur === 'rain') {
-      fx.umb.visible = true;
-      fx.umb.position.set(mio.position.x, mio.position.y + .355, mio.position.z);
-    }
+    if (fx.umb.visible) attachUmbrella();
   }
 
   function stopInternal() {

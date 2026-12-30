@@ -57,7 +57,8 @@ const townRain=(()=>{
     lines.visible=true;count=0;
     wet=clamp(wet+dt*2.2);clock+=dt*(reduced ? .6 : 1);
     const t=clock,cam=camera.position,wind=.119+.038*Math.sin(.94*t)+.015*Math.cos(2.1*t);
-    const umb=fx.umb?.visible&&fx.group.visible?fx.umb.position:null;
+    const umb=fx.umb?.visible&&fx.group.visible?
+      new THREE.Vector3(0,.73*UNIT,0).applyQuaternion(fx.umb.quaternion).add(fx.umb.position):null;
     const strength=wet*(reduced ? .53 : 1)*(.91+.09*Math.sin(.71*t));
     for(const p of particles){
       const span=p.size,H=2.25,cycle=t*p.v/H+p.phase,n=Math.floor(cycle),age=cycle-n;
@@ -69,7 +70,7 @@ const townRain=(()=>{
       const ground=floorAt(x,z),h=H*(1-age)-.22,y=ground+h;
       const dx=(wind+p.drift)/p.v,dz=.049/p.v;
       const a=p.alpha*strength*clamp((.49-Math.sqrt(d2)/span)*6);
-      if(umb&&y<umb.y+.17&&((x-(umb.y+.145-ground)*dx-umb.x)**2+(z-(umb.y+.145-ground)*dz-umb.z)**2)<.013)continue;
+      if(umb&&y<umb.y+.025&&((x-(umb.y-ground)*dx-umb.x)**2+(z-(umb.y-ground)*dz-umb.z)**2)<.013)continue;
       if(h>0){
         const px=x-dx*h,pz=z-dz*h;
         const opacity=a*clamp((Math.hypot(px-cam.x,pz-cam.z,y-cam.y)-.24)/.43);

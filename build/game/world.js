@@ -409,7 +409,7 @@ function stepWalk(t){
  if(stepClimb(dt)||stepRide(dt)){walk.motion={};return}
  const down=(...codes)=>+codes.some(c=>walk.keys.has(c));
  const motion=walk.motion??={};
- const [yaw,pitch,zoom]=easeView(motion,dt,down('KeyQ','ArrowLeft')-down('KeyE','ArrowRight'));
+ const [yaw,pitch,zoom]=easeView(motion,dt,down('KeyQ')-down('KeyE'));
  theta+=yaw;phi=Math.max(.18,Math.min(1.48,phi+pitch));dist=Math.max(.45,Math.min(5,dist*zoom));
  let f=down('KeyW','ArrowUp')-down('KeyS','ArrowDown')+joy.y,r=down('KeyD','ArrowRight')-down('KeyA','ArrowLeft')+joy.x;
  const jm=Math.hypot(f,r);if(jm<.12)f=r=0;else if(jm>1){f/=jm;r/=jm}
@@ -541,6 +541,11 @@ window.addEventListener('keydown',e=>{
  if(!walk.on&&e.code!=='KeyG')return;
  if(e.code==='Tab'||e.code==='Enter'||e.code==='Space')return;
  e.stopImmediatePropagation();
+ if(/^(Key[WASDQE]|Arrow(Left|Right|Up|Down)|Shift(Left|Right))$/.test(e.code)){
+  e.preventDefault();
+  if(!walk.ride)walk.keys.add(e.code);
+  return;
+ }
  if(e.repeat)return;
  if(walk.inside){
   if(e.code==='Escape'&&walk.in?.watching){openShopActivity();return}

@@ -1,0 +1,73 @@
+body.game #pack,body.game #mobile{margin:auto;line-height:1.5;text-align:left;padding:0;overflow:hidden;font:15px/1.5 'Microsoft YaHei',sans-serif}
+body.game :is(#pack,#mobile)>.panel-exit{display:none}
+#pack *,#mobile *{box-sizing:border-box}
+body.game #pack[open]{display:flex;flex-direction:column;width:min(850px,95vw);background:#fffaf1}
+.packHead,.packFoot,.phoneBar,.rotations,.sendRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.packHead,.packFoot{padding:16px 24px;flex:none}
+.packHead small,#displayCase small,.giftItem small{display:block;font-size:12px;color:#577780}
+.packHead small{letter-spacing:2px}
+#pack h2,#pack h3{margin:0}
+#pack h2{font-size:24px}
+#pack h3{font-size:16px;margin-bottom:10px}
+#balance{padding:7px 14px;background:#f6ead5;color:#875833;border-radius:30px;font-size:13px}
+.packBody{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:0 24px;overflow:auto;min-height:0}
+.packList{max-height:min(490px,62vh);overflow:auto;padding:6px 6px 6px 0}
+#displayCase{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:16px 8px;border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#fffdf2,#d8ece7);border:1px solid #ccdfd6}
+#displayCase canvas{position:static;display:block;width:100%;height:auto;max-height:40vh;object-fit:contain;touch-action:none;cursor:grab;filter:drop-shadow(0 12px 9px #152f422e)}
+#displayCase canvas:active{cursor:grabbing}
+#displayCase .emptyArt{width:68%;aspect-ratio:1.5;background-size:cover;border:9px solid white;border-bottom-width:28px;box-shadow:0 8px 15px #183e5126;transform:rotate(-6deg);margin:24px}
+.giftTitle{font-size:18px;letter-spacing:.1em}
+#pack button{border:0;border-radius:12px;padding:9px 14px;margin:0;background:#e6eee8;color:#164955;font-size:14px}
+#pack .rotations{gap:5px;flex-wrap:wrap;justify-content:center}
+#pack .rotations button{padding:7px 11px;font-size:13px;background:#fffc}
+#pack #exitbag,#pack #surprise button:not([aria-pressed]),#pack #surprise button[aria-pressed=true]{background:#165d61;color:white}
+#pack #surprise button{margin:2px}
+#pack .giftItem{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px;width:100%;border:1px solid #e4ded0;background:#fff}
+#pack .giftItem[aria-pressed=true]{border-color:#287d78;background:#e3f2ea}
+#pack .giftNo{font:italic bold 21px Georgia;color:#258180}
+#pack :is(#surprise,#collection) p{font-size:14px;line-height:1.7;padding:10px 12px;background:#f4eee2;white-space:pre-line}
+#pack #collection{margin-bottom:18px}
+#pack button:hover,#mobile button:hover{filter:brightness(.95)}
+@media(max-width:650px){
+ .packBody{display:block;padding:0 12px}.packList{max-height:none;overflow:visible;padding:14px 0}
+ .packHead,.packFoot{padding:12px}.packHead small{display:none}#pack h2{font-size:19px}
+ #displayCase canvas{max-height:26vh}#displayCase{gap:5px;padding:10px}
+}
+body.game #mobile[open]{display:flex;flex-direction:column;width:min(410px,95vw);height:min(730px,91dvh);max-height:94dvh;background:#f4f6f5;border:6px solid #182c38;border-radius:30px;box-shadow:0 20px 70px #031a2c88,0 0 0 2px #82959c}
+#mobile .phoneBar{flex:none;position:relative;padding:8px 10px;border-bottom:1px solid #0001}
+#mobile #app{margin:0;font-size:17px;line-height:38px;text-align:center;flex:1;color:#202b33}
+#mobile :is(#home,#exitphone){margin:0;padding:0;width:36px;height:36px;line-height:32px;font-size:28px;background:transparent;border:0;color:inherit}
+#mobile #home[hidden]{display:block;visibility:hidden}
+#mobile #screen{overflow:auto;padding:14px;flex:1;min-height:0;overscroll-behavior:contain}
+#mobile #apps:empty,#composer:empty{display:none}
+body.game #mobile[data-page="首页"]{background:linear-gradient(#16415b55,transparent 42%,#063044aa),var(--harbour) 60% center/cover;color:white}
+#mobile[data-page="首页"] .phoneBar{border:none}
+#mobile[data-page="首页"] #app{color:white;letter-spacing:.18em}
+#mobile[data-page="首页"] #screen{display:none}
+#mobile #apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:22px 10px;margin:auto 12px 22px;border-radius:24px;background:#16364b66;backdrop-filter:blur(16px)}
+#mobile #apps button{padding:0;margin:0;display:grid;justify-items:center;gap:6px;position:relative;border:0;background:none;color:#fff;font-size:13px}
+#mobile #apps svg{width:clamp(44px,13vw,54px);height:auto;background:linear-gradient(#fff3,transparent),var(--tile);padding:11px;border-radius:28%;box-shadow:0 3px 6px #102e4226}
+.newChat:after{content:'';position:absolute;top:-3px;right:10%;width:12px;height:12px;border-radius:50%;background:#f34b49;border:2px solid white}
+body.game #mobile[data-page="聊天"]{background:#ededed;color:#151515}
+#mobile[data-page="聊天"] #screen{padding:0 13px 18px}
+#screen .chatTime,.waitMsg{text-align:center;font-size:12px;color:#818181;padding:15px 0 0}
+.msg{display:flex;align-items:flex-start;gap:11px;margin-top:15px}
+.msg.mine{flex-direction:row-reverse}
+#mobile #screen .avatar{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:6px;border:0;background:#387995;color:#fff;object-fit:cover;object-position:50% 26%}
+#mobile #screen .attachment{width:55%;padding:0;margin:0;background:none;border:0}
+#mobile #screen .sharedPhoto,#mobile .zoomPhoto img{display:block;width:100%;height:auto;border-radius:7px;border:none}
+#mobile .zoomPhoto{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#101820f7;padding:8px;margin:0;border:0;width:100%;height:100%}
+#pack .giftItem b{font-size:16px}
+#displayCase b{font-size:18px}
+.bubble{position:relative;background:#fff;border-radius:6px;padding:9px 12px;max-width:73%;font-size:15px;line-height:1.48;overflow-wrap:anywhere;white-space:pre-wrap}
+.mine .bubble{background:#95ec69}
+.bubble:before{content:'';position:absolute;left:-4px;top:14px;width:9px;height:9px;transform:rotate(45deg);background:inherit}
+.mine .bubble:before{left:auto;right:-4px}
+#composer{background:#f7f7f7;padding:10px 12px;border-top:1px solid #ddd;max-height:48%;overflow:auto}
+#composer button{font-size:14px;border:0;border-radius:6px;margin:0;padding:8px 13px;background:#07b660;color:white}
+#composer .quickReplies button{display:block;background:white;border:1px solid #d6dfd9;color:#17714b;text-align:left;font-size:13px;margin:5px 0;width:100%}
+.quickReplies small{color:#707a75}
+.sendRow input{flex:1;min-width:0;background:white;border:none;border-radius:6px;font:16px/24px sans-serif;padding:8px 10px;color:#202020}
+#composer button:disabled{background:#e6e6e6;color:#999}
+#composer>button,.quickReplies{margin-bottom:9px}
+.waitMsg{padding:4px}

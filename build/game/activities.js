@@ -48,8 +48,9 @@ function openShopActivity(){
  if(k==='cinema'&&walk.in?.hall){
    const r=walk.in;
    r.watching=!r.watching;
+   document.body.classList.toggle('watching-film',r.watching);
    if(r.watching)r.filmStart=performance.now();
-   else {camera.fov=54;camera.updateProjectionMatrix()}
+   else {camera.fov=70;camera.updateProjectionMatrix()}
    walk.keys.clear();joyEnd();r.velocity=null;r.turn=0;
    displayShopAction(k);return;
  }
